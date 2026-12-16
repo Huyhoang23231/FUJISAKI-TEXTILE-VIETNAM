@@ -39,6 +39,9 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Thứ dùng từ 2 trang trở lên => `components.css`, chỉ THÊM class/modifier, KHÔNG sửa selector TOP đang dùng.
 - Ảnh trang: `assets/images/<nhóm-trang>/` (vd `assets/images/legal/page-header.jpg` cho terms + privacy).
 - Thân bài 1 cột 800px: `.prose` (`.prose__lead`, `.prose__block`, `.prose__heading`, `.prose__text`, `.prose__list`, `.prose__meta`).
+- Nhóm "Giới thiệu công ty" (`about/`, `about/capabilities/`, `about/sustainability/`) dùng chung `css/pages/about.css`, ảnh ở `assets/images/about/`.
+  Dùng chung (components.css): `.stat-card` (+ `--white`), `.section-heading--center`, `.section-title--lg` (36px), `.eyebrow--sm` (12) / `--md` (14).
+- Khung giữ chỗ chưa có dữ liệu thật (bản đồ "Nhúng Google Maps", "Logo chứng nhận"): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
 - Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh, vd `cases/sample-case/`, `columns/sample-post/`.
 - Form liên hệ: hiện chỉ làm giao diện + luồng nhập → xác nhận → hoàn tất, CHƯA gửi dữ liệu thật.
 - Mỗi giai đoạn làm trên nhánh `feature/...`; chỉ push khi người dùng xác nhận. Sau mỗi giai đoạn so ảnh chụp TOP với ảnh mốc.

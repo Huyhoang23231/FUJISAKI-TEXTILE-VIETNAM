@@ -46,6 +46,7 @@ Website/
 │   ├── header.css
 │   ├── footer.css
 │   ├── pages/home.css            # Phần riêng của trang TOP (trang con: pages/<tên>.css)
+│   ├── pages/about.css           # Nhóm trang Giới thiệu công ty (about, capabilities, sustainability)
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
@@ -53,6 +54,9 @@ Website/
 │   ├── main.js                   # Menu mobile, dropdown, Language Select, FAQ, header khi cuộn
 │   └── animation.js              # Animation GSAP (ScrollTrigger + SplitText), an toàn khi CDN lỗi
 ├── index.html                    # Trang TOP
+├── about/index.html              # Giới thiệu công ty
+├── about/capabilities/index.html # Năng lực đáp ứng
+├── about/sustainability/index.html # Phát triển bền vững
 ├── terms/index.html              # Điều khoản sử dụng (trang mẫu cho các trang con)
 ├── privacy/index.html            # Chính sách bảo mật
 ├── CLAUDE.md                     # Quy ước dự án

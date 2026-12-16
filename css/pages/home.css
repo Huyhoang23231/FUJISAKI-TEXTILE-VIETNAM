@@ -86,29 +86,7 @@
   list-style: none;
 }
 
-.stat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-32) var(--space-16);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg-muted);
-  text-align: center;
-}
-
-.stat-card__value {
-  font-size: var(--fs-stat);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-stat);
-  letter-spacing: var(--ls-heading);
-}
-
-.stat-card__label {
-  font-size: var(--fs-sm);
-  line-height: var(--lh-body);
-  color: var(--color-text-muted);
-}
+/* .stat-card: dùng chung nhiều trang => components.css */
 
 /* ==========================================================================
    ABOUT (ảnh 560x440) / SUSTAINABILITY (ảnh 560x400)

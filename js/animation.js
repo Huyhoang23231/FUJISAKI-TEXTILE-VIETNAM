@@ -143,6 +143,7 @@
 
   /** Đặt trạng thái ẩn ban đầu (chỉ gọi khi đã chắc chắn sẽ animate). */
   var hide = function (els, y) {
+    if (!els.length) return; // khối chữ không có h1/h2 (vd: POINT dùng h3) => tránh cảnh báo GSAP
     gsap.set(els, { opacity: 0, y: y || 0, transition: 'none' });
   };
 
