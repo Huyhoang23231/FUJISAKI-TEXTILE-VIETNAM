@@ -27,7 +27,7 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   - PageHeader (banner đầu trang con) KHÔNG làm component vì tiêu đề/breadcrumb khác nhau: viết trong từng trang
     theo đoạn HTML mẫu ở `terms/index.html` (`.page-header` + `.breadcrumb` + `.page-header__titles`); CSS dùng chung ở `components.css`.
 - `<body data-page="key">` khớp với `data-nav="key"` trong header để đánh dấu menu active.
-- Thứ tự script ở cuối body, đều có `defer`: GSAP 3.15.1 (gsap → ScrollTrigger → SplitText, jsDelivr + SRI) → `includes.js` → `i18n.js` → `main.js` → `animation.js`.
+- Thứ tự script ở cuối body, đều có `defer`: GSAP 3.15.1 (gsap → ScrollTrigger → SplitText, jsDelivr + SRI) → `includes.js` → `i18n.js` → `main.js` → (JS riêng của trang, vd `filter.js`) → `animation.js`.
 - Code phụ thuộc header/footer/CTA phải đặt trong `window.onIncludesReady(fn)`.
 - Mỗi JS file bọc trong IIFE + `'use strict'`. Biến global chỉ có: `window.onIncludesReady`, `window.SITE_ROOT`, `window.SiteI18n`.
 
@@ -41,6 +41,14 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - Thân bài 1 cột 800px: `.prose` (`.prose__lead`, `.prose__block`, `.prose__heading`, `.prose__text`, `.prose__list`, `.prose__meta`).
 - Nhóm "Giới thiệu công ty" (`about/`, `about/capabilities/`, `about/sustainability/`) dùng chung `css/pages/about.css`, ảnh ở `assets/images/about/`.
   Dùng chung (components.css): `.stat-card` (+ `--white`), `.section-heading--center`, `.section-title--lg` (36px), `.eyebrow--sm` (12) / `--md` (14).
+- Nhóm Dịch vụ / Dự án: `service/` dùng `css/pages/service.css`; `cases/` + `cases/sample-case/` dùng `css/pages/cases.css`;
+  ảnh ở `assets/images/service/`, `assets/images/cases/`; icon tag `assets/icons/industry.svg`, `service.svg`.
+  Dùng chung (components.css): `.info-table` (+ `__highlight`; trước là `.profile-table`), `.stat-grid` (`--3`/`--4`),
+  `.solution-link` (+ `--sm`), `.case-tags`/`.case-tag` (+ `--service`), `.case-card__meta`, `.case-card__media--sm`,
+  `.step-card--outline`, `.filter`, `.pagination`, `.breadcrumb-bar` + `.breadcrumb--light`, `.prev-next`.
+- Bộ lọc dự án `js/filter.js` (chỉ `cases/` nạp, sau `main.js`): `[data-filter="<id danh sách>"]`, nhóm `[data-filter-group]`,
+  nút `[data-filter-value]` + `aria-pressed`; item lọc theo `data-industry` / `data-service` (AND), ẩn bằng `hidden`.
+  Lọc phía client trên dữ liệu tĩnh; phân trang hiện là giao diện tĩnh (chờ CMS).
 - Khung giữ chỗ chưa có dữ liệu thật (bản đồ "Nhúng Google Maps", "Logo chứng nhận"): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
 - Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh, vd `cases/sample-case/`, `columns/sample-post/`.
 - Form liên hệ: hiện chỉ làm giao diện + luồng nhập → xác nhận → hoàn tất, CHƯA gửi dữ liệu thật.

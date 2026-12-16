@@ -5,6 +5,8 @@
    Link mũi tên · Solution card · Case card · Reason card · Step card · Stat card
    Post list · FAQ accordion · Language Select (Own) · CTA (Own)
    PageHeader (Own) · Breadcrumb · Prose (thân bài 1 cột 800px)
+   Info table · Stat grid · Solution link · Case tag · Filter · Pagination
+   Breadcrumb bar · Prev/next (Giai đoạn 2.2)
    Hover/focus/active: Figma không có => tự thiết kế nhẹ, không đổi bố cục.
    ========================================================================== */
 
@@ -877,4 +879,343 @@ a:focus-visible > .card-media img {
 .prose__meta {
   font-size: var(--fs-sm);
   line-height: var(--lh-body);
+}
+
+/* ==========================================================================
+   Info table – bảng 2 cột: tiêu đề 240px nền xám (about, service, chi tiết dự án)
+   ========================================================================== */
+.info-table {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-collapse: collapse;
+  background-color: var(--color-white);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: left;
+}
+
+.info-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.info-table th,
+.info-table td {
+  padding: var(--space-20) var(--space-24);
+  vertical-align: top;
+}
+
+.info-table th {
+  width: 240px;
+  background-color: var(--color-bg-muted);
+  font-weight: var(--fw-semibold);
+}
+
+/* Figma: "XXXX XXXX" (người đại diện) màu đỏ, SemiBold, giãn chữ – giữ theo Figma */
+.info-table__highlight {
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Stat grid – lưới thẻ số liệu, gap 24 (thẻ: .stat-card)
+   ========================================================================== */
+.stat-grid {
+  display: grid;
+  gap: var(--space-24);
+  width: 100%;
+  list-style: none;
+}
+
+.stat-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ==========================================================================
+   Solution link – khung xám dẫn tới trang giải pháp
+   Mặc định: ảnh 320x200, gap 12 (sustainability). --sm: ảnh 280x160, gap 10 (chi tiết dự án)
+   ========================================================================== */
+.solution-link {
+  display: flex;
+  align-items: center;
+  gap: var(--section-gap);
+  padding: var(--space-40);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-muted);
+}
+
+.solution-link__media {
+  flex: 0 0 320px;
+  height: 200px;
+  overflow: hidden;
+}
+
+.solution-link__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.solution-link__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.solution-link__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.solution-link__title {
+  font-size: var(--fs-h3-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.solution-link--sm {
+  gap: var(--space-40);
+}
+
+.solution-link--sm .solution-link__media {
+  flex-basis: 280px;
+  height: 160px;
+}
+
+.solution-link--sm .solution-link__body {
+  gap: var(--space-10);
+}
+
+/* ==========================================================================
+   Case tag (Own) – Figma 2052:3944
+   Ngành nghề: viền xám + icon cặp · Dịch vụ (--service): nền đỏ nhạt + icon cờ lê
+   ========================================================================== */
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.case-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) calc(var(--space-12) - 1px) var(--space-6) calc(var(--space-10) - 1px);
+  border: 1px solid var(--color-tag-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 22px;
+  color: var(--color-tag-text);
+  white-space: nowrap;
+}
+
+.case-tag__icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.case-tag--service {
+  border-color: var(--color-accent-soft);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-strong);
+}
+
+/* Thẻ dự án (trang Cases): tag + 2 dòng Thách thức / Kết quả + "Xem chi tiết" */
+.case-card__meta {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.case-card__media--sm {
+  height: 200px;
+}
+
+/* ==========================================================================
+   Step card viền (nền trắng, viền 1px) – FLOW trang Dịch vụ
+   ========================================================================== */
+.step-card--outline {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+}
+
+/* ==========================================================================
+   Filter – lọc theo nhóm chip (Cases). Hoạt động: js/filter.js
+   ========================================================================== */
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-muted);
+}
+
+.filter__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10) 7px;
+}
+
+.filter__key {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: 112px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.filter__key-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.filter__chip {
+  padding: calc(var(--space-6) - 1px) calc(var(--space-14) - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.filter__chip:hover {
+  border-color: var(--color-text);
+}
+
+.filter__chip[aria-pressed="true"] {
+  border-color: var(--color-text);
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+.filter__group--accent .filter__chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.filter__empty {
+  width: 100%;
+  padding-block: var(--space-40);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Pagination – nút 14px SemiBold, viền 1px, bo 10, gap 8
+   ========================================================================== */
+.pagination {
+  width: 100%;
+}
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.pagination__item {
+  display: inline-flex;
+  justify-content: center;
+  min-width: 40px;
+  padding: var(--space-8) var(--space-14);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  transition: border-color var(--transition-fast);
+}
+
+a.pagination__item:hover {
+  border-color: var(--color-text);
+}
+
+.pagination__item[aria-current="page"] {
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+/* Trang chưa có (bản tĩnh) / nút "trước" ở trang đầu */
+.pagination__item.is-disabled {
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Breadcrumb bar – thanh breadcrumb nền xám (trang chi tiết, không có PageHeader)
+   ========================================================================== */
+.breadcrumb-bar {
+  padding-block: var(--space-16);
+  background-color: var(--color-bg-muted);
+}
+
+.breadcrumb--light .breadcrumb__list {
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.breadcrumb--light .breadcrumb__item a:hover,
+.breadcrumb--light .breadcrumb__item a:focus-visible {
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Prev / next – "‹ Dự án trước" / "Dự án sau ›"
+   ========================================================================== */
+.prev-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24);
+  width: 100%;
+}
+
+.prev-next__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  height: 100%;
+  padding: var(--space-20);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  transition: border-color var(--transition-fast);
+}
+
+.prev-next__link:hover {
+  border-color: var(--color-text);
+}
+
+.prev-next__label {
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.prev-next__title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  transition: color var(--transition-fast);
+}
+
+.prev-next__link:hover .prev-next__title {
+  color: var(--color-accent);
 }

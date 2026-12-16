@@ -26,6 +26,10 @@
   --color-on-dark-breadcrumb: rgba(255, 255, 255, 0.72); /* #ffffffb8 – breadcrumb PageHeader */
   --color-placeholder: #eef0ee;        /* khung giữ chỗ bản đồ (ACCESS) */
   --color-placeholder-alt: #ecebe8;    /* khung giữ chỗ logo chứng nhận */
+  --color-accent-soft: #fbeceb;        /* nền tag Dịch vụ (Case Tag) */
+  --color-accent-strong: #b3261e;      /* chữ tag Dịch vụ (Case Tag) */
+  --color-tag-border: #d9dade;         /* viền tag Ngành nghề (Case Tag) */
+  --color-tag-text: #3a3f45;           /* chữ tag Ngành nghề (Case Tag) */
 
   /* Màu thương hiệu mạng xã hội (lấy từ icon SVG trong Figma) */
   --color-facebook: #1877f2;
@@ -120,6 +124,7 @@
 
   /* ---------- Radius ---------- */
   --radius-sm: 8px;
+  --radius-pg: 10px;            /* nút phân trang */
   --radius-md: 14px;
   --radius-lg: 16px;
   --radius-chip: 40px;

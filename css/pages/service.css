@@ -1,0 +1,112 @@
+/* ==========================================================================
+   pages/service.css – Dịch vụ (Figma 05_サービス, node 2027:9475)
+   Chỉ trang service/ nạp file. Component dùng chung: components.css.
+   Responsive riêng: cuối file (responsive.css vẫn nạp sau cùng).
+   ========================================================================== */
+
+.service-list {
+  list-style: none;
+}
+
+/* ==========================================================================
+   SERVICES – thẻ trắng padding 28, ảnh cao 240, gap 12
+   ========================================================================== */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  height: 100%;
+  padding: var(--space-28);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.service-card__media {
+  width: 100%;
+  height: 240px;
+  flex-shrink: 0;
+}
+
+.service-card__title {
+  font-size: var(--fs-h3-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.service-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* Figma: mỗi mục là 1 dòng "・..." 14px, cách nhau 12 */
+.service-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  list-style: none;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.service-card__list li::before {
+  content: "・";
+}
+
+/* ==========================================================================
+   FLOW – 7 bước, gap 12 (thẻ: .step-card.step-card--outline)
+   ========================================================================== */
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-12);
+  width: 100%;
+  list-style: none;
+}
+
+/* ==========================================================================
+   CONDITIONS – Figma: nhãn cột trái 1 dòng (nowrap), chữ dài tràn vào padding phải
+   ========================================================================== */
+@media (min-width: 1025px) {
+  .service-conditions th {
+    padding-right: var(--space-8);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   PRICE – đoạn văn 16px
+   ========================================================================== */
+.service-price__text {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+/* ==========================================================================
+   Responsive (chỉ trang service)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .flow-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .service-card {
+    padding: var(--space-20);
+  }
+
+  .service-card__media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .service-card__list {
+    gap: var(--space-8);
+  }
+
+  .flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -47,16 +47,22 @@ Website/
 │   ├── footer.css
 │   ├── pages/home.css            # Phần riêng của trang TOP (trang con: pages/<tên>.css)
 │   ├── pages/about.css           # Nhóm trang Giới thiệu công ty (about, capabilities, sustainability)
+│   ├── pages/service.css         # Trang Dịch vụ
+│   ├── pages/cases.css           # Danh sách dự án + chi tiết dự án
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
 │   ├── i18n.js                   # Khung đa ngôn ngữ (chưa có bản dịch)
 │   ├── main.js                   # Menu mobile, dropdown, Language Select, FAQ, header khi cuộn
+│   ├── filter.js                 # Bộ lọc dự án (chỉ trang cases/)
 │   └── animation.js              # Animation GSAP (ScrollTrigger + SplitText), an toàn khi CDN lỗi
 ├── index.html                    # Trang TOP
 ├── about/index.html              # Giới thiệu công ty
 ├── about/capabilities/index.html # Năng lực đáp ứng
 ├── about/sustainability/index.html # Phát triển bền vững
+├── service/index.html            # Dịch vụ
+├── cases/index.html              # Dự án tiêu biểu (có bộ lọc)
+├── cases/sample-case/index.html  # Chi tiết dự án (trang mẫu tĩnh cho CMS)
 ├── terms/index.html              # Điều khoản sử dụng (trang mẫu cho các trang con)
 ├── privacy/index.html            # Chính sách bảo mật
 ├── CLAUDE.md                     # Quy ước dự án

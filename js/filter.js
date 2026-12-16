@@ -1,0 +1,81 @@
+/* ==========================================================================
+   filter.js – Lọc thẻ theo nhóm chip (trang Dự án tiêu biểu)
+   --------------------------------------------------------------------------
+   HTML:
+     <div class="filter" data-filter="case-list">                 (id của danh sách thẻ)
+       <div class="filter__group" role="group" data-filter-group="industry" ...>
+         <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">Tất cả</button>
+         <button class="filter__chip" type="button" data-filter-value="apparel" aria-pressed="false">...</button>
+     <ul id="case-list">
+       <li data-industry="apparel" data-service="fabric">...</li>    (nhiều giá trị: cách nhau dấu cách)
+     [data-filter-empty]   thông báo khi không có thẻ phù hợp (ẩn sẵn bằng thuộc tính hidden)
+     [data-filter-status]  vùng aria-live đọc số kết quả cho trình đọc màn hình
+
+   - Các nhóm kết hợp theo điều kiện VÀ; "all" = không lọc nhóm đó.
+   - Không có JS: mọi thẻ vẫn hiển thị (chip không có tác dụng).
+   - BẢN TĨNH: chỉ lọc các thẻ đang có trong trang. Khi nối CMS, chuyển sang lọc
+     phía server (vd: ?industry=apparel&service=oem) để lọc trên toàn bộ dự án.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var toArray = function (list) {
+    return Array.prototype.slice.call(list || []);
+  };
+
+  function setupFilter(filter) {
+    var list = document.getElementById(filter.getAttribute('data-filter'));
+    if (!list) return;
+
+    var groups = toArray(filter.querySelectorAll('[data-filter-group]'));
+    var items = toArray(list.children);
+    var empty = document.querySelector('[data-filter-empty]');
+    var status = document.querySelector('[data-filter-status]');
+
+    var selected = {};
+    groups.forEach(function (group) {
+      selected[group.getAttribute('data-filter-group')] = 'all';
+    });
+
+    var matches = function (item) {
+      return Object.keys(selected).every(function (key) {
+        var value = selected[key];
+        if (value === 'all') return true;
+        var values = (item.getAttribute('data-' + key) || '').split(/\s+/);
+        return values.indexOf(value) !== -1;
+      });
+    };
+
+    var apply = function () {
+      var count = 0;
+      items.forEach(function (item) {
+        var show = matches(item);
+        item.hidden = !show;
+        if (show) count += 1;
+      });
+      if (empty) empty.hidden = count > 0;
+      if (status) status.textContent = 'Hiển thị ' + count + ' dự án';
+
+      // Vị trí các phần tử bên dưới thay đổi => cập nhật ScrollTrigger (animation)
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    };
+
+    groups.forEach(function (group) {
+      var key = group.getAttribute('data-filter-group');
+      var chips = toArray(group.querySelectorAll('[data-filter-value]'));
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (chip.getAttribute('aria-pressed') === 'true') return;
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', String(c === chip));
+          });
+          selected[key] = chip.getAttribute('data-filter-value');
+          apply();
+        });
+      });
+    });
+  }
+
+  toArray(document.querySelectorAll('[data-filter]')).forEach(setupFilter);
+})();
