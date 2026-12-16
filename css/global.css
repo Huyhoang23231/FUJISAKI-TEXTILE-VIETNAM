@@ -94,6 +94,7 @@
   --space-56: 56px;
   --space-64: 64px;
   --space-72: 72px;
+  --space-80: 80px;
   --space-88: 88px;
   --space-96: 96px;
 
@@ -106,8 +107,11 @@
   /* ---------- Layout ---------- */
   --container-max: 1200px;       /* nội dung section (1920 - 360*2) */
   --container-wide-max: 1520px;  /* header (1920 - 200*2) */
+  --container-narrow-max: 800px; /* thân bài 1 cột: điều khoản, chính sách, chi tiết bài viết (1920 - 560*2) */
   --container-pad: 40px;         /* (tự đặt) lề tối thiểu khi màn hình hẹp hơn khung thiết kế */
   --header-height: 88px;
+  --page-header-height: 360px;   /* PageHeader (Own) */
+  --prose-pad-y: var(--space-80); /* thân bài 1 cột: padding trên/dưới */
 
   /* ---------- Radius ---------- */
   --radius-sm: 8px;

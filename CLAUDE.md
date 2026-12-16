@@ -24,11 +24,24 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Trang chủ là `index.html` ở gốc. Trong trang dùng **đường dẫn tương đối** (`../css/...`, `../../css/...`).
 - `components/*.html`: `header`, `footer`, `cta`, chèn vào `<div data-include="name">`.
   - Mọi đường dẫn trong component phải dùng `{{root}}` (vd: `{{root}}about/`, `{{root}}assets/icons/check.svg`).
-  - PageHeader (banner đầu trang con) KHÔNG làm component vì tiêu đề/breadcrumb khác nhau: viết trong từng trang.
+  - PageHeader (banner đầu trang con) KHÔNG làm component vì tiêu đề/breadcrumb khác nhau: viết trong từng trang
+    theo đoạn HTML mẫu ở `terms/index.html` (`.page-header` + `.breadcrumb` + `.page-header__titles`); CSS dùng chung ở `components.css`.
 - `<body data-page="key">` khớp với `data-nav="key"` trong header để đánh dấu menu active.
 - Thứ tự script ở cuối body, đều có `defer`: GSAP 3.15.1 (gsap → ScrollTrigger → SplitText, jsDelivr + SRI) → `includes.js` → `i18n.js` → `main.js` → `animation.js`.
 - Code phụ thuộc header/footer/CTA phải đặt trong `window.onIncludesReady(fn)`.
 - Mỗi JS file bọc trong IIFE + `'use strict'`. Biến global chỉ có: `window.onIncludesReady`, `window.SITE_ROOT`, `window.SiteI18n`.
+
+## Trang con (Giai đoạn 2)
+- Trang mẫu tham chiếu: `terms/index.html` (head, thứ tự CSS/JS, PageHeader, include header/footer, GSAP).
+  Trang mới: chép khung này, đổi `data-page`, tiêu đề, breadcrumb, ảnh nền PageHeader; trang có CTA thì thêm `<div data-include="cta">`.
+- `data-page` = mục menu CHA (`about/capabilities/` => `about`, `solutions/*` => `solutions`) để menu đánh dấu đúng.
+- Phần riêng của trang/nhóm trang: `css/pages/<tên>.css` (chỉ trang đó nạp), responsive riêng đặt cuối file đó.
+  Thứ dùng từ 2 trang trở lên => `components.css`, chỉ THÊM class/modifier, KHÔNG sửa selector TOP đang dùng.
+- Ảnh trang: `assets/images/<nhóm-trang>/` (vd `assets/images/legal/page-header.jpg` cho terms + privacy).
+- Thân bài 1 cột 800px: `.prose` (`.prose__lead`, `.prose__block`, `.prose__heading`, `.prose__text`, `.prose__list`, `.prose__meta`).
+- Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh, vd `cases/sample-case/`, `columns/sample-post/`.
+- Form liên hệ: hiện chỉ làm giao diện + luồng nhập → xác nhận → hoàn tất, CHƯA gửi dữ liệu thật.
+- Mỗi giai đoạn làm trên nhánh `feature/...`; chỉ push khi người dùng xác nhận. Sau mỗi giai đoạn so ảnh chụp TOP với ảnh mốc.
 
 ## Đa ngôn ngữ
 - Hiện chỉ có tiếng Việt. Language Select hoạt động (mở/đóng, bàn phím, chọn) nhưng chưa có bản dịch.

@@ -202,6 +202,10 @@
     --fs-cta-title: 30px;
     --fs-h2: 28px;
     --fs-stat: 34px;
+
+    --page-header-height: 300px;
+    --fs-page-title: 40px;
+    --prose-pad-y: var(--space-64);
   }
 
   /* Bỏ ngắt dòng cố định của Figma, để chữ tự xuống dòng */
@@ -285,6 +289,10 @@
     --fs-stat: 30px;
     --fs-h3-lg: 20px;
     --fs-lead: 16px;
+
+    --page-header-height: 240px;
+    --fs-page-title: 30px;
+    --prose-pad-y: var(--space-48);
   }
 
   /* Header */
