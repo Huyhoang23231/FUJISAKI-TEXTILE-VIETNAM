@@ -1,5 +1,5 @@
 /* ==========================================================================
-   filter.js – Lọc thẻ theo nhóm chip (trang Dự án tiêu biểu)
+   filter.js – Lọc thẻ theo nhóm chip (Dự án tiêu biểu, Chuyên mục, Blog)
    --------------------------------------------------------------------------
    HTML:
      <div class="filter" data-filter="case-list">                 (id của danh sách thẻ)
@@ -10,6 +10,9 @@
        <li data-industry="apparel" data-service="fabric">...</li>    (nhiều giá trị: cách nhau dấu cách)
      [data-filter-empty]   thông báo khi không có thẻ phù hợp (ẩn sẵn bằng thuộc tính hidden)
      [data-filter-status]  vùng aria-live đọc số kết quả cho trình đọc màn hình
+     data-filter-unit="bài viết"  (tùy chọn, trên .filter) đơn vị trong câu thông báo, mặc định "dự án"
+
+   - Mở sẵn 1 nhóm qua URL: ?<tên nhóm>=<giá trị>, vd columns/?category=oem (link "Danh mục" ở trang bài viết).
 
    - Các nhóm kết hợp theo điều kiện VÀ; "all" = không lọc nhóm đó.
    - Không có JS: mọi thẻ vẫn hiển thị (chip không có tác dụng).
@@ -31,6 +34,7 @@
     var items = toArray(list.children);
     var empty = document.querySelector('[data-filter-empty]');
     var status = document.querySelector('[data-filter-status]');
+    var unit = filter.getAttribute('data-filter-unit') || 'dự án';
 
     var selected = {};
     groups.forEach(function (group) {
@@ -54,7 +58,7 @@
         if (show) count += 1;
       });
       if (empty) empty.hidden = count > 0;
-      if (status) status.textContent = 'Hiển thị ' + count + ' dự án';
+      if (status) status.textContent = 'Hiển thị ' + count + ' ' + unit;
 
       // Vị trí các phần tử bên dưới thay đổi => cập nhật ScrollTrigger (animation)
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();
@@ -73,6 +77,28 @@
           selected[key] = chip.getAttribute('data-filter-value');
           apply();
         });
+      });
+    });
+
+    // ?<nhóm>=<giá trị> trên URL => chọn sẵn chip tương ứng
+    var params = window.location.search.slice(1).split('&');
+    params.forEach(function (pair) {
+      var kv = pair.split('=');
+      if (kv.length !== 2) return;
+      var key, value;
+      try {
+        key = decodeURIComponent(kv[0]);
+        value = decodeURIComponent(kv[1].replace(/\+/g, ' '));
+      } catch (err) {
+        return; // %-encoding sai => bỏ qua
+      }
+      // So sánh trực tiếp (không ghép chuỗi URL vào selector)
+      var group = groups.filter(function (g) {
+        return g.getAttribute('data-filter-group') === key;
+      })[0];
+      if (!group) return;
+      toArray(group.querySelectorAll('[data-filter-value]')).forEach(function (chip) {
+        if (chip.getAttribute('data-filter-value') === value) chip.click();
       });
     });
   }

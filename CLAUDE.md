@@ -50,11 +50,22 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   sustainable-fabrics, hotel-uniforms, corporate-merchandise) dùng chung `css/pages/solutions.css`, ảnh ở `assets/images/solutions/`.
   6 LP cùng 1 khung (Intro · PROBLEMS · SOLUTION · ITEMS · CASES · FLOW · FAQ · OTHER SOLUTIONS): sửa khung thì sửa đủ 6 trang.
   Liên kết dự án trên LP trỏ tới trang mẫu `cases/sample-case/` (chờ CMS).
-- Bộ lọc dự án `js/filter.js` (chỉ `cases/` nạp, sau `main.js`): `[data-filter="<id danh sách>"]`, nhóm `[data-filter-group]`,
-  nút `[data-filter-value]` + `aria-pressed`; item lọc theo `data-industry` / `data-service` (AND), ẩn bằng `hidden`.
+- Nhóm Bài viết: `columns/` + `columns/sample-post/` (Chuyên mục), `blogs/` + `blogs/sample-post/` (Blog) dùng chung
+  `css/pages/posts.css`, ảnh ở `assets/images/posts/`; icon CTA bên cạnh `assets/icons/gift.svg`, `check-sm.svg`, `phone.svg`.
+  Lớp chính: `.post-filter` (tab danh mục = `.filter` không khung), `.post-feature` (PICK UP), `.post-grid`/`.post-card` (+ `--related`),
+  `.blog-list`/`.post-row`, `.post-layout` (thân bài 816 + sidebar 320), `.article` (`__title`, `__h2` (+ `--sm`), `__h3`, `__figure`),
+  `.toc`, `.article-cta`, `.supervisor`, `.share`, `.side-box`, `.side-cta` (bám theo khi cuộn, chỉ desktop ≥1025px),
+  `.info-table.article-table`, `.article-gallery`. LƯU Ý: `.post-list` / `.post-item` là của TOP, không dùng lại tên này.
+- Bộ lọc `js/filter.js` (`cases/`, `columns/`, `blogs/` nạp, sau `main.js`): `[data-filter="<id danh sách>"]`, nhóm `[data-filter-group]`,
+  nút `[data-filter-value]` + `aria-pressed`; item lọc theo `data-<nhóm>` (vd `data-industry`, `data-category`; nhiều nhóm = AND), ẩn bằng `hidden`.
+  `data-filter-unit` = đơn vị trong câu thông báo (mặc định "dự án"). URL `?<nhóm>=<giá trị>` chọn sẵn chip
+  (vd link "Danh mục" ở trang bài viết: `columns/?category=fabric`).
   Lọc phía client trên dữ liệu tĩnh; phân trang hiện là giao diện tĩnh (chờ CMS).
+- Chia sẻ `js/share.js` (trang chi tiết bài viết, sau `main.js`): `[data-share]`; Facebook / LINE: JS gắn link trang chia sẻ chính thức
+  theo URL hiện tại; "Sao chép liên kết" + thông báo `aria-live`. Zalo cần Zalo SDK + OA ID => chưa gắn link (TODO trong file).
 - Khung giữ chỗ chưa có dữ liệu thật (bản đồ "Nhúng Google Maps", "Logo chứng nhận"): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
-- Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh, vd `cases/sample-case/`, `columns/sample-post/`.
+- Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh: `cases/sample-case/`, `columns/sample-post/`, `blogs/sample-post/`.
+  Liên kết tới bài khác (phổ biến / liên quan / trước – sau) tạm trỏ về chính trang mẫu.
 - Form liên hệ: hiện chỉ làm giao diện + luồng nhập → xác nhận → hoàn tất, CHƯA gửi dữ liệu thật.
 - Mỗi giai đoạn làm trên nhánh `feature/...`; chỉ push khi người dùng xác nhận. Sau mỗi giai đoạn so ảnh chụp TOP với ảnh mốc.
 

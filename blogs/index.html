@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | FUJISAKI TEXTILE VIETNAM</title>
+  <meta name="description" content="Blog của FUJISAKI TEXTILE VIETNAM: thông báo, triển lãm &amp; sự kiện, báo cáo nhà máy và blog nhân viên.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Font: Google Fonts (nguồn font khai báo trong css/fonts.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Thứ tự CSS: fonts -> global -> components -> header -> footer -> (trang) -> responsive (luôn cuối) -->
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/pages/posts.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="image" href="../assets/images/posts/blogs-header.jpg" fetchpriority="high">
+</head>
+<!-- Blog – Figma 2027:11315. Trang danh sách CMS: bản tĩnh, mọi bài dẫn tới trang mẫu sample-post/.
+     Nội dung placeholder giữ nguyên cho tới khi khách hàng cung cấp. -->
+<body data-page="blogs">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div data-include="header"></div>
+
+  <main id="main">
+    <!-- ===== PageHeader (Own) ===== -->
+    <section class="page-header is-dark" aria-labelledby="page-title">
+      <img class="page-header__bg" src="../assets/images/posts/blogs-header.jpg" alt="" width="1600" height="1794" fetchpriority="high">
+      <div class="container page-header__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a href="../">TOP</a></li>
+            <li class="breadcrumb__item" aria-current="page">Blog</li>
+          </ol>
+        </nav>
+        <div class="page-header__titles" data-anim="text">
+          <p class="eyebrow eyebrow--on-dark">BLOG</p>
+          <h1 class="page-header__title" id="page-title">Blog</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tab danh mục + danh sách + phân trang (2027:11318) ===== -->
+    <section class="section" aria-label="Danh sách bài viết">
+      <div class="container section__inner posts__inner posts__inner--list">
+        <!-- Tab danh mục: js/filter.js (mở sẵn qua ?category=<giá trị>) -->
+        <div class="filter post-filter" data-filter="blog-list" data-filter-unit="bài viết" data-anim="fade">
+          <div class="filter__group" role="group" aria-label="Danh mục" data-filter-group="category">
+            <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">Tất cả</button>
+            <button class="filter__chip" type="button" data-filter-value="news" aria-pressed="false">Thông báo</button>
+            <button class="filter__chip" type="button" data-filter-value="event" aria-pressed="false">Triển lãm &amp; sự kiện</button>
+            <button class="filter__chip" type="button" data-filter-value="factory" aria-pressed="false">Báo cáo nhà máy</button>
+            <button class="filter__chip" type="button" data-filter-value="staff" aria-pressed="false">Blog nhân viên</button>
+          </div>
+        </div>
+        <p class="sr-only" data-filter-status aria-live="polite"></p>
+
+        <ul class="blog-list" id="blog-list" data-anim="stagger">
+          <li data-category="news">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-03.jpg" alt="" width="1600" height="2392" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Thông báo</span>
+                </div>
+                <h2 class="post-row__title">Thông báo nghỉ lễ cuối năm và năm mới</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="event">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-15.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Triển lãm &amp; sự kiện</span>
+                </div>
+                <h2 class="post-row__title">Tham gia triển lãm "XXXX 2026"</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="factory">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-16.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Báo cáo nhà máy</span>
+                </div>
+                <h2 class="post-row__title">Đã đưa vào vận hành dây chuyền nhuộm mới</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="staff">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-17.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Blog nhân viên</span>
+                </div>
+                <h2 class="post-row__title">Chuyến khảo sát thị trường vải Việt Nam</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="news">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-14.jpg" alt="" width="1600" height="2133" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Thông báo</span>
+                </div>
+                <h2 class="post-row__title">Website đã được làm mới</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="factory">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-05.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Báo cáo nhà máy</span>
+                </div>
+                <h2 class="post-row__title">Một ngày của đội quản lý chất lượng</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="event">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-06.jpg" alt="" width="1600" height="900" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Triển lãm &amp; sự kiện</span>
+                </div>
+                <h2 class="post-row__title">Báo cáo tham gia triển lãm "XXXX EXPO"</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+          <li data-category="staff">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media post-row__media">
+                <img src="../assets/images/posts/post-18.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date" datetime="2026-10-01">2026.10.01</time>
+                  <span class="chip">Blog nhân viên</span>
+                </div>
+                <h2 class="post-row__title">Giới thiệu thành viên mới</h2>
+                <p class="post-row__text">Đoạn trích. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu. Văn bản mẫu.</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <p class="filter__empty" data-filter-empty hidden>Không có bài viết phù hợp với danh mục đã chọn.</p>
+
+        <!-- Phân trang: bản tĩnh (trang 2 trở đi chưa có) – CMS sẽ sinh link thật -->
+        <nav class="pagination" aria-label="Phân trang">
+          <ul class="pagination__list">
+            <li><span class="pagination__item is-disabled" aria-hidden="true">‹</span></li>
+            <li><a class="pagination__item" href="./" aria-current="page">1</a></li>
+            <li><span class="pagination__item">2</span></li>
+            <li><span class="pagination__item">3</span></li>
+            <li><span class="pagination__item" aria-hidden="true">…</span></li>
+            <li><span class="pagination__item">10</span></li>
+            <li><span class="pagination__item" aria-hidden="true">›</span></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== CTA dùng chung (components/cta.html) ===== -->
+    <div data-include="cta"></div>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <!-- GSAP 3.15.1 (jsDelivr, version cố định + SRI) – nâng version: đổi số VÀ tính lại hash -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous" defer></script>
+  <script src="../js/includes.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/filter.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+</body>
+</html>

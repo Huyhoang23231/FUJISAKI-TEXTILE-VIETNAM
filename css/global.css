@@ -22,6 +22,10 @@
   --color-border: #e5e5e2;
   --color-white: #ffffff;
   --color-on-dark-muted: #b9bdc3;      /* chữ phụ trên nền tối (CTA) */
+  --color-on-dark-light: #e8e9eb;      /* chữ danh sách trên nền tối (CTA bên cạnh bài viết) */
+  --overlay-side-cta: linear-gradient(180deg, rgba(17, 20, 24, 0.15) 0%, #111418 100%);
+  --color-on-dark-divider: rgba(255, 255, 255, 0.12); /* đường kẻ trên nền tối (CTA bên cạnh bài viết) */
+  --color-accent-tint-dark: rgba(208, 49, 45, 0.22);   /* nền vòng tròn dấu tích trên nền tối */
   --color-on-dark-soft: rgba(255, 255, 255, 0.82);       /* #ffffffd1 – đoạn dẫn KV */
   --color-on-dark-breadcrumb: rgba(255, 255, 255, 0.72); /* #ffffffb8 – breadcrumb PageHeader */
   --color-placeholder: #eef0ee;        /* khung giữ chỗ bản đồ (ACCESS) */
@@ -61,6 +65,7 @@
   --fs-h2-lg: 36px;       /* tiêu đề mở đầu căn giữa (capabilities, sustainability) */
   --fs-h2: 32px;          /* tiêu đề section */
   --fs-h3-2xl: 28px;      /* tiêu đề POINT (capabilities) */
+  --fs-h2-article: 26px;  /* tiêu đề h2 trong bài viết (chuyên mục) */
   --fs-h3-xl: 24px;       /* năm (HISTORY), tiêu đề thẻ liên kết lớn */
   --fs-h3-lg: 22px;       /* tiêu đề thẻ lớn, tiêu đề cột */
   --fs-h3-md: 20px;       /* tiêu đề thẻ thế mạnh / dự án (Giải pháp) */

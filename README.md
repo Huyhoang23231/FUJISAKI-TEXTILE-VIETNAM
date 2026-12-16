@@ -50,12 +50,14 @@ Website/
 │   ├── pages/service.css         # Trang Dịch vụ
 │   ├── pages/cases.css           # Danh sách dự án + chi tiết dự án
 │   ├── pages/solutions.css       # Giải pháp sản xuất + 6 LP theo ngành
+│   ├── pages/posts.css           # Chuyên mục + Blog (danh sách, chi tiết)
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
 │   ├── i18n.js                   # Khung đa ngôn ngữ (chưa có bản dịch)
 │   ├── main.js                   # Menu mobile, dropdown, Language Select, FAQ, header khi cuộn
-│   ├── filter.js                 # Bộ lọc dự án (chỉ trang cases/)
+│   ├── filter.js                 # Bộ lọc theo chip (cases/, columns/, blogs/), hỗ trợ ?<nhóm>=<giá trị>
+│   ├── share.js                  # Nút chia sẻ / sao chép liên kết (trang chi tiết bài viết)
 │   └── animation.js              # Animation GSAP (ScrollTrigger + SplitText), an toàn khi CDN lỗi
 ├── index.html                    # Trang TOP
 ├── about/index.html              # Giới thiệu công ty
@@ -67,6 +69,10 @@ Website/
 ├── solutions/index.html          # Giải pháp sản xuất
 ├── solutions/<slug>/index.html   # 6 LP theo ngành (apparel-brands, lifestyle-goods, functional-wear,
 │                                 #   sustainable-fabrics, hotel-uniforms, corporate-merchandise)
+├── columns/index.html            # Chuyên mục (tab danh mục + PICK UP)
+├── columns/sample-post/index.html # Chi tiết chuyên mục (trang mẫu tĩnh cho CMS, có sidebar)
+├── blogs/index.html              # Blog (tab danh mục)
+├── blogs/sample-post/index.html  # Chi tiết blog (trang mẫu tĩnh cho CMS)
 ├── terms/index.html              # Điều khoản sử dụng (trang mẫu cho các trang con)
 ├── privacy/index.html            # Chính sách bảo mật
 ├── CLAUDE.md                     # Quy ước dự án
