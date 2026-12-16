@@ -1,0 +1,625 @@
+/* ==========================================================================
+   contact.css – Nhóm Câu hỏi thường gặp & Liên hệ
+   faqs/ (2027:11513) · contact/ (2027:11638) · contact/confirm/ (2027:11785)
+   · contact/thanks/ (2027:12293). Chỉ các trang này nạp file. Responsive ở cuối file.
+   ========================================================================== */
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+/* Mục lục danh mục (link trong trang) */
+.faq-nav {
+  padding: var(--space-64) 0 var(--space-32);
+}
+
+.faq-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  list-style: none;
+}
+
+/* Figma: chip cao 36 (padding 6/14 + viền 1px) */
+.faq-nav .chip {
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-14);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.faq-nav .chip:hover {
+  border-color: var(--color-text);
+}
+
+/* Nhóm câu hỏi: padding 40, tiêu đề "■ ..." 24px, gap 16 */
+.faq-group {
+  padding-block: var(--space-40);
+}
+
+.faq-group__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.faq-group__title {
+  font-size: var(--fs-h3-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+/* Câu trả lời trong trang FAQ: 15px, xám (Figma) */
+.faq-group .faq-item__answer {
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Liên hệ – tiêu đề + 3 kênh liên hệ
+   ========================================================================== */
+.contact-intro__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  text-align: center;
+}
+
+.contact-intro__title {
+  font-size: var(--fs-h3-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.contact-intro__lead {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.section ul.contact-channels {
+  list-style: none;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  height: 100%;
+  padding: var(--space-28);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+/* Khung icon (Figma: chữ MAIL / TEL / CHAT trong vòng tròn, chờ icon chính thức) */
+.icon-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+}
+
+.icon-badge--lg {
+  width: 72px;
+  height: 72px;
+}
+
+.contact-card__label {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.contact-card__value {
+  font-size: var(--fs-h3-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+a.contact-card__value:hover {
+  color: var(--color-accent);
+}
+
+.contact-card__note {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Khung form (nền xám, cột 800px): nhập · xác nhận · hoàn tất
+   ========================================================================== */
+.form-section {
+  padding-block: var(--space-64);
+  background-color: var(--color-bg-muted);
+}
+
+.form-section__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  max-width: calc(var(--container-narrow-max) + var(--container-pad) * 2);
+}
+
+.form-section__inner--thanks {
+  gap: var(--space-40);
+}
+
+/* ---------- Bước 1 · 2 · 3 ---------- */
+.form-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+}
+
+.form-steps__item {
+  padding: var(--space-16) var(--space-8);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.form-steps__item[aria-current="step"] {
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+/* ---------- Form nhập ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+/* <legend> không nhận gap của fieldset */
+legend.form-label {
+  margin-bottom: var(--space-8);
+}
+
+/* Nhãn "Bắt buộc" (nền tối) / "Không bắt buộc" (nền xám) */
+.form-badge {
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-field);
+  background-color: var(--color-text);
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-white);
+}
+
+.form-badge--optional {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* Loại yêu cầu: lựa chọn dạng nút */
+.form-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+}
+
+.form-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background-color: var(--color-white);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.form-option:hover {
+  border-color: var(--color-text);
+}
+
+/* Radio / checkbox tự vẽ theo Figma (◉ / ○ / ☐) – vẫn là input thật */
+.form-option input,
+.form-consent input {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border: 1.5px solid var(--color-text);
+  background-color: var(--color-white);
+  appearance: none;
+  cursor: pointer;
+}
+
+.form-option input {
+  border-radius: 50%;
+}
+
+.form-option input:checked {
+  background: radial-gradient(circle, var(--color-text) 0 3.5px, var(--color-white) 4px);
+}
+
+.form-consent input:checked {
+  border-color: var(--color-text);
+  background: var(--color-text) url("../../assets/icons/form-check.svg") center / 11px no-repeat;
+}
+
+.form-option input:focus-visible,
+.form-consent input:focus-visible {
+  outline-offset: 2px;
+}
+
+/* Ô nhập: icon 20 + chữ 14, padding 14/16, viền 1px, bo 10 */
+.form-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-14) var(--space-16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-field);
+  background-color: var(--color-white);
+  transition: border-color var(--transition-fast);
+}
+
+.form-control:hover {
+  border-color: var(--color-text-muted);
+}
+
+.form-control:focus-within {
+  border-color: var(--color-text);
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.form-control__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.form-control__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+
+.form-control__input:focus {
+  outline: none;
+}
+
+.form-control__input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Select: mũi tên bên phải */
+.form-control--select .form-control__input {
+  padding-right: var(--space-24);
+  appearance: none;
+  cursor: pointer;
+}
+
+.form-control--select .form-control__input:invalid {
+  color: var(--color-text-muted);
+}
+
+.form-control--select .form-control__input option {
+  color: var(--color-text);
+}
+
+.form-control__chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--space-16);
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Textarea: cao 200 */
+.form-control--textarea {
+  align-items: flex-start;
+  height: 200px;
+}
+
+.form-control__input--textarea {
+  align-self: stretch;
+  resize: vertical;
+}
+
+/* Đính kèm tệp: viền nét đứt, input thật phủ toàn ô */
+.form-control--file {
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.form-control--file .form-control__file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.form-control__file-text {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.form-control__file-text.is-filled {
+  color: var(--color-text);
+}
+
+/* Lỗi nhập (tự đặt: Figma chưa có trạng thái lỗi) */
+.form-error {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+}
+
+.form-field.is-invalid .form-control,
+.form-field.is-invalid .form-option {
+  border-color: var(--color-accent);
+}
+
+.form-consent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.form-consent__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  cursor: pointer;
+}
+
+.form-consent__label a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-consent__label a:hover {
+  color: var(--color-accent);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+.form-notice {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---------- Xác nhận ---------- */
+.confirm-lead {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.info-table.confirm-table th {
+  width: 220px;
+}
+
+/* Nội dung nhiều dòng: giữ xuống dòng của người nhập */
+.confirm-table td {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Hoàn tất ---------- */
+.thanks-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-20);
+  padding: var(--space-56) var(--space-48);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+.thanks-card__title {
+  font-size: var(--fs-h3-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-heading);
+}
+
+.thanks-card__text {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.thanks-help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-muted);
+  text-align: left;
+}
+
+.thanks-help__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.thanks-help__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.thanks-help__contact {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.thanks-help__contact a:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- WHILE YOU WAIT ---------- */
+.section ul.wait-grid {
+  list-style: none;
+}
+
+.wait-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.wait-card__media {
+  width: 100%;
+  height: 180px;
+}
+
+.wait-card__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  transition: color var(--transition-fast);
+}
+
+.wait-card:hover .wait-card__title,
+.wait-card:focus-visible .wait-card__title {
+  color: var(--color-accent);
+}
+
+.wait-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .faq-nav {
+    padding-top: var(--space-48);
+  }
+
+  .contact-card {
+    padding: var(--space-24) var(--space-16);
+  }
+
+  .contact-card__value {
+    font-size: var(--fs-h3);
+  }
+
+  .form-section {
+    padding-block: var(--space-48);
+  }
+
+  .thanks-card {
+    padding: var(--space-48) var(--space-32);
+  }
+}
+
+@media (max-width: 767px) {
+  .faq-nav {
+    padding: var(--space-40) 0 var(--space-16);
+  }
+
+  .faq-group {
+    padding-block: var(--space-32);
+  }
+
+  .contact-card {
+    padding: var(--space-24);
+  }
+
+  .form-section {
+    padding-block: var(--space-40);
+  }
+
+  .form-section__inner,
+  .form {
+    gap: var(--space-24);
+  }
+
+  .form-steps__item {
+    padding: var(--space-12) var(--space-4);
+    font-size: var(--fs-xs);
+  }
+
+  .info-table.confirm-table th {
+    width: auto;
+  }
+
+  .thanks-card {
+    padding: var(--space-40) var(--space-20);
+  }
+
+  .thanks-help {
+    padding: var(--space-20);
+  }
+}

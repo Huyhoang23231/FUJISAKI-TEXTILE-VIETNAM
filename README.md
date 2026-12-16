@@ -51,6 +51,7 @@ Website/
 │   ├── pages/cases.css           # Danh sách dự án + chi tiết dự án
 │   ├── pages/solutions.css       # Giải pháp sản xuất + 6 LP theo ngành
 │   ├── pages/posts.css           # Chuyên mục + Blog (danh sách, chi tiết)
+│   ├── pages/contact.css         # Câu hỏi thường gặp + Liên hệ (nhập, xác nhận, hoàn tất)
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
@@ -58,6 +59,7 @@ Website/
 │   ├── main.js                   # Menu mobile, dropdown, Language Select, FAQ, header khi cuộn
 │   ├── filter.js                 # Bộ lọc theo chip (cases/, columns/, blogs/), hỗ trợ ?<nhóm>=<giá trị>
 │   ├── share.js                  # Nút chia sẻ / sao chép liên kết (trang chi tiết bài viết)
+│   ├── contact-form.js           # Luồng form liên hệ nhập → xác nhận → hoàn tất (chưa gửi dữ liệu)
 │   └── animation.js              # Animation GSAP (ScrollTrigger + SplitText), an toàn khi CDN lỗi
 ├── index.html                    # Trang TOP
 ├── about/index.html              # Giới thiệu công ty
@@ -73,6 +75,10 @@ Website/
 ├── columns/sample-post/index.html # Chi tiết chuyên mục (trang mẫu tĩnh cho CMS, có sidebar)
 ├── blogs/index.html              # Blog (tab danh mục)
 ├── blogs/sample-post/index.html  # Chi tiết blog (trang mẫu tĩnh cho CMS)
+├── faqs/index.html               # Câu hỏi thường gặp
+├── contact/index.html            # Liên hệ (form)
+├── contact/confirm/index.html    # Xác nhận nội dung đã nhập
+├── contact/thanks/index.html     # Gửi thành công
 ├── terms/index.html              # Điều khoản sử dụng (trang mẫu cho các trang con)
 ├── privacy/index.html            # Chính sách bảo mật
 ├── CLAUDE.md                     # Quy ước dự án

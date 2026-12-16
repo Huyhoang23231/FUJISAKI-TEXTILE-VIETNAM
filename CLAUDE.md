@@ -66,7 +66,16 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - Khung giữ chỗ chưa có dữ liệu thật (bản đồ "Nhúng Google Maps", "Logo chứng nhận"): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
 - Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh: `cases/sample-case/`, `columns/sample-post/`, `blogs/sample-post/`.
   Liên kết tới bài khác (phổ biến / liên quan / trước – sau) tạm trỏ về chính trang mẫu.
+- Nhóm Câu hỏi thường gặp & Liên hệ: `faqs/`, `contact/`, `contact/confirm/`, `contact/thanks/` dùng chung `css/pages/contact.css`,
+  ảnh ở `assets/images/contact/`, icon ô nhập `assets/icons/form-*.svg`. Chỉ `faqs/` có CTA; confirm/thanks có `noindex`.
+  Lớp chính: `.faq-nav`, `.faq-group` (dùng `.faq-list` chung), `.contact-card`, `.icon-badge`, `.form-section`, `.form-steps`
+  (`aria-current="step"`), `.form`/`.form-field`/`.form-label`/`.form-badge` (+ `--optional`)/`.form-option`/`.form-control`
+  (+ `--select`/`--textarea`/`--file`)/`.form-error`/`.form-consent`/`.form-actions`, `.confirm-table`, `.thanks-card`, `.wait-card`.
 - Form liên hệ: hiện chỉ làm giao diện + luồng nhập → xác nhận → hoàn tất, CHƯA gửi dữ liệu thật.
+  `js/contact-form.js` (chỉ 3 trang contact nạp, sau `main.js`): form `[data-contact-flow]` (mỗi ô `[data-field]`, nhãn `[data-field-label]`)
+  kiểm tra nhập bằng tiếng Việt, lưu tạm `sessionStorage` rồi sang `confirm/`; trang xác nhận đổ dữ liệu vào `[data-confirm="<name>"]`
+  (textContent, không dùng innerHTML); nút `[data-contact-send]` xoá dữ liệu tạm và sang `thanks/`. Khi có backend: gửi dữ liệu tại TODO trong file.
+  LƯU Ý: `main.js` còn `initContactForm()` cũ (bắt `[data-contact-form]` + `form.reset()`) – KHÔNG dùng `data-contact-form` cho form mới.
 - Mỗi giai đoạn làm trên nhánh `feature/...`; chỉ push khi người dùng xác nhận. Sau mỗi giai đoạn so ảnh chụp TOP với ảnh mốc.
 
 ## Đa ngôn ngữ
