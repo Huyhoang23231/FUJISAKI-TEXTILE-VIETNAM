@@ -49,6 +49,7 @@ Website/
 │   ├── pages/about.css           # Nhóm trang Giới thiệu công ty (about, capabilities, sustainability)
 │   ├── pages/service.css         # Trang Dịch vụ
 │   ├── pages/cases.css           # Danh sách dự án + chi tiết dự án
+│   ├── pages/solutions.css       # Giải pháp sản xuất + 6 LP theo ngành
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
@@ -63,6 +64,9 @@ Website/
 ├── service/index.html            # Dịch vụ
 ├── cases/index.html              # Dự án tiêu biểu (có bộ lọc)
 ├── cases/sample-case/index.html  # Chi tiết dự án (trang mẫu tĩnh cho CMS)
+├── solutions/index.html          # Giải pháp sản xuất
+├── solutions/<slug>/index.html   # 6 LP theo ngành (apparel-brands, lifestyle-goods, functional-wear,
+│                                 #   sustainable-fabrics, hotel-uniforms, corporate-merchandise)
 ├── terms/index.html              # Điều khoản sử dụng (trang mẫu cho các trang con)
 ├── privacy/index.html            # Chính sách bảo mật
 ├── CLAUDE.md                     # Quy ước dự án

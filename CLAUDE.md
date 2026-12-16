@@ -46,6 +46,10 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Dùng chung (components.css): `.info-table` (+ `__highlight`; trước là `.profile-table`), `.stat-grid` (`--3`/`--4`),
   `.solution-link` (+ `--sm`), `.case-tags`/`.case-tag` (+ `--service`), `.case-card__meta`, `.case-card__media--sm`,
   `.step-card--outline`, `.filter`, `.pagination`, `.breadcrumb-bar` + `.breadcrumb--light`, `.prev-next`.
+- Nhóm Giải pháp sản xuất: `solutions/` + 6 LP `solutions/<slug>/` (apparel-brands, lifestyle-goods, functional-wear,
+  sustainable-fabrics, hotel-uniforms, corporate-merchandise) dùng chung `css/pages/solutions.css`, ảnh ở `assets/images/solutions/`.
+  6 LP cùng 1 khung (Intro · PROBLEMS · SOLUTION · ITEMS · CASES · FLOW · FAQ · OTHER SOLUTIONS): sửa khung thì sửa đủ 6 trang.
+  Liên kết dự án trên LP trỏ tới trang mẫu `cases/sample-case/` (chờ CMS).
 - Bộ lọc dự án `js/filter.js` (chỉ `cases/` nạp, sau `main.js`): `[data-filter="<id danh sách>"]`, nhóm `[data-filter-group]`,
   nút `[data-filter-value]` + `aria-pressed`; item lọc theo `data-industry` / `data-service` (AND), ẩn bằng `hidden`.
   Lọc phía client trên dữ liệu tĩnh; phân trang hiện là giao diện tĩnh (chờ CMS).

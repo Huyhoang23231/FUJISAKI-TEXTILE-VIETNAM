@@ -63,8 +63,11 @@
   --fs-h3-2xl: 28px;      /* tiêu đề POINT (capabilities) */
   --fs-h3-xl: 24px;       /* năm (HISTORY), tiêu đề thẻ liên kết lớn */
   --fs-h3-lg: 22px;       /* tiêu đề thẻ lớn, tiêu đề cột */
+  --fs-h3-md: 20px;       /* tiêu đề thẻ thế mạnh / dự án (Giải pháp) */
   --fs-h3: 18px;          /* tiêu đề thẻ */
   --fs-lead: 18px;        /* đoạn dẫn KV */
+  --fs-badge: 26px;       /* số trong vòng tròn 80px (Giải pháp) */
+  --fs-lg: 17px;          /* nội dung thẻ vấn đề (Giải pháp) */
   --fs-md: 16px;          /* lead section, tiêu đề bài viết, câu hỏi FAQ */
   --fs-body: 15px;        /* đoạn văn, button */
   --fs-sm: 14px;          /* menu, mô tả thẻ */

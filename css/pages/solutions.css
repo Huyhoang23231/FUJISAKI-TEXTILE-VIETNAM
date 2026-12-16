@@ -1,0 +1,358 @@
+/* ==========================================================================
+   pages/solutions.css – Nhóm "Giải pháp sản xuất"
+   - solutions/ (Figma 08_生産ソリューション, 2027:9783)
+   - 6 LP theo ngành: solutions/<slug>/ (Figma 2027:9916, 10104, 10292, 10480, 10668, 10856)
+     dùng chung 1 khung: Intro · PROBLEMS · SOLUTION · ITEMS · CASES · FLOW · FAQ · OTHER SOLUTIONS
+   Chỉ nhóm trang này nạp file. Component dùng chung: components.css.
+   ========================================================================== */
+
+/* Lưới thẻ dạng <ul>: bỏ dấu đầu dòng (li bọc thẻ <a>) */
+.section ul.grid {
+  list-style: none;
+}
+
+/* ---------- Số trong vòng tròn 80px (COMMON STRENGTHS, PROBLEMS) ---------- */
+.num-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  font-size: var(--fs-badge);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   solutions/ – FOR YOUR BUSINESS: thẻ giải pháp 2 cột (ảnh 260 + nội dung padding 32)
+   ========================================================================== */
+.solution-tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+
+.solution-tile:hover,
+.solution-tile:focus-visible {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Figma: các thẻ cố định cao 538 (kể cả hàng có tiêu đề 1 dòng) – chỉ desktop */
+@media (min-width: 1025px) {
+  .solution-tile {
+    min-height: 538px;
+  }
+}
+
+/* Chip trong nhóm trang này: Figma cao 36 (padding 6/14 + viền 1px) */
+.solution-tile .chip,
+.case-card > .chip {
+  padding: var(--space-6) var(--space-14);
+}
+
+.solution-tile__media {
+  width: 100%;
+  height: 260px;
+  flex-shrink: 0;
+}
+
+.solution-tile__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--space-32);
+}
+
+.solution-tile__title {
+  font-size: var(--fs-h3-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  transition: color var(--transition-fast);
+}
+
+.solution-tile:hover .solution-tile__title,
+.solution-tile:focus-visible .solution-tile__title {
+  color: var(--color-accent);
+}
+
+.solution-tile__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ---------- COMMON STRENGTHS: thẻ viền, căn giữa ---------- */
+.strength-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  height: 100%;
+  padding: var(--space-32);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.strength-card__title {
+  font-size: var(--fs-h3-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.strength-card__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* Nút "Xem tất cả dự án" cuối section CASES */
+.solutions-cases__more {
+  align-self: flex-start;
+}
+
+/* ==========================================================================
+   LP – Intro: chữ (gap 24) + ảnh 560x400
+   ========================================================================== */
+.lp-intro__body {
+  gap: var(--space-24);
+}
+
+.lp-intro__media {
+  aspect-ratio: 560 / 400;
+}
+
+/* ---------- PROBLEMS: 3 thẻ trắng căn giữa + dòng dẫn ---------- */
+.problem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  height: 100%;
+  padding: var(--space-32);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  text-align: center;
+}
+
+.problem-card__text {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+}
+
+.lp-problems__inner {
+  align-items: center;
+}
+
+.lp-problems__lead {
+  width: 100%;
+  font-size: var(--fs-h3-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  text-align: center;
+}
+
+/* ---------- SOLUTION: 3 hàng POINT xen kẽ, ảnh 560x320, chữ gap 16 ---------- */
+.lp-points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+.lp-point__media {
+  aspect-ratio: 560 / 320;
+}
+
+.lp-point__body {
+  gap: var(--space-16);
+}
+
+.lp-point__title {
+  font-size: var(--fs-h3-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+/* ---------- ITEMS: 3 cột, gap 48 / 24, thẻ trắng padding 16 ---------- */
+.item-grid {
+  gap: var(--section-gap) var(--space-24);
+}
+
+.item-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  height: 100%;
+  padding: var(--space-16);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.item-card__media {
+  width: 100%;
+  height: 180px;
+}
+
+.item-card__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+/* ---------- CASES (LP): 2 cột, ảnh 260, tiêu đề 20, 3 dòng mô tả ---------- */
+.lp-cases .case-card__media {
+  height: 260px;
+}
+
+.lp-cases .case-card__title {
+  font-size: var(--fs-h3-md);
+}
+
+/* ---------- FLOW (LP): 5 bước, thẻ trắng trên nền xám ---------- */
+.lp-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-12);
+  width: 100%;
+  list-style: none;
+}
+
+.lp-flow .step-card {
+  height: 100%;
+  background-color: var(--color-white);
+}
+
+/* ---------- OTHER SOLUTIONS: 5 thẻ nhỏ, section padding 64 ---------- */
+.lp-others {
+  padding-block: var(--space-64);
+}
+
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-16);
+  width: 100%;
+  list-style: none;
+}
+
+.other-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  height: 100%;
+  padding: var(--space-20);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  transition: box-shadow var(--transition-base);
+}
+
+.other-card:hover,
+.other-card:focus-visible {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.other-card__media {
+  width: 100%;
+  height: 110px;
+}
+
+.other-card__title {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  transition: color var(--transition-fast);
+}
+
+.other-card:hover .other-card__title,
+.other-card:focus-visible .other-card__title {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Responsive (chỉ nhóm trang solutions)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .solution-tile__media {
+    height: 220px;
+  }
+
+  .solution-tile__body {
+    padding: var(--space-24);
+  }
+
+  .lp-cases .case-card__media {
+    height: 220px;
+  }
+
+  .lp-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .other-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-point__media,
+  .lp-intro__media {
+    flex-basis: 45%;
+  }
+}
+
+@media (max-width: 767px) {
+  .strength-card,
+  .problem-card {
+    padding: var(--space-24);
+  }
+
+  .num-badge {
+    width: 64px;
+    height: 64px;
+    font-size: var(--fs-h3-lg);
+  }
+
+  /* 2 cột (hơn .grid--3 => 1 cột của responsive.css) */
+  .grid.item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  .item-card {
+    padding: var(--space-12);
+  }
+
+  .item-card__media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .item-card__title {
+    font-size: var(--fs-sm);
+  }
+
+  .lp-cases .case-card__media {
+    height: auto;
+    aspect-ratio: 584 / 260;
+  }
+
+  .lp-flow,
+  .other-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lp-others {
+    padding-block: var(--section-pad-y);
+  }
+}
