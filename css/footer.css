@@ -1,0 +1,254 @@
+/* ==========================================================================
+   footer.css – Footer (Own), Figma node 2029:3508
+   --------------------------------------------------------------------------
+   Nền #f4f4f2, padding 72 / 32, gap 48. Hàng trên: cột công ty (340px)
+   + 4 cột link (gap 40). Hàng dưới: copyright + chuyển ngôn ngữ (12px).
+   ========================================================================== */
+
+.site-footer {
+  padding-top: var(--space-72);
+  padding-bottom: var(--space-32);
+  background-color: var(--color-bg-muted);
+  color: var(--color-text);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-48);
+}
+
+.site-footer__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-40);
+}
+
+/* ---------- Cột công ty ---------- */
+.site-footer__company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  flex: 0 0 340px;
+  max-width: 340px;
+}
+
+/* Wordmark 300px ở trên, emblem 208x100 căn giữa bên dưới (gap 10) */
+.site-footer__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.site-footer__wordmark {
+  width: 300px;
+  height: auto;
+}
+
+.site-footer__emblem {
+  width: 208px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.site-footer__name {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+}
+
+.site-footer__address {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--fs-xs);
+  font-style: normal;
+  line-height: var(--lh-ui);
+  color: var(--color-text-muted);
+}
+
+.site-footer__tel:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer__hq {
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast);
+}
+
+.site-footer__hq:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Mạng xã hội (pill trắng) ---------- */
+.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+/*
+  Micro interaction (tự thiết kế – Figma không có trạng thái):
+  - Hover   : nút nhấc lên 2px, viền + nền nhạt + bóng theo màu thương hiệu,
+              icon "nảy" nhẹ. Chữ giữ màu đậm để luôn đủ tương phản (LINE xanh lá rất nhạt).
+  - Active  : nhấn xuống (scale 0.96).
+  - Focus   : viền focus theo màu thương hiệu (khi đã có href và dùng bàn phím).
+  Kích thước nút không đổi => không làm xê dịch bố cục.
+*/
+.social-pill {
+  --social-color: var(--color-text);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: calc(var(--space-8) - 1px) calc(var(--space-14) - 1px) calc(var(--space-8) - 1px) calc(var(--space-12) - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+    background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.social-pill[data-social="facebook"] { --social-color: var(--color-facebook); }
+.social-pill[data-social="zalo"] { --social-color: var(--color-zalo); }
+.social-pill[data-social="line"] { --social-color: var(--color-line); }
+
+.social-pill img {
+  transition: transform var(--transition-fast);
+}
+
+.social-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--social-color);
+  background-color: #f7f9ff; /* fallback khi trình duyệt chưa hỗ trợ color-mix */
+  background-color: color-mix(in srgb, var(--social-color) 8%, var(--color-white));
+  box-shadow: 0 6px 16px rgba(17, 20, 24, 0.08);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--social-color) 22%, transparent);
+}
+
+.social-pill:hover img {
+  animation: social-icon-pop 0.45s ease;
+}
+
+.social-pill:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+
+.social-pill:focus-visible {
+  outline-color: var(--social-color);
+}
+
+@keyframes social-icon-pop {
+  0% { transform: scale(1) rotate(0); }
+  40% { transform: scale(1.25) rotate(-10deg); }
+  70% { transform: scale(0.95) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* Thiết bị cảm ứng: không giữ trạng thái hover "dính" sau khi chạm */
+@media (hover: none) {
+  .social-pill:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .social-pill:hover img {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-pill:hover,
+  .social-pill:active {
+    transform: none;
+  }
+
+  .social-pill:hover img {
+    animation: none;
+  }
+}
+
+/* ---------- 4 cột link ---------- */
+.site-footer__nav {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-40);
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.site-footer__heading {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  list-style: none;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-ui);
+  color: var(--color-text-muted);
+}
+
+.site-footer__heading a,
+.site-footer__links a {
+  transition: color var(--transition-fast);
+}
+
+.site-footer__heading a:hover,
+.site-footer__links a:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- Hàng dưới ---------- */
+.site-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-top: var(--space-24);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-ui);
+  color: var(--color-text-muted);
+}
+
+.site-footer__langs {
+  white-space: nowrap;
+}
+
+.site-footer__lang {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+.site-footer__lang:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

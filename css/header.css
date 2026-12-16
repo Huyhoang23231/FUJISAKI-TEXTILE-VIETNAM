@@ -1,0 +1,302 @@
+/* ==========================================================================
+   header.css – Header (Own), Figma node 2029:3479
+   --------------------------------------------------------------------------
+   Desktop: cao 88px, nền trắng, viền dưới #e5e5e2, nội dung rộng tối đa 1520px.
+   Logo | GlobalNav (gap 22, 14px Medium) | Language Select + "Liên hệ".
+   Menu mobile (hamburger) bật ở <= 1365px – xem responsive.css.
+
+   LƯU Ý: KHÔNG đặt backdrop-filter / transform / filter lên .site-header:
+   chúng biến header thành containing block của .site-nav (position: fixed)
+   trên mobile, làm menu bị co lại.
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-height);
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-base);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--shadow-header);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  height: 100%;
+}
+
+/* ---------- Logo: emblem 92x44 + wordmark 230x11.8, gap 12 ---------- */
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-shrink: 0;
+}
+
+.site-logo__emblem {
+  width: 92px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.site-logo__wordmark {
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ---------- Nav (desktop) ---------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-22);
+  /* margin auto 2 bên => khoảng cách logo–nav = nav–actions (justify-between như Figma) */
+  margin-inline: auto;
+  padding-inline: var(--space-24);
+  list-style: none;
+}
+
+.site-nav__item {
+  position: relative;
+}
+
+.site-nav__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-ui);
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+/* Hover (tự thiết kế): chữ + gạch chân chuyển sang màu đỏ accent */
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  color: var(--color-accent);
+}
+
+/* "Giải pháp sản xuất": khi rê vào cả mục hoặc dropdown đang mở => chữ + mũi tên cùng đổi màu */
+.site-nav__item--has-sub:hover .site-nav__link,
+.site-nav__item--has-sub.is-open .site-nav__link,
+.site-nav__item--has-sub:hover .site-nav__sub-toggle,
+.site-nav__item--has-sub.is-open .site-nav__sub-toggle {
+  color: var(--color-accent);
+}
+
+/* Gạch chân trượt khi hover / trang đang mở */
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after,
+.site-nav__item--has-sub.is-open .site-nav__link::after,
+.site-nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-nav__link.is-active {
+  color: var(--color-accent);
+}
+
+.site-nav__sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.site-nav__sub-toggle {
+  color: var(--color-text);
+  transition: color var(--transition-fast);
+}
+
+/* Mũi tên: dùng chevron-down.svg làm mask, màu = currentColor */
+.site-nav__chevron {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background-color: currentColor;
+  -webkit-mask: url("../assets/icons/chevron-down.svg") center / contain no-repeat;
+  mask: url("../assets/icons/chevron-down.svg") center / contain no-repeat;
+  transition: transform var(--transition-fast);
+}
+
+.site-nav__item--has-sub.is-open .site-nav__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Dropdown "Giải pháp sản xuất" (style giống menu Language Select) ---------- */
+.site-nav__sub {
+  position: absolute;
+  top: calc(100% + var(--space-16));
+  left: calc(var(--space-12) * -1);
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 300px;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-popover);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+
+/* Cầu nối vô hình để rê chuột từ menu xuống dropdown không bị đóng */
+.site-nav__sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--space-16);
+}
+
+.site-nav__item--has-sub.is-open .site-nav__sub {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility 0s;
+}
+
+.site-nav__sub-link {
+  position: relative;
+  display: block;
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Hover mục con: nền xám nhạt + chữ đỏ accent + thanh đỏ nhỏ bên trái */
+.site-nav__sub-link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 0;
+  border-radius: 2px;
+  background-color: var(--color-accent);
+  transform: translateY(-50%);
+  transition: height var(--transition-fast);
+}
+
+.site-nav__sub-link:hover,
+.site-nav__sub-link:focus-visible {
+  background-color: var(--color-bg-muted);
+  color: var(--color-accent);
+}
+
+.site-nav__sub-link:hover::before,
+.site-nav__sub-link:focus-visible::before {
+  height: 16px;
+}
+
+.site-nav__sub-link.is-active {
+  color: var(--color-accent);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- Actions: Language Select + "Liên hệ" (gap 12) ---------- */
+/* "Liên hệ": hover chuyển sang đỏ accent (màu button chính của thương hiệu) */
+.site-header__cta:hover,
+.site-header__cta:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.site-header__cta:active {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex-shrink: 0;
+}
+
+/* ---------- Hamburger (ẩn trên desktop) ---------- */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  margin-right: calc(var(--space-10) * -1);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--color-text);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Khoá cuộn trang khi menu mobile mở */
+body.nav-open {
+  overflow: hidden;
+}

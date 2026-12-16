@@ -1,0 +1,59 @@
+/* ==========================================================================
+   fonts.css – Nguồn font của website (file DUY NHẤT cần sửa khi đổi nguồn font)
+   --------------------------------------------------------------------------
+   Font theo Figma (tab "Own Design"):
+   - Be Vietnam Pro: 400 (Regular), 500 (Medium), 600 (SemiBold) – font chính
+   - Noto Sans JP:   400, 500 – chỉ dùng cho chữ tiếng Nhật (vd: "日本語")
+
+   Giai đoạn hiện tại: dùng Google Fonts.
+   Tên font được dùng qua token trong global.css:
+     --font-family-base / --font-family-ja
+   => Đổi nguồn font không cần sửa bất kỳ CSS giao diện nào khác.
+
+   CHUYỂN SANG SELF-HOST WOFF2:
+   1. Tải file .woff2 vào assets/fonts/ (vd: BeVietnamPro-Regular.woff2 ...).
+   2. Xoá dòng @import Google Fonts bên dưới.
+   3. Bỏ comment các khối @font-face ở cuối file (kiểm tra lại tên file).
+   4. Xoá 2 thẻ <link rel="preconnect"> tới fonts.googleapis.com / fonts.gstatic.com
+      trong <head> của các trang.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap");
+
+/* --- Self-host (chưa dùng) ------------------------------------------------
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/BeVietnamPro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/BeVietnamPro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../assets/fonts/BeVietnamPro-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("../assets/fonts/NotoSansJP-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans JP";
+  src: url("../assets/fonts/NotoSansJP-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+--------------------------------------------------------------------------- */

@@ -1,0 +1,56 @@
+# ==========================================================================
+# .gitignore – Fujisaki Textile Vietnam Website (HTML / CSS / Vanilla JS)
+# Không có build tool => mọi file nguồn (html, css, js, assets) đều được commit.
+# ==========================================================================
+
+# OS – macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# OS – Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editors / IDE
+.vscode/*
+!.vscode/extensions.json
+.history/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code – cấu hình cá nhân trên máy (CLAUDE.md vẫn được commit)
+.claude/settings.local.json
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+.cache/
+__pycache__/
+
+# Node (nếu sau này dùng công cụ phụ trợ như npx serve)
+node_modules/
+
+# Env / secrets
+.env
+.env.*
+
+# File nén / bản xuất tạm
+*.zip
+*.rar
+*.7z
+
+# Design source files (nặng – lưu trên Figma/Drive)
+*.fig
+*.psd
+*.ai
+*.sketch
+*.xd

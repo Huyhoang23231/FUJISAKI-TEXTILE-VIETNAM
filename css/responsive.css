@@ -1,0 +1,485 @@
+/* ==========================================================================
+   responsive.css – Load SAU CÙNG. Desktop-first.
+   --------------------------------------------------------------------------
+   Figma chỉ có bản PC (1920px). Bản tablet/mobile dưới đây là thiết kế tự
+   chuyển đổi theo yêu cầu: giữ nội dung, màu, tinh thần thiết kế; chỉ đổi
+   layout, spacing, cỡ chữ, kích thước ảnh. Không ẩn/bớt nội dung.
+
+   Breakpoints (CSS variables không dùng được trong @media nên ghi ở đây):
+     header-compact : max-width 1599px / 1439px – thu gọn header
+     header-mobile  : max-width 1365px  – menu chuyển sang hamburger
+                      (giá trị này phải khớp NAV_MOBILE_QUERY trong js/main.js)
+     tablet         : max-width 1024px
+     mobile         : max-width 767px
+     small          : max-width 479px
+   ========================================================================== */
+
+/* ==========================================================================
+   ≤ 1599px – header: Figma cần ~1420px cho 1 hàng => thu gọn khoảng cách
+   ========================================================================== */
+@media (max-width: 1599px) {
+  .site-header__inner {
+    gap: var(--space-16);
+    padding-inline: var(--space-32);
+  }
+
+  .site-nav__list {
+    gap: var(--space-14);
+    padding-inline: 0;
+  }
+
+  .site-logo__wordmark {
+    width: 180px;
+  }
+}
+
+/* ≤ 1439px – Language Select chỉ hiện icon (tên ngôn ngữ vẫn đọc được bằng screen reader) */
+@media (max-width: 1439px) {
+  .site-header .lang-select__current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   ≤ 1365px – header: menu hamburger (panel toàn màn hình dưới header)
+   ========================================================================== */
+@media (max-width: 1365px) {
+  .site-header__inner {
+    padding-inline: var(--container-pad);
+  }
+
+  .site-logo__wordmark {
+    width: 230px;
+  }
+
+  .site-header .lang-select__current {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-header);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-24);
+    padding: var(--space-8) var(--container-pad) var(--space-40);
+    background-color: var(--color-white);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
+  }
+
+  .site-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-nav__row {
+    justify-content: space-between;
+  }
+
+  .site-nav__link {
+    display: block;
+    flex: 1 1 auto;
+    padding-block: var(--space-16);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    white-space: normal;
+  }
+
+  .site-nav__link::after {
+    display: none;
+  }
+
+  .site-nav__sub-toggle {
+    width: 44px;
+    height: 44px;
+    margin-right: calc(var(--space-12) * -1);
+  }
+
+  .site-nav__chevron {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Dropdown -> danh sách con mở/đóng trong panel */
+  .site-nav__sub {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 0 0 var(--space-12) var(--space-12);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .site-nav__sub::before {
+    display: none;
+  }
+
+  .site-nav__item--has-sub.is-open .site-nav__sub {
+    display: flex;
+  }
+
+  .site-nav__sub-link {
+    white-space: normal;
+    color: var(--color-text-muted);
+  }
+
+  .site-header__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+  }
+
+  .site-header__actions .lang-select {
+    align-items: flex-start;
+  }
+
+  /* Trong panel: menu ngôn ngữ mở lên trên để không bị khuất cuối màn hình */
+  .site-header__actions .lang-select__menu {
+    top: auto;
+    right: auto;
+    bottom: calc(100% + var(--space-8));
+    left: 0;
+    transform: translateY(4px);
+  }
+
+  .site-header__cta {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   ≤ 1024px – Tablet
+   ========================================================================== */
+@media (max-width: 1024px) {
+  :root {
+    --container-pad: 32px;
+    --section-pad-y: 80px;
+    --section-gap: 40px;
+    --grid-gap: 24px;
+    --split-gap: 40px;
+
+    --fs-display: 48px;
+    --fs-cta-title: 30px;
+    --fs-h2: 28px;
+    --fs-stat: 34px;
+  }
+
+  /* Bỏ ngắt dòng cố định của Figma, để chữ tự xuống dòng */
+  .u-br-pc {
+    display: none;
+  }
+
+  /* KV */
+  .kv {
+    min-height: 600px;
+  }
+
+  /* Số liệu: 2 x 2 */
+  .stats__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Ảnh/chữ: ảnh chiếm 45% */
+  .split__media {
+    flex-basis: 45%;
+  }
+
+  /* Solutions: 2 cột, chiều cao theo nội dung (các thẻ cùng hàng vẫn bằng nhau) */
+  #solutions .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .solution-card {
+    min-height: 0;
+  }
+
+  /* Service: 3 cột x 2 hàng */
+  .grid--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Cases: giữ 3 cột, ảnh thấp hơn */
+  .case-card__media {
+    height: 180px;
+  }
+
+  /* Column / Blog: xếp dọc */
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Footer: cột công ty ở trên, 4 cột link bên dưới */
+  .site-footer__top {
+    flex-direction: column;
+    gap: var(--space-40);
+  }
+
+  .site-footer__company {
+    flex-basis: auto;
+    max-width: 100%;
+  }
+
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-32) var(--space-24);
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   ≤ 767px – Mobile
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root {
+    --container-pad: 20px;
+    --header-height: 64px;
+    --section-pad-y: 64px;
+    --section-gap: 32px;
+    --grid-gap: 16px;
+    --split-gap: 32px;
+
+    --fs-display: 34px;
+    --fs-cta-title: 24px;
+    --fs-h2: 24px;
+    --fs-stat: 30px;
+    --fs-h3-lg: 20px;
+    --fs-lead: 16px;
+  }
+
+  /* Header */
+  .site-logo {
+    gap: var(--space-8);
+  }
+
+  .site-logo__emblem {
+    width: 67px;
+    height: 32px;
+  }
+
+  .site-logo__wordmark {
+    width: 160px;
+  }
+
+  /* KV */
+  .kv {
+    min-height: 560px;
+    padding-block: var(--space-64);
+  }
+
+  .kv__inner {
+    gap: var(--space-20);
+  }
+
+  .kv::before {
+    background: linear-gradient(90deg, rgba(10, 13, 15, 0.82) 0%, rgba(10, 13, 15, 0.6) 100%);
+  }
+
+  /* Số liệu */
+  .stats {
+    padding-block: var(--space-32);
+  }
+
+  .stats__list {
+    gap: var(--space-12);
+  }
+
+  .stat-card {
+    padding: var(--space-24) var(--space-12);
+  }
+
+  .stat-card__value {
+    font-size: 26px;
+  }
+
+  .stat-card__label {
+    font-size: var(--fs-xs);
+  }
+
+  /* Ảnh/chữ: xếp dọc, ảnh lên trên */
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .split__media {
+    flex-basis: auto;
+    width: 100%;
+    order: -1;
+  }
+
+  /* Lưới thẻ: 1 cột */
+  .grid--2,
+  .grid--3,
+  #solutions .grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid {
+    row-gap: var(--space-16);
+  }
+
+  /* Thẻ dự án không có nền => cần khoảng cách lớn hơn */
+  #cases .grid {
+    row-gap: var(--space-32);
+  }
+
+  .case-card__media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .reason-card {
+    padding: var(--space-24);
+  }
+
+  /* Service: 2 cột x 3 hàng */
+  .grid--6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step-card {
+    padding: var(--space-20) var(--space-12);
+  }
+
+  /* Bài viết */
+  .post-item {
+    gap: var(--space-16);
+  }
+
+  .post-item__thumb {
+    flex-basis: 112px;
+    width: 112px;
+    height: 72px;
+  }
+
+  .post-item__title {
+    font-size: var(--fs-body);
+  }
+
+  /* FAQ */
+  .faq-item {
+    padding: var(--space-20) var(--space-4);
+  }
+
+  .faq-item__trigger {
+    font-size: var(--fs-body);
+  }
+
+  /* CTA */
+  .cta {
+    padding-block: var(--space-64);
+  }
+
+  .cta__inner {
+    gap: var(--space-20);
+  }
+
+  .cta__text {
+    font-size: var(--fs-body);
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: var(--space-56);
+  }
+
+  .site-footer__inner {
+    gap: var(--space-40);
+  }
+
+  .site-footer__wordmark {
+    width: 240px;
+  }
+
+  .site-footer__emblem {
+    width: 166px;
+    height: 80px;
+  }
+
+  .site-footer__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+}
+
+/* ==========================================================================
+   ≤ 479px – Small mobile
+   ========================================================================== */
+@media (max-width: 479px) {
+  .site-logo__wordmark {
+    width: 140px;
+  }
+
+  /* Button trong KV / CTA: full width cho dễ bấm */
+  .kv .btn-group,
+  .cta__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .stats__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-footer__wordmark {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-logo__wordmark {
+    width: 120px;
+  }
+}

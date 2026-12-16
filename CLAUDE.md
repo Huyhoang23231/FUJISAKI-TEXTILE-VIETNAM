@@ -1,0 +1,80 @@
+# CLAUDE.md – Fujisaki Textile Vietnam Website
+
+## Tech stack (bắt buộc)
+- HTML5, CSS3, Vanilla JavaScript (ES5/ES2015, không module, không TypeScript).
+- KHÔNG dùng framework (React/Vue/Angular/Next...), KHÔNG build tool (Vite/Webpack...), KHÔNG npm dependency.
+- Thư viện ngoài duy nhất được phép: GSAP (qua CDN hoặc file local), khi cần animation.
+
+## Nguồn thiết kế
+- Figma file `aunqUdeHKBcr0AV5lTbOSu`, tab **"Own Design"** (chỉ có bản PC 1920px).
+- Component Figma: Header 2029:3479, Footer 2029:3508, CTA 2029:3500, PageHeader 2029:3494,
+  Button 2029:3473 / Secondary 2029:3476, Language Select 2035:3740. Trang TOP: 2027:8766.
+- Ưu tiên độ chính xác so với Figma. KHÔNG tự sửa nội dung/thiết kế; nội dung placeholder
+  (XX, "Văn bản mẫu", 2026.10.01, "XXXX 2026") giữ nguyên cho tới khi khách hàng cung cấp.
+- Responsive tablet/mobile là thiết kế tự chuyển đổi (Figma chưa có bản SP).
+
+## Chạy local
+```bash
+python3 -m http.server 5500   # http://localhost:5500
+```
+Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy với `file://`).
+
+## Kiến trúc
+- URL theo sitemap Figma, dạng thư mục: `about/index.html`, `solutions/apparel-brands/index.html`...
+  Trang chủ là `index.html` ở gốc. Trong trang dùng **đường dẫn tương đối** (`../css/...`, `../../css/...`).
+- `components/*.html`: `header`, `footer`, `cta`, chèn vào `<div data-include="name">`.
+  - Mọi đường dẫn trong component phải dùng `{{root}}` (vd: `{{root}}about/`, `{{root}}assets/icons/check.svg`).
+  - PageHeader (banner đầu trang con) KHÔNG làm component vì tiêu đề/breadcrumb khác nhau: viết trong từng trang.
+- `<body data-page="key">` khớp với `data-nav="key"` trong header để đánh dấu menu active.
+- Thứ tự script ở cuối body, đều có `defer`: GSAP 3.15.1 (gsap → ScrollTrigger → SplitText, jsDelivr + SRI) → `includes.js` → `i18n.js` → `main.js` → `animation.js`.
+- Code phụ thuộc header/footer/CTA phải đặt trong `window.onIncludesReady(fn)`.
+- Mỗi JS file bọc trong IIFE + `'use strict'`. Biến global chỉ có: `window.onIncludesReady`, `window.SITE_ROOT`, `window.SiteI18n`.
+
+## Đa ngôn ngữ
+- Hiện chỉ có tiếng Việt. Language Select hoạt động (mở/đóng, bàn phím, chọn) nhưng chưa có bản dịch.
+- `js/i18n.js`: cấu hình `LANGUAGES` (`basePath: null` = chưa có bản dịch). Khi có bản dịch thủ công,
+  đặt trang dịch trong `en/`, `ja/` và đặt `basePath: 'en/'`... Xem hướng dẫn đầu file.
+- KHÔNG tạo nội dung dịch giả định.
+
+## CSS conventions
+- Thứ tự load: `fonts.css` → `global.css` → `components.css` → `header.css` → `footer.css`
+  → `pages/<trang>.css` → `responsive.css` (luôn cuối).
+- **Không hard-code màu/font/spacing**: dùng CSS Variables trong `:root` (`global.css`). Token mới thì thêm vào `:root`.
+  Spacing đặt tên theo px của Figma (`--space-24` = 24px). Token "(tự đặt)" = không có trong Figma.
+- Font: nguồn font chỉ khai báo trong `css/fonts.css` (hiện là Google Fonts). Đổi sang self-host: sửa file đó + bỏ `preconnect` trong `<head>`.
+- Đặt tên class theo BEM-lite: `.block`, `.block__element`, `.block--modifier`; trạng thái dùng `.is-*` (`.is-active`, `.is-open`, `.is-scrolled`).
+- Component dùng chung nhiều trang → `components.css`. Phần riêng của 1 trang → `css/pages/<trang>.css`.
+- Desktop-first. Breakpoints:
+  - header: `max-width: 1599px` / `1439px` (thu gọn), `1365px` (hamburger – phải khớp `NAV_MOBILE_QUERY` trong `main.js`)
+  - tablet `max-width: 1024px`, mobile `max-width: 767px`, small `max-width: 479px`.
+- KHÔNG đặt `backdrop-filter` / `transform` / `filter` trực tiếp lên `.site-header`: chúng biến header thành containing block của `.site-nav` (position: fixed) làm menu mobile bị co lại.
+- `main` có `overflow-x: clip` để animation `fade-left/right` không gây tràn ngang trên mobile.
+- Dropdown/menu ẩn bằng `visibility`: khi mở phải dùng `transition: ... visibility 0s` để `focus()` bằng bàn phím hoạt động ngay.
+
+## Assets
+- `assets/images/logo/` – logo PNG tạm (emblem + wordmark). Khi có SVG: thay file và sửa `src` ở `components/header.html`, `components/footer.html`.
+- `assets/images/top/` – ảnh trang TOP; `assets/images/common/` – ảnh dùng chung (nền CTA).
+- `assets/icons/` – icon SVG từ Figma (globe – hiện không dùng, chevron, check, facebook, zalo, line, quốc kỳ `flag-vi/en/ja.svg`).
+- `assets/docs/company-profile.pdf` – PDF PLACEHOLDER cho nút "Tải tài liệu".
+- Link mạng xã hội chưa có: để `<a>` không có `href` (không tạo URL giả).
+- Ảnh tải từ Figma là JPEG → lưu đuôi `.jpg`. Link asset Figma hết hạn sau 7 ngày: luôn tải về project.
+
+## Animation
+- GSAP **3.15.1** qua jsDelivr, version cố định + `integrity` (SRI). Nâng version: đổi số VÀ tính lại hash
+  (`curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A`). KHÔNG dùng `@3`/latest.
+- **Progressive enhancement:** KHÔNG ẩn nội dung bằng CSS. Trạng thái ban đầu chỉ do GSAP đặt khi gsap + ScrollTrigger
+  đã tải. CDN lỗi / JS lỗi / `prefers-reduced-motion` => nội dung hiện bình thường, không animation.
+- Khai báo bằng thuộc tính (chi tiết đầu `js/animation.js`): `data-anim="hero|text|stagger|image|fade"`,
+  `data-anim-from="left|right"` (image), `data-anim-y`, `data-anim-stagger`, `data-parallax="4"` (chỉ desktop ≥1025px),
+  `data-anim-root` (gốc component nạp bằng includes.js, vd CTA). Tương thích ngược: `data-animate` + `data-delay`.
+- Chạy 1 lần duy nhất; xong thì xoá style inline và gắn `data-anim-done`. Tablet/mobile: quãng di chuyển ×0.6, tắt parallax.
+- Tiêu đề (h1/h2/.section-title/.cta__title) hiện theo dòng bằng SplitText; `<br>` bị ẩn được gỡ tạm khi tách dòng;
+  `.split-line-mask` (global.css) nới padding để không cắt dấu tiếng Việt; tách xong `revert()` về HTML gốc.
+- KHÔNG animate phần tử có CSS transition transform dùng cho hover (ảnh card, `.card`): animate lớp bọc (`li`).
+- Footer và header không có animation.
+
+## Checklist khi sửa
+- Kiểm tra link ở `index.html` và các trang trong thư mục con.
+- Không có lỗi/cảnh báo trong console. Chạy `node --check js/*.js` để kiểm tra cú pháp.
+- Kiểm tra không tràn ngang ở 320 / 375 / 768 / 1024 / 1280 / 1366 / 1440 / 1920px.
+- Accessibility: `alt` cho ảnh, `label` cho input, focus state hiển thị rõ, menu/accordion có `aria-expanded`.

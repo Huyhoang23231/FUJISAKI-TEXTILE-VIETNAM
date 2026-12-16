@@ -1,0 +1,24 @@
+<!--
+  CTA (Own) – Figma node 2029:3500. Dùng chung ở cuối mỗi trang:
+    <div data-include="cta"></div>
+  - Animation: data-anim-root (khởi tạo sau khi nạp), data-anim, data-parallax – xem js/animation.js.
+  - "Tải tài liệu": trỏ tới file PDF placeholder assets/docs/company-profile.pdf.
+    Khi có tài liệu chính thức: thay file (giữ nguyên tên) hoặc sửa href bên dưới.
+-->
+<section class="cta is-dark" data-anim-root aria-labelledby="cta-title">
+  <img class="cta__bg" data-parallax="5" src="{{root}}assets/images/common/cta-bg.jpg" alt="" width="1600" height="901" loading="lazy">
+  <div class="container cta__inner" data-anim="text">
+    <p class="eyebrow eyebrow--on-dark">CONTACT</p>
+    <h2 class="cta__title" id="cta-title">Hãy liên hệ để được tư vấn về vải và sản xuất</h2>
+    <p class="cta__text">Từ mẫu thử lô nhỏ đến sản xuất hàng loạt. Hỗ trợ bằng tiếng Việt, tiếng Nhật và tiếng Anh.</p>
+    <div class="btn-group cta__actions">
+      <a class="btn btn--accent" href="{{root}}contact/">
+        <span>Liên hệ</span><span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--outline-light" href="{{root}}assets/docs/company-profile.pdf" download>
+        <span>Tải tài liệu</span><span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="cta__tel">Điện thoại: <a href="tel:+842835350341">+84-28-3535-0341</a> (Thứ 2–6, 8:00–17:00 ICT) / Hỗ trợ Zalo, LINE</p>
+  </div>
+</section>

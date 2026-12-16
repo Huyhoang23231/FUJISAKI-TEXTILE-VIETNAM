@@ -1,0 +1,700 @@
+/* ==========================================================================
+   components.css – Component dùng chung nhiều trang
+   --------------------------------------------------------------------------
+   Button (Own) / Button Secondary (Own) · Eyebrow · Section heading · Chip
+   Link mũi tên · Solution card · Case card · Reason card · Step card
+   Post list · FAQ accordion · Language Select (Own) · CTA (Own)
+   Hover/focus/active: Figma không có => tự thiết kế nhẹ, không đổi bố cục.
+   ========================================================================== */
+
+/* ---------- Ngữ cảnh nền tối: focus ring màu trắng ---------- */
+.is-dark :focus-visible {
+  outline-color: var(--focus-ring-color-on-dark);
+}
+
+/* ==========================================================================
+   Button
+   Figma: padding 14 / 24 / 14 / 28, gap 8, 15px SemiBold, radius 999.
+   Viền 1px nằm "inside" trong Figma => padding trừ 1px để giữ cao 52px.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: calc(var(--space-14) - 1px) calc(var(--space-24) - 1px) calc(var(--space-14) - 1px) calc(var(--space-28) - 1px);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ui);
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn__arrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary tối (header) */
+.btn--dark {
+  background-color: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-white);
+}
+
+.btn--dark:hover {
+  background-color: var(--color-dark-hover);
+  border-color: var(--color-dark-hover);
+}
+
+/* Primary đỏ (KV, CTA) */
+.btn--accent {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn--accent:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Secondary trên nền sáng */
+.btn--outline {
+  background-color: var(--color-white);
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+/* Secondary trên nền tối */
+.btn--outline-light {
+  background-color: transparent;
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.btn--outline-light:hover {
+  background-color: var(--color-white);
+  color: var(--color-text);
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+/* ==========================================================================
+   Eyebrow & section heading
+   ========================================================================== */
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--color-accent);
+}
+
+/* Trên nền tối (CTA): 14px, #ff8f80 */
+.eyebrow--on-dark {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--color-accent-light);
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.section-title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-text);
+}
+
+.section-lead {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.text-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Chip (tag)
+   ========================================================================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--space-6) - 1px) calc(var(--space-14) - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-chip);
+  background-color: var(--color-white);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Link mũi tên ("Xem chi tiết  →")
+   ========================================================================== */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+
+.link-arrow__icon {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+a.link-arrow:hover .link-arrow__text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.link-arrow:hover .link-arrow__icon,
+a:hover > .link-arrow .link-arrow__icon,
+a:focus-visible > .link-arrow .link-arrow__icon {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Card ảnh dùng chung: ảnh zoom nhẹ khi hover (không đổi kích thước khung)
+   ========================================================================== */
+.card-media {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-muted);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+a:hover > .card-media img,
+a:focus-visible > .card-media img {
+  transform: scale(1.04);
+}
+
+/* ---------- Solution card (nền trắng, padding 20, cao 450) ---------- */
+.solution-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  min-height: 450px;
+  padding: var(--space-20);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+
+.solution-card:hover,
+.solution-card:focus-visible {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.solution-card__media {
+  width: 100%;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.solution-card__title,
+.case-card__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  color: var(--color-text);
+}
+
+.solution-card__text,
+.case-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Case card (không nền, ảnh cao 220) ---------- */
+.case-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.case-card__media {
+  width: 100%;
+  height: 220px;
+}
+
+.case-card__title {
+  transition: color var(--transition-fast);
+}
+
+.case-card:hover .case-card__title,
+.case-card:focus-visible .case-card__title {
+  color: var(--color-accent);
+}
+
+/* ---------- Reason card (viền, padding 32) ---------- */
+.reason-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-32);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.reason-card__num {
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-heading);
+  color: var(--color-accent);
+}
+
+.reason-card__title {
+  font-size: var(--fs-h3-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.reason-card__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Step card (STEP 01–06) ---------- */
+/* Figma: nền #f4f4f2 trùng nền section – giữ nguyên theo yêu cầu bản đầu tiên */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-24) var(--space-16);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-muted);
+  text-align: center;
+}
+
+.step-card__label {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--color-accent);
+}
+
+.step-card__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.step-card__text {
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Post list (Chuyên mục / Blog)
+   ========================================================================== */
+.post-list__title {
+  font-size: var(--fs-h3-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  list-style: none;
+}
+
+.post-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20);
+  padding-block: var(--space-16);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.post-item__thumb {
+  flex: 0 0 140px;
+  width: 140px;
+  height: 90px;
+}
+
+.post-item__body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.post-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-12);
+  font-size: var(--fs-2xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.post-item__title {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  transition: color var(--transition-fast);
+}
+
+.post-item:hover .post-item__title,
+.post-item:focus-visible .post-item__title {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   FAQ accordion
+   ========================================================================== */
+.faq-list {
+  width: 100%;
+}
+
+.faq-item {
+  padding: var(--space-24) var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faq-item__heading {
+  font: inherit;
+}
+
+.faq-item__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  width: 100%;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.faq-item__trigger:hover .faq-item__question {
+  color: var(--color-accent);
+}
+
+.faq-item__question {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: color var(--transition-fast);
+}
+
+/* Icon theo Figma: "＋" (đóng) / "−" (mở), 20px */
+.faq-item__icon {
+  flex-shrink: 0;
+  width: 1em;
+  font-size: var(--fs-faq-icon);
+  line-height: var(--lh-body);
+  text-align: center;
+}
+
+.faq-item__icon::before {
+  content: "\FF0B"; /* ＋ */
+  font-weight: 700;
+}
+
+.faq-item.is-open .faq-item__icon::before {
+  content: "\2212"; /* − */
+  font-weight: var(--fw-semibold);
+}
+
+/* Mở/đóng mượt bằng grid-template-rows (không cần đo chiều cao bằng JS) */
+.faq-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--transition-base), visibility var(--transition-base);
+}
+
+.faq-item.is-open .faq-item__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-item__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-item__answer {
+  padding-top: var(--space-12);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Language Select (Own) – trạng thái Default / Open
+   ========================================================================== */
+.lang-select {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lang-select__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: calc(var(--space-10) - 1px) calc(var(--space-12) - 1px) calc(var(--space-10) - 1px) calc(var(--space-14) - 1px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: normal;
+  color: var(--color-text);
+  white-space: nowrap;
+  transition: border-color var(--transition-fast);
+}
+
+.lang-select__trigger:hover,
+.lang-select.is-open .lang-select__trigger {
+  border-color: var(--color-text);
+}
+
+.lang-select__icon {
+  flex-shrink: 0;
+}
+
+/* Quốc kỳ trên nút: 3 cờ xếp chồng, chỉ hiện cờ của ngôn ngữ đang chọn */
+.lang-select__flag {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+}
+
+.lang-select__flag img {
+  grid-area: 1 / 1;
+  display: block;
+  visibility: hidden;
+}
+
+.lang-select__flag img.is-current {
+  visibility: visible;
+}
+
+/* Tên ngôn ngữ trên nút: xếp chồng trong 1 ô lưới, độ rộng = tên dài nhất */
+.lang-select__current {
+  display: inline-grid;
+  justify-items: start;
+  text-align: left;
+}
+
+.lang-select__current-label {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.lang-select__current-label.is-current {
+  visibility: visible;
+}
+
+.lang-select__chevron {
+  display: block;
+  transition: transform var(--transition-fast);
+}
+
+.lang-select.is-open .lang-select__chevron {
+  transform: rotate(180deg);
+}
+
+.lang-select__menu {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  right: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-popover);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+}
+
+.lang-select.is-open .lang-select__menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  /* hiện ngay lập tức để focus() bằng bàn phím hoạt động ở khung hình đầu */
+  transition: opacity var(--transition-fast), transform var(--transition-fast), visibility 0s;
+}
+
+.lang-select__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 196px;
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-sm);
+  line-height: normal;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.lang-select__option:hover,
+.lang-select__option[aria-current="true"] {
+  background-color: var(--color-bg-muted);
+}
+
+.lang-select__option-flag {
+  flex-shrink: 0;
+  display: block;
+}
+
+.lang-select__label {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--color-text);
+}
+
+.lang-select__label[lang="ja"] {
+  font-weight: var(--fw-medium);
+}
+
+.lang-select__option[aria-current="true"] .lang-select__label {
+  font-weight: var(--fw-semibold);
+}
+
+.lang-select__check {
+  flex-shrink: 0;
+  visibility: hidden;
+}
+
+.lang-select__option[aria-current="true"] .lang-select__check {
+  visibility: visible;
+}
+
+/* ==========================================================================
+   CTA (Own) – dùng chung cuối mỗi trang (components/cta.html)
+   ========================================================================== */
+.cta {
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--space-88);
+  color: var(--color-white);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--overlay-cta);
+}
+
+.cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.cta__title {
+  font-size: var(--fs-cta-title);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-heading);
+}
+
+.cta__text {
+  font-size: var(--fs-md);
+  line-height: var(--lh-ui);
+  color: var(--color-on-dark-muted);
+}
+
+.cta__actions {
+  justify-content: center;
+}
+
+.cta__tel {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--color-on-dark-muted);
+}
+
+.cta__tel a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

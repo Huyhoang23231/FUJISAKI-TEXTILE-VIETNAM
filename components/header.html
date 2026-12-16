@@ -1,0 +1,116 @@
+<!--
+  Header (Own) – Figma node 2029:3479
+  Được chèn vào <div data-include="header"></div> bởi js/includes.js.
+  - {{root}} được thay bằng URL gốc của website => link đúng ở mọi cấp thư mục.
+  - data-nav phải trùng với <body data-page="..."> để đánh dấu menu đang active.
+  - URL theo sitemap trong Figma (/about/, /service/, /solutions/...).
+    Các trang này sẽ được xây ở Giai đoạn 2.
+-->
+<header class="site-header" id="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="site-logo" href="{{root}}" aria-label="FUJISAKI TEXTILE VIETNAM CO., LTD. – Trang chủ">
+      <!-- Logo PNG tạm thời. Khi có SVG: thay file trong assets/images/logo/ (giữ tên hoặc sửa src tại đây và footer) -->
+      <img class="site-logo__emblem" src="{{root}}assets/images/logo/logo-emblem.png" alt="" width="92" height="44">
+      <img class="site-logo__wordmark" src="{{root}}assets/images/logo/logo-wordmark.png" alt="" width="230" height="12">
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="about" href="{{root}}about/">Giới thiệu công ty</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="service" href="{{root}}service/">Dịch vụ</a>
+        </li>
+        <li class="site-nav__item site-nav__item--has-sub" data-nav-dropdown>
+          <div class="site-nav__row">
+            <a class="site-nav__link" data-nav="solutions" href="{{root}}solutions/">Giải pháp sản xuất</a>
+            <button class="site-nav__sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-solutions" aria-label="Mở danh sách Giải pháp sản xuất">
+              <!-- Icon chevron-down.svg dùng làm mask => đổi màu theo chữ khi hover -->
+              <span class="site-nav__chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <ul class="site-nav__sub" id="nav-sub-solutions">
+            <li><a class="site-nav__sub-link" href="{{root}}solutions/apparel-brands/">Thương hiệu &amp; nhà sản xuất thời trang</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}solutions/lifestyle-goods/">Phong cách sống &amp; đồ gia dụng</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}solutions/functional-wear/">Trang phục lao động, thể thao &amp; trẻ em</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}solutions/sustainable-fabrics/">Bền vững &amp; đạo đức</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}solutions/hotel-uniforms/">Khách sạn, resort &amp; đồng phục</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}solutions/corporate-merchandise/">Quà tặng &amp; vật tư doanh nghiệp</a></li>
+          </ul>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="cases" href="{{root}}cases/">Dự án tiêu biểu</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="columns" href="{{root}}columns/">Chuyên mục</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="blogs" href="{{root}}blogs/">Blog</a>
+        </li>
+        <li class="site-nav__item">
+          <a class="site-nav__link" data-nav="faqs" href="{{root}}faqs/">Câu hỏi thường gặp</a>
+        </li>
+      </ul>
+
+      <div class="site-header__actions">
+        <!-- Language Select (Own) – Figma node 2035:3740. Logic: js/i18n.js + js/main.js -->
+        <div class="lang-select" data-lang-select>
+          <button class="lang-select__trigger" type="button" aria-expanded="false" aria-controls="lang-select-menu">
+            <!-- Quốc kỳ của ngôn ngữ đang chọn (Figma 2035:3712). 3 cờ xếp chồng, JS chỉ bật cờ hiện tại -->
+            <span class="lang-select__icon lang-select__flag" aria-hidden="true">
+              <img class="is-current" data-lang-flag="vi" src="{{root}}assets/icons/flag-vi.svg" alt="" width="16" height="16">
+              <img data-lang-flag="en" src="{{root}}assets/icons/flag-en.svg" alt="" width="16" height="16">
+              <img data-lang-flag="ja" src="{{root}}assets/icons/flag-ja.svg" alt="" width="16" height="16">
+            </span>
+            <span class="sr-only">Ngôn ngữ: </span>
+            <!-- Cả 3 tên xếp chồng, chỉ hiện tên đang chọn => độ rộng nút cố định, header không bị xô lệch -->
+            <span class="lang-select__current" data-lang-current>
+              <span class="lang-select__current-label is-current" data-lang-label="vi">Tiếng Việt</span>
+              <span class="lang-select__current-label" data-lang-label="en" lang="en">English</span>
+              <span class="lang-select__current-label" data-lang-label="ja" lang="ja">日本語</span>
+            </span>
+            <!-- Mũi tên: SVG inline (path của chevron-down.svg từ Figma) – không phụ thuộc tải file,
+                 màu = currentColor; khi mở xoay 180° = chevron-up -->
+            <svg class="lang-select__icon lang-select__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="lang-select__menu" id="lang-select-menu" aria-label="Chọn ngôn ngữ">
+            <li>
+              <button class="lang-select__option" type="button" aria-current="true" data-lang="vi">
+                <img class="lang-select__option-flag" src="{{root}}assets/icons/flag-vi.svg" alt="" width="16" height="16">
+                <span class="lang-select__label">Tiếng Việt</span>
+                <img class="lang-select__check" src="{{root}}assets/icons/check.svg" alt="" width="16" height="16">
+              </button>
+            </li>
+            <li>
+              <button class="lang-select__option" type="button" data-lang="en">
+                <img class="lang-select__option-flag" src="{{root}}assets/icons/flag-en.svg" alt="" width="16" height="16">
+                <span class="lang-select__label" lang="en">English</span>
+                <img class="lang-select__check" src="{{root}}assets/icons/check.svg" alt="" width="16" height="16">
+              </button>
+            </li>
+            <li>
+              <button class="lang-select__option" type="button" data-lang="ja">
+                <img class="lang-select__option-flag" src="{{root}}assets/icons/flag-ja.svg" alt="" width="16" height="16">
+                <span class="lang-select__label" lang="ja">日本語</span>
+                <img class="lang-select__check" src="{{root}}assets/icons/check.svg" alt="" width="16" height="16">
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <a class="btn btn--dark site-header__cta" data-nav="contact" href="{{root}}contact/">
+          <span>Liên hệ</span><span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Mở menu">
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+  </div>
+</header>
