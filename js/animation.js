@@ -22,6 +22,10 @@
                            tuỳ chọn: data-anim-from="left|right"
      data-anim="fade"      Một phần tử: mờ dần + trồi lên (button, link...)
      data-parallax="4"     Ảnh trôi nhẹ ±4% theo cuộn – CHỈ desktop (>= 1025px)
+     data-anim-stack       Nhóm hàng xếp chồng khi cuộn (vd: POINT 01–04 trang capabilities):
+                           mỗi hàng dừng dưới header (CSS .is-stacked > * : position sticky),
+                           hàng sau trượt lên che hàng trước; hàng trước thu nhỏ + mờ dần.
+                           Chỉ bật khi mọi hàng vừa chiều cao màn hình (không che mất nội dung).
      data-anim-root        Gốc của component nạp bằng includes.js (vd: CTA) –
                            được khởi tạo sau khi component đã chèn vào trang
    Tương thích ngược: data-animate="fade-up|fade-in|fade-left|fade-right|zoom-in" (+ data-delay).
@@ -55,6 +59,8 @@
   var HERO_PARALLAX_SCALE = 1.12;
   var HERO_PARALLAX_Y = 5;       // % – nền KV trôi xuống khi cuộn qua
   var FONT_WAIT_MS = 1500;       // chờ font tối đa trước khi tách dòng
+  var STACK_SCALE = 0.9;         // hàng bị che: thu nhỏ còn 90%
+  var STACK_FADE = 0.7;          // ... và mờ dần (độ đậm lớp phủ trắng)
 
   var CLEAR = 'transform,opacity,visibility,transition,clipPath';
 
@@ -460,6 +466,46 @@
   }
 
   /* ======================================================================
+     STACK – các hàng xếp chồng khi cuộn
+     Trả về hàm dọn dẹp (gỡ .is-stacked) khi đổi breakpoint / bật reduced motion.
+     ====================================================================== */
+  function setupStack(list) {
+    var items = toArray(list.children);
+    if (items.length < 2) return null;
+
+    list.classList.add('is-stacked');
+    var cleanup = function () { list.classList.remove('is-stacked'); };
+
+    // Vị trí dừng (top của sticky) lấy từ CSS => khoảng trống còn lại dưới header
+    var top = parseFloat(getComputedStyle(items[0]).top) || 0;
+    var room = window.innerHeight - top;
+    var fits = items.every(function (item) { return item.offsetHeight <= room; });
+    if (!fits) {
+      cleanup();
+      return null;
+    }
+
+    items.slice(0, -1).forEach(function (item, i) {
+      var next = items[i + 1];
+      gsap.set(item, { transformOrigin: '50% 0%', '--stack-fade': 0 });
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: next,
+          // từ lúc hàng sau chạm đáy hàng đang dừng -> tới lúc nó dừng đúng chỗ
+          start: function () { return 'top ' + (top + item.offsetHeight) + 'px'; },
+          end: 'top ' + top + 'px',
+          scrub: true
+        }
+      })
+        // Mờ bằng lớp phủ trắng (::after, biến --stack-fade) thay vì opacity của hàng:
+        // nền hàng luôn đục để che kín hàng nằm dưới, và không đụng opacity/clip-path
+        // mà animation text/image của các phần tử con đang dùng
+        .to(item, { scale: STACK_SCALE, '--stack-fade': STACK_FADE, ease: 'none' }, 0);
+    });
+    return cleanup;
+  }
+
+  /* ======================================================================
      Khởi tạo theo phạm vi (trang hoặc component nạp sau)
      ====================================================================== */
   function within(root, selector, inIncludeRoot) {
@@ -476,6 +522,7 @@
     // matchMedia chạy khi BẤT KỲ điều kiện nào khớp => desktop + compact phủ mọi độ rộng
     mm.add({ desktop: DESKTOP_QUERY, compact: COMPACT_QUERY, reduce: REDUCED_QUERY }, function (ctx) {
       if (ctx.conditions.reduce) return;
+      var cleanups = [];
       try {
         within(root, '[data-anim="hero"]', isIncludeRoot).forEach(function (el) { setupHero(el, ctx); });
         within(root, '[data-anim="text"]', isIncludeRoot).forEach(function (el) { setupText(el, ctx); });
@@ -485,11 +532,20 @@
         if (ctx.conditions.desktop) {
           within(root, '[data-parallax]', isIncludeRoot).forEach(setupParallax);
         }
+        within(root, '[data-anim-stack]', isIncludeRoot).forEach(function (el) {
+          var cleanup = setupStack(el);
+          if (cleanup) cleanups.push(cleanup);
+        });
       } catch (err) {
         // Lỗi bất ngờ: hiện toàn bộ nội dung, không để trang bị trắng
         console.error('[animation]', err);
+        cleanups.forEach(function (fn) { fn(); });
         revealAll();
       }
+      // gsap.matchMedia gọi hàm này khi điều kiện đổi (tween đã được tự revert)
+      return function () {
+        cleanups.forEach(function (fn) { fn(); });
+      };
     });
     return mm;
   }

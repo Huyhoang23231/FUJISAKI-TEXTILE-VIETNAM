@@ -83,6 +83,8 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - Khai báo bằng thuộc tính (chi tiết đầu `js/animation.js`): `data-anim="hero|text|stagger|image|fade"`,
   `data-anim-from="left|right"` (image), `data-anim-y`, `data-anim-stagger`, `data-parallax="4"` (chỉ desktop ≥1025px),
   `data-anim-root` (gốc component nạp bằng includes.js, vd CTA). Tương thích ngược: `data-animate` + `data-delay`.
+- `data-anim-stack` (vd POINT 01–04 trang capabilities): các hàng xếp chồng khi cuộn (CSS `.is-stacked > *` sticky,
+  hàng trước thu nhỏ + mờ bằng lớp phủ `--stack-fade`). JS chỉ thêm `.is-stacked` khi mọi hàng vừa chiều cao màn hình.
 - Chạy 1 lần duy nhất; xong thì xoá style inline và gắn `data-anim-done`. Tablet/mobile: quãng di chuyển ×0.6, tắt parallax.
 - Tiêu đề (h1/h2/.section-title/.cta__title) hiện theo dòng bằng SplitText; `<br>` bị ẩn được gỡ tạm khi tách dòng;
   `.split-line-mask` (global.css) nới padding để không cắt dấu tiếng Việt; tách xong `revert()` về HTML gốc.

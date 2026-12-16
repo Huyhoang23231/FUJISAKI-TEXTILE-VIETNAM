@@ -211,6 +211,25 @@
   width: 100%;
 }
 
+/* Hiệu ứng xếp chồng khi cuộn (js/animation.js – data-anim-stack).
+   .is-stacked chỉ được JS thêm khi GSAP sẵn sàng, không reduced motion và mọi hàng
+   vừa màn hình => thiếu điều kiện thì giữ bố cục thường. Nền trắng để hàng sau che hàng trước. */
+.points.is-stacked > .point {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-24));
+  background-color: var(--color-bg);
+}
+
+/* Hàng bị che mờ dần: lớp phủ cùng màu nền, độ đậm do JS điều khiển (--stack-fade) */
+.points.is-stacked > .point::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg);
+  opacity: var(--stack-fade, 0);
+  pointer-events: none;
+}
+
 .point__media {
   flex-basis: 600px;
   aspect-ratio: 600 / 360;
