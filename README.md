@@ -55,7 +55,7 @@ Website/
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
-│   ├── i18n.js                   # Khung đa ngôn ngữ (chưa có bản dịch)
+│   ├── i18n.js                   # Đa ngôn ngữ: vi (gốc) + ja (ja/)
 │   ├── main.js                   # Menu mobile, dropdown, Language Select, FAQ, header khi cuộn
 │   ├── filter.js                 # Bộ lọc theo chip (cases/, columns/, blogs/), hỗ trợ ?<nhóm>=<giá trị>
 │   ├── share.js                  # Nút chia sẻ / sao chép liên kết (trang chi tiết bài viết)
@@ -109,11 +109,11 @@ Mỗi trang khai báo `<body data-page="about">`. Link trong header có `data-na
 4. Thêm file CSS riêng `css/pages/<trang>.css` nếu cần, đặt link trước `responsive.css`.
 
 ### Đa ngôn ngữ
-Language Select đã hoạt động: mở/đóng, chọn được, điều khiển được bằng bàn phím. Website hiện **chỉ có tiếng Việt**.
-Khi có bản dịch thủ công, xem hướng dẫn ở đầu `js/i18n.js` (gợi ý cấu trúc URL `/en/`, `/ja/`).
+Language Select hoạt động: mở/đóng, chọn được, điều khiển được bằng bàn phím.
+Tiếng Việt (mặc định) và tiếng Nhật (thư mục `ja/`, component `components/ja/`). Bấm ô ngôn ngữ ở Header hoặc Footer để chuyển sang cùng trang ở ngôn ngữ kia. Tiếng Anh: chưa có bản dịch. Chi tiết: đầu `js/i18n.js` và mục "Đa ngôn ngữ" trong `CLAUDE.md`.
 
 ### Font
-Đang dùng Google Fonts (Be Vietnam Pro 400/500/600, Noto Sans JP 400/500), khai báo trong `css/fonts.css`.
+Đang dùng Google Fonts (Be Vietnam Pro 400/500/600, Noto Sans JP 400/500/600), khai báo trong `css/fonts.css`.
 Chuyển sang self-host: làm theo hướng dẫn trong `css/fonts.css`.
 
 ### Animation
@@ -131,4 +131,4 @@ GSAP 3.15.1 (jsDelivr, version cố định + SRI) đã bật trên trang TOP. K
 - Câu trả lời FAQ cho câu 2–4.
 - URL Facebook / Zalo / LINE.
 - File PDF giới thiệu công ty, để thay `assets/docs/company-profile.pdf`.
-- Bản dịch tiếng Anh / tiếng Nhật.
+- Bản dịch tiếng Anh. Rà soát bản tiếng Nhật bởi người bản ngữ.

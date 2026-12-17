@@ -252,6 +252,21 @@ p {
   font-family: var(--font-family-ja);
 }
 
+/* Trang tiếng Nhật (ja/): chữ Latin vẫn dùng Be Vietnam Pro như Figma, chữ Nhật lấy từ Noto Sans JP.
+   Tiêu đề ngắt dòng theo cụm từ (trình duyệt chưa hỗ trợ auto-phrase thì ngắt bình thường). */
+html[lang="ja"] {
+  --font-family-base: "Be Vietnam Pro", var(--font-family-ja);
+}
+
+html[lang="ja"] body {
+  font-family: var(--font-family-base);
+  line-break: strict;
+}
+
+html[lang="ja"] :is(h1, h2, h3, h4) {
+  word-break: auto-phrase;
+}
+
 /* ==========================================================================
    Accessibility helpers
    ========================================================================== */

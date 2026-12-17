@@ -79,10 +79,19 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - Mỗi giai đoạn làm trên nhánh `feature/...`; chỉ push khi người dùng xác nhận. Sau mỗi giai đoạn so ảnh chụp TOP với ảnh mốc.
 
 ## Đa ngôn ngữ
-- Hiện chỉ có tiếng Việt. Language Select hoạt động (mở/đóng, bàn phím, chọn) nhưng chưa có bản dịch.
-- `js/i18n.js`: cấu hình `LANGUAGES` (`basePath: null` = chưa có bản dịch). Khi có bản dịch thủ công,
-  đặt trang dịch trong `en/`, `ja/` và đặt `basePath: 'en/'`... Xem hướng dẫn đầu file.
-- KHÔNG tạo nội dung dịch giả định.
+- Tiếng Việt (mặc định, ở gốc) + tiếng Nhật (`ja/`, cùng cấu trúc thư mục: `ja/about/`, `ja/solutions/<slug>/`...).
+  Tiếng Anh chưa có (`basePath: null`): chọn English chỉ đổi trạng thái giao diện, không chuyển trang.
+- Bấm Language Select (header) hoặc chữ ngôn ngữ (footer) => `js/i18n.js` chuyển sang cùng trang ở ngôn ngữ kia
+  (`/about/` <-> `/ja/about/`). Trang `ja/` có `<html lang="ja">`.
+- Trang `ja/` sâu hơn 1 cấp: tài nguyên dùng thêm 1 `../` (`ja/about/` => `../../css/...`); link giữa các trang
+  giữ tương đối nên tự ở trong `ja/`.
+- Component tiếng Nhật: `components/ja/{header,footer,cta}.html` (`includes.js` chọn theo `<html lang>`);
+  link trang trong đó là `{{root}}ja/...`, tài nguyên vẫn `{{root}}assets/...`.
+- Chữ do JS tạo (lỗi form, "Hiển thị N dự án", chia sẻ, aria-label menu) có bản `vi`/`ja` ngay trong từng file JS, chọn theo `<html lang>`.
+- SỬA NỘI DUNG: sửa trang tiếng Việt thì sửa cả trang tương ứng trong `ja/` (và `components/ja/` khi sửa component).
+- Bản dịch tiếng Nhật do AI dịch từ bản tiếng Việt (theo yêu cầu khách hàng) – cần người bản ngữ rà soát trước khi công bố.
+  Nhãn tiếng Anh (HISTORY, STEP 01...), tên riêng, placeholder XX giữ nguyên; "Văn bản mẫu" => "サンプルテキスト".
+- Font trang `ja/`: chữ Latin Be Vietnam Pro, chữ Nhật Noto Sans JP (`html[lang="ja"]` trong global.css).
 
 ## CSS conventions
 - Thứ tự load: `fonts.css` → `global.css` → `components.css` → `header.css` → `footer.css`

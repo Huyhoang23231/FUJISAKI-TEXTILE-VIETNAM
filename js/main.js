@@ -58,7 +58,7 @@
         if (!open) openedByHover = false;
         item.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? label.replace('Mở', 'Đóng') : label);
+        toggle.setAttribute('aria-label', open ? label.replace('Mở', 'Đóng').replace('開く', '閉じる') : label);
       }
 
       var api = { close: function () { setOpen(false); } };
@@ -132,7 +132,8 @@
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+      var ja = document.documentElement.getAttribute('lang') === 'ja';
+      toggle.setAttribute('aria-label', open ? (ja ? 'メニューを閉じる' : 'Đóng menu') : (ja ? 'メニューを開く' : 'Mở menu'));
       nav.classList.toggle('is-open', open);
       document.body.classList.toggle('nav-open', open);
       if (!open) {

@@ -1,0 +1,95 @@
+<!--
+  Footer (Own) – Figma node 2029:3508
+  Được chèn vào <div data-include="footer"></div> bởi js/includes.js. {{root}} = URL gốc.
+  - Nội dung lấy nguyên văn từ Figma.
+  - Mạng xã hội: CHƯA có URL chính thức => để <a> không có href (không tạo URL giả).
+    Khi có URL: thêm href="..." target="_blank" rel="noopener" vào thẻ <a> tương ứng
+    (khi đó nút tự nhận focus bàn phím; micro interaction đã có sẵn trong footer.css).
+-->
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__company">
+        <a class="site-footer__logo" href="{{root}}ja/" aria-label="FUJISAKI TEXTILE VIETNAM CO., LTD. – ホーム">
+          <img class="site-footer__wordmark" src="{{root}}assets/images/logo/logo-wordmark.png" alt="" width="300" height="15" loading="lazy">
+          <img class="site-footer__emblem" src="{{root}}assets/images/logo/logo-emblem.png" alt="" width="208" height="100" loading="lazy">
+        </a>
+        <p class="site-footer__name">FUJISAKI TEXTILE VIETNAM CO., LTD.</p>
+        <address class="site-footer__address">
+          <span class="site-footer__line">所在地：ベトナム ホーチミン市 アンカイン区 クオックフオン通り96番地</span>
+          <span class="site-footer__line">電話： <a class="site-footer__tel" href="tel:+842835350341">+84-28-3535-0341</a></span>
+          <span class="site-footer__line">日本本社： <a class="site-footer__hq" href="https://fujisaki-tex.co.jp/" target="_blank" rel="noopener">Fujisaki Textile<span class="sr-only"> （新しいタブで開く）</span></a></span>
+        </address>
+        <ul class="site-footer__social" aria-label="SNS">
+          <li>
+            <a class="social-pill" data-social="facebook">
+              <img src="{{root}}assets/icons/facebook.svg" alt="" width="16" height="16" loading="lazy">
+              <span>Facebook</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-pill" data-social="zalo">
+              <img src="{{root}}assets/icons/zalo.svg" alt="" width="16" height="16" loading="lazy">
+              <span>Zalo</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-pill" data-social="line">
+              <img src="{{root}}assets/icons/line.svg" alt="" width="16" height="16" loading="lazy">
+              <span>LINE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="フッターリンク">
+        <div class="site-footer__col">
+          <p class="site-footer__heading"><a href="{{root}}ja/about/">会社概要</a></p>
+          <ul class="site-footer__links">
+            <li><a href="{{root}}ja/about/capabilities/">対応力</a></li>
+            <li><a href="{{root}}ja/about/sustainability/">サステナビリティ</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading"><a href="{{root}}ja/solutions/">生産ソリューション</a></p>
+          <ul class="site-footer__links">
+            <li><a href="{{root}}ja/solutions/apparel-brands/">アパレルブランド・メーカー</a></li>
+            <li><a href="{{root}}ja/solutions/lifestyle-goods/">ライフスタイル・生活雑貨</a></li>
+            <li><a href="{{root}}ja/solutions/functional-wear/">ワーク・スポーツ・キッズウェア</a></li>
+            <li><a href="{{root}}ja/solutions/sustainable-fabrics/">サステナブル・エシカル</a></li>
+            <li><a href="{{root}}ja/solutions/hotel-uniforms/">ホテル・リゾート・ユニフォーム</a></li>
+            <li><a href="{{root}}ja/solutions/corporate-merchandise/">企業ノベルティ・販促品</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading"><a href="{{root}}ja/service/">サービス</a></p>
+          <ul class="site-footer__links">
+            <li><a href="{{root}}ja/cases/">導入事例</a></li>
+            <li><a href="{{root}}ja/columns/">コラム</a></li>
+            <li><a href="{{root}}ja/blogs/">ブログ</a></li>
+            <li><a href="{{root}}ja/faqs/">よくあるご質問</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <p class="site-footer__heading"><a href="{{root}}ja/contact/">お問い合わせ</a></p>
+          <ul class="site-footer__links">
+            <li><a href="{{root}}ja/terms/">利用規約</a></li>
+            <li><a href="{{root}}ja/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">© FUJISAKI TEXTILE VIETNAM CO., LTD. All Rights Reserved.</p>
+      <!-- Chuyển ngôn ngữ dạng chữ – dùng chung logic với Language Select (js/i18n.js) -->
+      <p class="site-footer__langs" lang="ja">
+        <button class="site-footer__lang" type="button" data-lang-set="vi" lang="vi">Tiếng Việt</button>
+        <span aria-hidden="true"> / </span>
+        <button class="site-footer__lang" type="button" data-lang-set="en" lang="en">English</button>
+        <span aria-hidden="true"> / </span>
+        <button class="site-footer__lang" type="button" data-lang-set="ja">日本語</button>
+      </p>
+    </div>
+  </div>
+</footer>

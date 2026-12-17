@@ -17,6 +17,13 @@
 (function () {
   'use strict';
 
+  // Ngôn ngữ trang (<html lang>): 'vi' mặc định, 'ja' cho trang trong ja/
+  var LANG = (document.documentElement.getAttribute('lang') || 'vi').slice(0, 2);
+  var TEXT = {
+    vi: { newTab: ' (mở trong tab mới)', copied: 'Đã sao chép liên kết', failed: 'Không thể sao chép. Vui lòng sao chép từ thanh địa chỉ.' },
+    ja: { newTab: '（新しいタブで開く）', copied: 'リンクをコピーしました', failed: 'コピーできませんでした。アドレスバーからコピーしてください。' }
+  }[LANG === 'ja' ? 'ja' : 'vi'];
+
   var SHARE_URLS = {
     facebook: 'https://www.facebook.com/sharer/sharer.php?u=',
     line: 'https://social-plugins.line.me/lineit/share?url='
@@ -72,7 +79,7 @@
       link.href = base + encodeURIComponent(url);
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.setAttribute('aria-label', link.textContent + ' (mở trong tab mới)');
+      link.setAttribute('aria-label', link.textContent + TEXT.newTab);
     });
 
     var copyBtn = box.querySelector('[data-share-copy]');
@@ -88,9 +95,9 @@
         }, RESET_DELAY);
       };
       copyText(url).then(function () {
-        show('Đã sao chép liên kết');
+        show(TEXT.copied);
       }, function () {
-        show('Không thể sao chép. Vui lòng sao chép từ thanh địa chỉ.');
+        show(TEXT.failed);
       });
     });
   }

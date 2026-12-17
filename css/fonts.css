@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Font theo Figma (tab "Own Design"):
    - Be Vietnam Pro: 400 (Regular), 500 (Medium), 600 (SemiBold) – font chính
-   - Noto Sans JP:   400, 500 – chỉ dùng cho chữ tiếng Nhật (vd: "日本語")
+   - Noto Sans JP:   400, 500, 600 – chữ tiếng Nhật ("日本語" và các trang trong ja/)
 
    Giai đoạn hiện tại: dùng Google Fonts.
    Tên font được dùng qua token trong global.css:
@@ -18,7 +18,7 @@
       trong <head> của các trang.
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap");
 
 /* --- Self-host (chưa dùng) ------------------------------------------------
 @font-face {

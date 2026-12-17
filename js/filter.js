@@ -22,6 +22,9 @@
 (function () {
   'use strict';
 
+  // Ngôn ngữ trang (<html lang>): 'vi' mặc định, 'ja' cho trang trong ja/
+  var LANG = (document.documentElement.getAttribute('lang') || 'vi').slice(0, 2);
+
   var toArray = function (list) {
     return Array.prototype.slice.call(list || []);
   };
@@ -34,7 +37,7 @@
     var items = toArray(list.children);
     var empty = document.querySelector('[data-filter-empty]');
     var status = document.querySelector('[data-filter-status]');
-    var unit = filter.getAttribute('data-filter-unit') || 'dự án';
+    var unit = filter.getAttribute('data-filter-unit') || (LANG === 'ja' ? '件' : 'dự án');
 
     var selected = {};
     groups.forEach(function (group) {
@@ -58,7 +61,9 @@
         if (show) count += 1;
       });
       if (empty) empty.hidden = count > 0;
-      if (status) status.textContent = 'Hiển thị ' + count + ' ' + unit;
+      if (status) {
+        status.textContent = LANG === 'ja' ? count + unit + 'を表示' : 'Hiển thị ' + count + ' ' + unit;
+      }
 
       // Vị trí các phần tử bên dưới thay đổi => cập nhật ScrollTrigger (animation)
       if (window.ScrollTrigger) window.ScrollTrigger.refresh();

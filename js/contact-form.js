@@ -17,6 +17,32 @@
   'use strict';
 
   var STORAGE_KEY = 'fujisaki-contact';
+  // Ngôn ngữ trang (<html lang>): 'vi' mặc định, 'ja' cho trang trong ja/
+  var LANG = (document.documentElement.getAttribute('lang') || 'vi').slice(0, 2);
+
+  // Thông báo kiểm tra nhập theo ngôn ngữ trang ({label} = nhãn của ô)
+  var MESSAGES = {
+    vi: {
+      choose: 'Vui lòng chọn {label}.',
+      enter: 'Vui lòng nhập {label}.',
+      consent: 'Vui lòng đồng ý với Chính sách bảo mật.',
+      fileSize: 'Tệp đính kèm vượt quá 10MB.',
+      email: 'Địa chỉ email không đúng định dạng.',
+      tel: 'Số điện thoại chỉ gồm số và các ký tự + - ( ) khoảng trắng.',
+      storage: 'Trình duyệt đang chặn lưu dữ liệu tạm. Vui lòng liên hệ qua điện thoại, Zalo hoặc LINE.'
+    },
+    ja: {
+      choose: '{label}を選択してください。',
+      enter: '{label}を入力してください。',
+      consent: 'プライバシーポリシーへの同意が必要です。',
+      fileSize: '添付ファイルは10MB以内にしてください。',
+      email: 'メールアドレスの形式が正しくありません。',
+      tel: '電話番号は数字と + - ( ) 、スペースのみで入力してください。',
+      storage: 'ブラウザが一時データの保存をブロックしています。お電話、Zalo、LINEでお問い合わせください。'
+    }
+  };
+  var MSG = MESSAGES[LANG] || MESSAGES.vi;
+  var format = function (text, label) { return text.replace('{label}', label); };
   var MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB (theo Figma)
 
   var toArray = function (list) {
@@ -56,7 +82,7 @@
     var fileText = form.querySelector('[data-file-text]');
     var fileHint = fileText ? fileText.textContent : '';
 
-    // Có JS => tự kiểm tra và hiện thông báo tiếng Việt
+    // Có JS => tự kiểm tra và hiện thông báo theo ngôn ngữ trang (MESSAGES)
     form.noValidate = true;
 
     var labelOf = function (field) {
@@ -95,22 +121,22 @@
 
       if (first.type === 'radio') {
         if (first.required && !inputs.some(function (i) { return i.checked; })) {
-          message = 'Vui lòng chọn ' + lower + '.';
+          message = format(MSG.choose, lower);
         }
       } else if (first.type === 'checkbox') {
-        if (first.required && !first.checked) message = 'Vui lòng đồng ý với Chính sách bảo mật.';
+        if (first.required && !first.checked) message = MSG.consent;
       } else if (first.type === 'file') {
         if (first.files && first.files[0] && first.files[0].size > MAX_FILE_SIZE) {
-          message = 'Tệp đính kèm vượt quá 10MB.';
+          message = MSG.fileSize;
         }
       } else {
         var value = first.value.trim();
         if (first.required && !value) {
-          message = (first.tagName === 'SELECT' ? 'Vui lòng chọn ' : 'Vui lòng nhập ') + lower + '.';
+          message = format(first.tagName === 'SELECT' ? MSG.choose : MSG.enter, lower);
         } else if (value && first.type === 'email' && !first.checkValidity()) {
-          message = 'Địa chỉ email không đúng định dạng.';
+          message = MSG.email;
         } else if (value && first.type === 'tel' && !first.checkValidity()) {
-          message = 'Số điện thoại chỉ gồm số và các ký tự + - ( ) khoảng trắng.';
+          message = MSG.tel;
         }
       }
       showError(field, message);
@@ -179,7 +205,7 @@
       });
 
       if (!storage.set({ values: values, display: display })) {
-        window.alert('Trình duyệt đang chặn lưu dữ liệu tạm. Vui lòng liên hệ qua điện thoại, Zalo hoặc LINE.');
+        window.alert(MSG.storage);
         return;
       }
       window.location.href = form.getAttribute('data-next') || 'confirm/';
