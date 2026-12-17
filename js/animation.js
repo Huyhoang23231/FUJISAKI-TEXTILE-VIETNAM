@@ -26,6 +26,10 @@
                            mỗi hàng dừng dưới header (CSS .is-stacked > * : position sticky),
                            hàng sau trượt lên che hàng trước; hàng trước thu nhỏ + mờ dần.
                            Chỉ bật khi mọi hàng vừa chiều cao màn hình (không che mất nội dung).
+     data-anim-timeline    Timeline dọc (vd: HISTORY trang about): JS thêm .is-timeline, đoạn kẻ đỏ
+                           chạy theo cuộn (biến CSS --history-fill trên từng dòng); chấm tới mốc
+                           thì sáng lên (.is-passed), mốc vừa tới phát sáng (.is-current).
+                           Chạy theo vị trí cuộn (cuộn ngược thì lùi lại), cả desktop và mobile.
      data-anim-root        Gốc của component nạp bằng includes.js (vd: CTA) –
                            được khởi tạo sau khi component đã chèn vào trang
    Tương thích ngược: data-animate="fade-up|fade-in|fade-left|fade-right|zoom-in" (+ data-delay).
@@ -61,6 +65,7 @@
   var FONT_WAIT_MS = 1500;       // chờ font tối đa trước khi tách dòng
   var STACK_SCALE = 0.9;         // hàng bị che: thu nhỏ còn 90%
   var STACK_FADE = 0.7;          // ... và mờ dần (độ đậm lớp phủ trắng)
+  var TIMELINE_SCAN = 0.6;       // timeline: mốc sáng khi tâm chấm vượt 60% chiều cao màn hình
 
   var CLEAR = 'transform,opacity,visibility,transition,clipPath';
 
@@ -506,6 +511,61 @@
   }
 
   /* ======================================================================
+     TIMELINE – đoạn kẻ đỏ chạy theo cuộn, chấm sáng khi tới mốc
+     Mỗi dòng có đoạn kẻ riêng (dòng đầu từ tâm chấm, dòng cuối tới tâm chấm,
+     chiều cao dòng có thể khác nhau khi chữ xuống dòng) => tính theo toạ độ thật.
+     Trả về hàm dọn dẹp khi đổi breakpoint / bật reduced motion.
+     ====================================================================== */
+  function setupTimeline(list) {
+    var items = toArray(list.children).filter(function (item) {
+      return item.querySelector('.history__dot, [data-timeline-dot]');
+    });
+    if (!items.length) return null;
+
+    var current = null;
+    var update = function () {
+      var scan = window.innerHeight * TIMELINE_SCAN;
+      var last = items.length - 1;
+      var reached = null;
+      items.forEach(function (item, i) {
+        var rect = item.getBoundingClientRect();
+        var mid = rect.top + rect.height / 2;
+        var segTop = i === 0 ? mid : rect.top;
+        var segBottom = i === last ? mid : rect.bottom;
+        var span = segBottom - segTop;
+        var fill = span > 0 ? (scan - segTop) / span : (scan >= segTop ? 1 : 0);
+        item.style.setProperty('--history-fill', Math.min(1, Math.max(0, fill)).toFixed(4));
+        var passed = scan >= mid;
+        item.classList.toggle('is-passed', passed);
+        if (passed) reached = item;
+      });
+      if (reached !== current) {
+        if (current) current.classList.remove('is-current');
+        if (reached) reached.classList.add('is-current');
+        current = reached;
+      }
+    };
+
+    list.classList.add('is-timeline');
+    ScrollTrigger.create({
+      trigger: list,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: update,
+      onRefresh: update
+    });
+    update();
+
+    return function () {
+      list.classList.remove('is-timeline');
+      items.forEach(function (item) {
+        item.classList.remove('is-passed', 'is-current');
+        item.style.removeProperty('--history-fill');
+      });
+    };
+  }
+
+  /* ======================================================================
      Khởi tạo theo phạm vi (trang hoặc component nạp sau)
      ====================================================================== */
   function within(root, selector, inIncludeRoot) {
@@ -534,6 +594,10 @@
         }
         within(root, '[data-anim-stack]', isIncludeRoot).forEach(function (el) {
           var cleanup = setupStack(el);
+          if (cleanup) cleanups.push(cleanup);
+        });
+        within(root, '[data-anim-timeline]', isIncludeRoot).forEach(function (el) {
+          var cleanup = setupTimeline(el);
           if (cleanup) cleanups.push(cleanup);
         });
       } catch (err) {

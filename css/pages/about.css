@@ -58,25 +58,88 @@
 }
 
 /* ==========================================================================
-   ABOUT – HISTORY: mỗi dòng padding 20, gạch dưới, năm rộng 120
+   ABOUT – HISTORY: mỗi dòng cao 81 (padding 20), năm rộng 120, cách mô tả 72.
+   Thanh timeline (Figma 2070:4020…) nằm giữa khoảng cách 72: đường kẻ 2px xám
+   nối tâm các chấm; chấm 12px viền đỏ 2px; mốc hiện tại (2026) chấm đặc + quầng 24px.
    ========================================================================== */
 .history {
+  --history-year-w: 120px;
+  --history-gap: var(--space-72);
+  --history-marker: 24px;
+  /* tâm thanh timeline: giữa khoảng cách năm – mô tả */
+  --history-axis: calc(var(--history-year-w) + var(--history-gap) / 2);
   width: 100%;
 }
 
 .history__item {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-40);
+  gap: var(--history-gap);
   padding-block: var(--space-20);
-  border-bottom: 1px solid var(--color-border);
+}
+
+/* Đường kẻ: dòng đầu bắt đầu từ tâm chấm, dòng cuối dừng ở tâm chấm */
+.history__item::before,
+.history__item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--history-axis) - 1px);
+  width: 2px;
+}
+
+.history__item::before {
+  background-color: var(--color-tag-border);
+}
+
+.history__item:first-child::before,
+.history__item:first-child::after {
+  top: 50%;
+}
+
+.history__item:last-child::before,
+.history__item:last-child::after {
+  bottom: 50%;
+}
+
+/* Đoạn đỏ chạy theo khi cuộn: chỉ hiện khi JS bật .is-timeline (xem animation.js) */
+.history__item::after {
+  display: none;
+  background-color: var(--color-accent);
+  transform: scaleY(var(--history-fill, 0));
+  transform-origin: 50% 0;
+}
+
+.history__dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--history-axis) - 6px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-bg-muted);
+  transform: translateY(-50%);
+}
+
+/* Mốc hiện tại: chấm đặc + quầng (24px) */
+.history__item--current .history__dot {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 6px var(--color-accent-soft);
 }
 
 .history__year {
-  flex: 0 0 120px;
+  flex: 0 0 var(--history-year-w);
   font-size: var(--fs-h3-xl);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-body);
+}
+
+.history__item--current .history__year {
+  color: var(--color-accent);
 }
 
 .history__text {
@@ -84,6 +147,43 @@
   min-width: 0;
   font-size: var(--fs-md);
   line-height: var(--lh-body);
+}
+
+/* ---------- Timeline chạy theo cuộn (.is-timeline do JS thêm) ----------
+   Chưa tới: chấm rỗng · đã qua: chấm đặc · mốc vừa tới: chấm đặc + quầng phát sáng.
+   Không JS / CDN lỗi / reduced motion => giữ nguyên trạng thái tĩnh như Figma. */
+.history.is-timeline .history__item::after {
+  display: block;
+}
+
+.history.is-timeline .history__dot {
+  background-color: var(--color-bg-muted);
+  box-shadow: 0 0 0 0 var(--color-accent-soft), 0 0 0 0 var(--color-accent-glow);
+  transition: background-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.history.is-timeline .history__item.is-passed .history__dot {
+  background-color: var(--color-accent);
+}
+
+.history.is-timeline .history__item.is-current .history__dot {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 6px var(--color-accent-soft), 0 0 16px 4px var(--color-accent-glow);
+  animation: history-glow 0.9s ease-out;
+}
+
+@keyframes history-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-accent-soft), 0 0 0 0 var(--color-accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px var(--color-accent-soft), 0 0 24px 8px var(--color-accent-glow);
+  }
+
+  100% {
+    box-shadow: 0 0 0 6px var(--color-accent-soft), 0 0 16px 4px var(--color-accent-glow);
+  }
 }
 
 /* ==========================================================================
@@ -375,13 +475,13 @@
     padding: var(--space-24);
   }
 
-  .history__item {
-    gap: var(--space-16);
-    padding-block: var(--space-16);
+  .history {
+    --history-year-w: 72px;
+    --history-gap: var(--space-40);
   }
 
-  .history__year {
-    flex-basis: 72px;
+  .history__item {
+    padding-block: var(--space-16);
   }
 
   .history__text {
