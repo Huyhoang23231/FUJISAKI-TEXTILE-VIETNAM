@@ -89,9 +89,14 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   link trang trong đó là `{{root}}ja/...`, tài nguyên vẫn `{{root}}assets/...`.
 - Chữ do JS tạo (lỗi form, "Hiển thị N dự án", chia sẻ, aria-label menu) có bản `vi`/`ja` ngay trong từng file JS, chọn theo `<html lang>`.
 - SỬA NỘI DUNG: sửa trang tiếng Việt thì sửa cả trang tương ứng trong `ja/` (và `components/ja/` khi sửa component).
-- Bản dịch tiếng Nhật do AI dịch từ bản tiếng Việt (theo yêu cầu khách hàng) – cần người bản ngữ rà soát trước khi công bố.
-  Nhãn tiếng Anh (HISTORY, STEP 01...), tên riêng, placeholder XX giữ nguyên; "Văn bản mẫu" => "サンプルテキスト".
-- Font trang `ja/`: chữ Latin Be Vietnam Pro, chữ Nhật Noto Sans JP (`html[lang="ja"]` trong global.css).
+- Nguồn chữ tiếng Nhật: Figma tab **"Own Design (JA)"** (page `2078:4020`, cùng tên frame với tab "Own Design").
+  Mọi chữ hiển thị lấy NGUYÊN VĂN từ Figma JA (vd "Dự án tiêu biểu" = 実績, placeholder = テキストが入ります, địa chỉ giữ tiếng Việt).
+  Chỉ phần Figma không có (title, meta description, alt, aria-label, thông báo JS) là bản dịch tự làm, theo thuật ngữ Figma JA.
+- Font trang `ja/` theo Figma JA: chữ có tiếng Nhật = Noto Sans JP, SemiBold => Bold 700 (`--fw-semibold: 700`);
+  phần tử chỉ có chữ Latin/số (HISTORY, STEP 01, 19XX, ngày, →, Facebook...) gắn `data-latin` => Be Vietnam Pro SemiBold 600.
+  Thêm phần tử Latin mới trong trang `ja/` thì nhớ gắn `data-latin`.
+- Footer `components/ja/footer.html`: chuyển ngôn ngữ ghi "日本語・英語・ベトナム語" (theo Figma JA).
+- Một số thẻ trong Figma JA (Flow, Capacity...) còn giữ chiều cao cũ của bản tiếng Việt: web để thẻ co theo nội dung (không phải lỗi).
 
 ## CSS conventions
 - Thứ tự load: `fonts.css` → `global.css` → `components.css` → `header.css` → `footer.css`

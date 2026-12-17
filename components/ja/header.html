@@ -17,7 +17,7 @@
     <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
       <ul class="site-nav__list">
         <li class="site-nav__item">
-          <a class="site-nav__link" data-nav="about" href="{{root}}ja/about/">会社概要</a>
+          <a class="site-nav__link" data-nav="about" href="{{root}}ja/about/">会社紹介</a>
         </li>
         <li class="site-nav__item">
           <a class="site-nav__link" data-nav="service" href="{{root}}ja/service/">サービス</a>
@@ -32,15 +32,15 @@
           </div>
           <ul class="site-nav__sub" id="nav-sub-solutions">
             <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/apparel-brands/">アパレルブランド・メーカー</a></li>
-            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/lifestyle-goods/">ライフスタイル・生活雑貨</a></li>
-            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/functional-wear/">ワーク・スポーツ・キッズウェア</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/lifestyle-goods/">ライフスタイル・雑貨</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/functional-wear/">ワークウェア・スポーツ・キッズ</a></li>
             <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/sustainable-fabrics/">サステナブル・エシカル</a></li>
-            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/hotel-uniforms/">ホテル・リゾート・ユニフォーム</a></li>
-            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/corporate-merchandise/">企業ノベルティ・販促品</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/hotel-uniforms/">ホテル・リゾート・制服</a></li>
+            <li><a class="site-nav__sub-link" href="{{root}}ja/solutions/corporate-merchandise/">企業ノベルティ・資材</a></li>
           </ul>
         </li>
         <li class="site-nav__item">
-          <a class="site-nav__link" data-nav="cases" href="{{root}}ja/cases/">導入事例</a>
+          <a class="site-nav__link" data-nav="cases" href="{{root}}ja/cases/">実績</a>
         </li>
         <li class="site-nav__item">
           <a class="site-nav__link" data-nav="columns" href="{{root}}ja/columns/">コラム</a>
@@ -49,7 +49,7 @@
           <a class="site-nav__link" data-nav="blogs" href="{{root}}ja/blogs/">ブログ</a>
         </li>
         <li class="site-nav__item">
-          <a class="site-nav__link" data-nav="faqs" href="{{root}}ja/faqs/">よくあるご質問</a>
+          <a class="site-nav__link" data-nav="faqs" href="{{root}}ja/faqs/">よくある質問</a>
         </li>
       </ul>
 
@@ -66,8 +66,8 @@
             <span class="sr-only">言語： </span>
             <!-- Cả 3 tên xếp chồng, chỉ hiện tên đang chọn => độ rộng nút cố định, header không bị xô lệch -->
             <span class="lang-select__current" data-lang-current>
-              <span class="lang-select__current-label is-current" data-lang-label="vi">Tiếng Việt</span>
-              <span class="lang-select__current-label" data-lang-label="en" lang="en">English</span>
+              <span class="lang-select__current-label is-current" data-lang-label="vi" data-latin>Tiếng Việt</span>
+              <span class="lang-select__current-label" data-lang-label="en" lang="en" data-latin>English</span>
               <span class="lang-select__current-label" data-lang-label="ja" lang="ja">日本語</span>
             </span>
             <!-- Mũi tên: SVG inline (path của chevron-down.svg từ Figma) – không phụ thuộc tải file,
@@ -80,14 +80,14 @@
             <li>
               <button class="lang-select__option" type="button" aria-current="true" data-lang="vi">
                 <img class="lang-select__option-flag" src="{{root}}assets/icons/flag-vi.svg" alt="" width="16" height="16">
-                <span class="lang-select__label">Tiếng Việt</span>
+                <span class="lang-select__label" data-latin>Tiếng Việt</span>
                 <img class="lang-select__check" src="{{root}}assets/icons/check.svg" alt="" width="16" height="16">
               </button>
             </li>
             <li>
               <button class="lang-select__option" type="button" data-lang="en">
                 <img class="lang-select__option-flag" src="{{root}}assets/icons/flag-en.svg" alt="" width="16" height="16">
-                <span class="lang-select__label" lang="en">English</span>
+                <span class="lang-select__label" lang="en" data-latin>English</span>
                 <img class="lang-select__check" src="{{root}}assets/icons/check.svg" alt="" width="16" height="16">
               </button>
             </li>
@@ -102,7 +102,7 @@
         </div>
 
         <a class="btn btn--dark site-header__cta" data-nav="contact" href="{{root}}ja/contact/">
-          <span>お問い合わせ</span><span class="btn__arrow" aria-hidden="true">→</span>
+          <span>お問い合わせ</span><span class="btn__arrow" aria-hidden="true" data-latin>→</span>
         </a>
       </div>
     </nav>

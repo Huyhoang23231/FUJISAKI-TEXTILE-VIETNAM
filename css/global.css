@@ -252,10 +252,19 @@ p {
   font-family: var(--font-family-ja);
 }
 
-/* Trang tiếng Nhật (ja/): chữ Latin vẫn dùng Be Vietnam Pro như Figma, chữ Nhật lấy từ Noto Sans JP.
-   Tiêu đề ngắt dòng theo cụm từ (trình duyệt chưa hỗ trợ auto-phrase thì ngắt bình thường). */
+/* Trang tiếng Nhật (ja/) – theo Figma "Own Design (JA)":
+   - Chữ có tiếng Nhật: Noto Sans JP; SemiBold (600) của bản tiếng Việt => Bold (700).
+   - Phần tử chỉ chứa chữ Latin/số (HISTORY, STEP 01, 19XX, ngày, →...): giữ Be Vietnam Pro SemiBold.
+     Thuộc tính data-latin được gắn sẵn trong HTML của trang ja/.
+   - Tiêu đề ngắt dòng theo cụm từ (trình duyệt chưa hỗ trợ auto-phrase thì ngắt bình thường). */
 html[lang="ja"] {
-  --font-family-base: "Be Vietnam Pro", var(--font-family-ja);
+  --font-family-base: var(--font-family-ja);
+  --fw-semibold: 700;
+}
+
+html[lang="ja"] [data-latin] {
+  --fw-semibold: 600;
+  font-family: "Be Vietnam Pro", var(--font-family-ja);
 }
 
 html[lang="ja"] body {

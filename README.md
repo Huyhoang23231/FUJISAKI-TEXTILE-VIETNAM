@@ -113,7 +113,7 @@ Language Select hoạt động: mở/đóng, chọn được, điều khiển đ
 Tiếng Việt (mặc định) và tiếng Nhật (thư mục `ja/`, component `components/ja/`). Bấm ô ngôn ngữ ở Header hoặc Footer để chuyển sang cùng trang ở ngôn ngữ kia. Tiếng Anh: chưa có bản dịch. Chi tiết: đầu `js/i18n.js` và mục "Đa ngôn ngữ" trong `CLAUDE.md`.
 
 ### Font
-Đang dùng Google Fonts (Be Vietnam Pro 400/500/600, Noto Sans JP 400/500/600), khai báo trong `css/fonts.css`.
+Đang dùng Google Fonts (Be Vietnam Pro 400/500/600, Noto Sans JP 400/500/700), khai báo trong `css/fonts.css`.
 Chuyển sang self-host: làm theo hướng dẫn trong `css/fonts.css`.
 
 ### Animation
