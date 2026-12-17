@@ -36,6 +36,32 @@
   --color-tag-border: #d9dade;         /* viền tag Ngành nghề (Case Tag) */
   --color-tag-text: #3a3f45;           /* chữ tag Ngành nghề (Case Tag) */
 
+  /* SERVICE stepper (TOP, node 2088:4020): sắc đỏ nhạt -> đậm theo bước 1 -> 6
+     (bước 1 icon = --color-accent-soft, bước 6 = --color-accent / --color-accent-light) */
+  --color-step-icon-2: #f9e4e2;
+  --color-step-icon-3: #f8dcda;
+  --color-step-icon-4: #f6d4d1;
+  --color-step-icon-5: #f5ccc9;
+  --color-step-fill-1: #e9a19c;        /* thanh tiến độ 1/6 ... 5/6 */
+  --color-step-fill-2: #e48b86;
+  --color-step-fill-3: #df7470;
+  --color-step-fill-4: #da5e59;
+  --color-step-fill-5: #d54743;
+  --color-step-bar: #ececea;           /* nền thanh tiến độ */
+  --color-step-bar-dark: rgba(255, 255, 255, 0.18); /* #ffffff2e – nền thanh trên thẻ tối */
+  --color-step-node-1: #f6d5d3;        /* vòng tròn 01 ... 05 trên trục */
+  --color-step-node-2: #eeb4b2;
+  --color-step-node-3: #e79391;
+  --color-step-node-4: #df736f;
+  --color-step-node-5: #d8524e;
+  --color-step-line-1: #f2c5c2;        /* đoạn nối 01-02 ... 05-06 */
+  --color-step-line-2: #eba4a1;
+  --color-step-line-3: #e38380;
+  --color-step-line-4: #db625f;
+  --color-step-line-5: #d4413e;
+  --color-phase-1: #f0bcba;            /* thanh PHASE 01, 02 (PHASE 03 = --color-accent) */
+  --color-phase-2: #e17b78;
+
   /* Màu thương hiệu mạng xã hội (lấy từ icon SVG trong Figma) */
   --color-facebook: #1877f2;
   --color-zalo: #0068ff;
@@ -54,6 +80,7 @@
   /* Tên font: đổi NGUỒN font trong css/fonts.css, không cần sửa ở đây. */
   --font-family-base: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-family-ja: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-family-logo: "Inter", Arial, Helvetica, sans-serif; /* chữ "Zalo"/"LINE" 6.5px trong logo (Figma: Inter Bold) */
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -144,12 +171,15 @@
   --shadow-popover: 0 8px 24px rgba(18, 20, 23, 0.1);       /* menu Language Select */
   --shadow-card-hover: 0 12px 32px rgba(17, 20, 24, 0.08);  /* (tự đặt) */
   --shadow-header: 0 4px 16px rgba(17, 20, 24, 0.06);       /* (tự đặt) header khi cuộn */
+  --shadow-step: 0 4px 16px rgba(18, 20, 23, 0.06);         /* thẻ bước SERVICE (TOP) */
+  --shadow-floating: 0 8px 24px rgba(18, 20, 23, 0.14);     /* #12141724 – Floating CTA */
 
   /* ---------- Motion ---------- */
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
 
   /* ---------- Z-index ---------- */
+  --z-floating: 90;              /* Floating CTA: dưới header để menu mobile che được */
   --z-header: 100;
   --z-dropdown: 110;
   --z-skip-link: 1000;

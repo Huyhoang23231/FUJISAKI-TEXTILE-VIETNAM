@@ -105,6 +105,11 @@
   gap: var(--space-16);
 }
 
+/* .btn đặt display => thuộc tính hidden cần rule riêng (vd nút "Tải tài liệu" đang tạm ẩn) */
+.btn[hidden] {
+  display: none;
+}
+
 /* ==========================================================================
    Eyebrow & section heading
    ========================================================================== */
@@ -1218,4 +1223,199 @@ a.pagination__item:hover {
 
 .prev-next__link:hover .prev-next__title {
   color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Floating CTA (Figma 2091:4116 / JA 2091:6833) – markup ở cuối components/footer.html
+   Cố định góc phải dưới (Figma: cách phải 32, cách đáy 40). Nút 52px, khung trắng padding 8.
+   Default: thu gọn (chỉ icon) · Expanded: hover (thiết bị có chuột) hoặc focus bàn phím =>
+   khung giãn sang TRÁI hiện nhãn (padding trái 20, bo 32); icon và nút lên đầu trang đứng yên.
+   ========================================================================== */
+.floating-cta {
+  --fab-size: 52px;
+  --fab-pad: var(--space-8);
+  position: fixed;
+  right: var(--space-32);
+  bottom: var(--space-40);
+  z-index: var(--z-floating);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-10);
+}
+
+.floating-cta__channels {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-10);
+  padding: var(--fab-pad);
+  border-radius: calc(var(--fab-size) / 2 + var(--fab-pad));
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-floating);
+  list-style: none;
+  transition: padding-left var(--transition-base), border-radius var(--transition-base);
+}
+
+.floating-cta__item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--color-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-cta__item[data-social="facebook"] { --social-color: var(--color-facebook); }
+.floating-cta__item[data-social="zalo"] { --social-color: var(--color-zalo); }
+.floating-cta__item[data-social="line"] { --social-color: var(--color-line); }
+
+/* Nhãn: thu về 0 khi Default (vẫn là tên truy cập của link cho trình đọc màn hình) */
+.floating-cta__label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition: grid-template-columns var(--transition-base), opacity var(--transition-fast),
+    margin-right var(--transition-base);
+}
+
+.floating-cta__label-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.floating-cta__label-main {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 20px;
+}
+
+.floating-cta__label-sub {
+  font-size: var(--fs-3xs);
+  font-weight: var(--fw-medium);
+  line-height: 16px;
+  color: var(--social-color);
+}
+
+.floating-cta__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: var(--radius-pill);
+  background-color: var(--social-color);
+  transition: transform var(--transition-fast);
+}
+
+/* Chữ "Zalo" / "LINE" nằm trên bong bóng chat (Figma: Inter Bold 6.5px, giữa ngang, top 9.5 trong khung 28) */
+.floating-cta__logo-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  margin-top: -4.5px;                  /* 9.5 - 14 (tâm khung 28) */
+  transform: translateX(-50%);
+  font-family: var(--font-family-logo);
+  font-size: 6.5px;
+  font-weight: 700;
+  line-height: normal;
+  text-align: center;
+  color: var(--social-color);
+}
+
+/* Expanded */
+.floating-cta__channels:hover,
+.floating-cta__channels:focus-within {
+  padding-left: var(--space-20);
+  border-radius: var(--space-32);
+}
+
+.floating-cta__channels:hover .floating-cta__label,
+.floating-cta__channels:focus-within .floating-cta__label {
+  grid-template-columns: 1fr;
+  margin-right: var(--space-12);
+  opacity: 1;
+}
+
+.floating-cta__item:hover .floating-cta__icon {
+  transform: scale(1.06);
+}
+
+.floating-cta__item:active .floating-cta__icon {
+  transform: scale(0.96);
+}
+
+.floating-cta__item:focus-visible {
+  outline: none;
+}
+
+.floating-cta__item:focus-visible .floating-cta__icon {
+  outline: 2px solid var(--social-color);
+  outline-offset: 2px;
+}
+
+/* Nút lên đầu trang: thẳng tâm với cột icon */
+.floating-cta__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  margin-right: var(--fab-pad);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text);
+  box-shadow: var(--shadow-floating);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.floating-cta__top:hover {
+  background-color: var(--color-dark-hover);
+  transform: translateY(-2px);
+}
+
+.floating-cta__top:active {
+  transform: scale(0.96);
+}
+
+/* Thiết bị cảm ứng: không mở nhãn khi chạm (chỉ icon) */
+@media (hover: none) {
+  .floating-cta__channels:hover:not(:focus-within) {
+    padding-left: var(--fab-pad);
+    border-radius: calc(var(--fab-size) / 2 + var(--fab-pad));
+  }
+
+  .floating-cta__channels:hover:not(:focus-within) .floating-cta__label {
+    grid-template-columns: 0fr;
+    margin-right: 0;
+    opacity: 0;
+  }
+
+  .floating-cta__item:hover .floating-cta__icon,
+  .floating-cta__top:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cta__channels,
+  .floating-cta__label,
+  .floating-cta__icon,
+  .floating-cta__top {
+    transition: none;
+  }
+}
+
+@media print {
+  .floating-cta {
+    display: none;
+  }
 }

@@ -41,7 +41,9 @@
     var name = el.getAttribute('data-include');
     var url = COMPONENT_DIR + LANG_DIR + name + '.html';
 
-    return fetch(url)
+    // cache: 'no-cache' => luôn hỏi lại server (304 nếu không đổi), tránh hiện component cũ
+    // khi server không gửi Cache-Control (vd python http.server) – sửa component là thấy ngay.
+    return fetch(url, { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) {
           throw new Error('HTTP ' + res.status + ' khi tải ' + url);
