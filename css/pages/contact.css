@@ -94,7 +94,7 @@
   text-align: center;
 }
 
-/* Khung icon (Figma: chữ MAIL / TEL / CHAT trong vòng tròn, chờ icon chính thức) */
+/* Vòng tròn icon 56px nền hồng (card Liên hệ: icon 24px; trang Hoàn tất: --lg 72px) */
 .icon-badge {
   display: inline-flex;
   flex-shrink: 0;
