@@ -66,7 +66,8 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Lọc phía client trên dữ liệu tĩnh; phân trang hiện là giao diện tĩnh (chờ CMS).
 - Chia sẻ `js/share.js` (trang chi tiết bài viết, sau `main.js`): `[data-share]`; Facebook / LINE: JS gắn link trang chia sẻ chính thức
   theo URL hiện tại; "Sao chép liên kết" + thông báo `aria-live`. Zalo cần Zalo SDK + OA ID => chưa gắn link (TODO trong file).
-- Khung giữ chỗ chưa có dữ liệu thật (bản đồ "Nhúng Google Maps", "Logo chứng nhận"): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
+- Khung giữ chỗ chưa có dữ liệu thật ("Logo chứng nhận"...): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
+  ACCESS trang `about/` đã thay khung "Nhúng Google Maps" bằng ảnh cơ sở theo Figma (`.access-card__media`, `access-vietnam.jpg` / `access-japan.jpg`).
 - Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh: `cases/sample-case/`, `columns/sample-post/`, `blogs/sample-post/`.
   Liên kết tới bài khác (phổ biến / liên quan / trước – sau) tạm trỏ về chính trang mẫu.
 - Nhóm Câu hỏi thường gặp & Liên hệ: `faqs/`, `contact/`, `contact/confirm/`, `contact/thanks/` dùng chung `css/pages/contact.css`,

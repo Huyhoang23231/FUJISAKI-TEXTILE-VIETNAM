@@ -187,7 +187,7 @@
 }
 
 /* ==========================================================================
-   ABOUT – ACCESS: khung bản đồ (giữ chỗ) cao 280 + tiêu đề + địa chỉ
+   ABOUT – ACCESS: ảnh cơ sở cao 280 (Figma 2027:9140/9145) + tiêu đề + địa chỉ
    ========================================================================== */
 .access-card {
   display: flex;
@@ -195,18 +195,22 @@
   gap: var(--space-12);
 }
 
-/* Chưa nhúng Google Maps: giữ chỗ theo Figma, không dùng bản đồ giả */
-.access-card__map {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.access-card__media {
   height: 280px;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background-color: var(--color-placeholder);
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-body);
-  color: var(--color-text-muted);
+}
+
+.access-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ảnh Nhật Bản: Figma căn theo mép trên (phần mái + biển hiệu) */
+.access-card__media--top img {
+  object-position: center top;
 }
 
 .access-card__title {
@@ -488,7 +492,7 @@
     font-size: var(--fs-body);
   }
 
-  .access-card__map {
+  .access-card__media {
     height: 220px;
   }
 
