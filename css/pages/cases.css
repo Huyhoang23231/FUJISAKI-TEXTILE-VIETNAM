@@ -1,0 +1,288 @@
+/* ==========================================================================
+   pages/cases.css – Nhóm trang "Dự án tiêu biểu"
+     cases/              Figma 06_実績         (2027:9625)
+     cases/sample-case/  Figma 07_実績詳細 CMS (2027:12101) – trang mẫu tĩnh
+   Chỉ 2 trang này nạp file. Component dùng chung: components.css
+   (case-tag, filter, pagination, info-table, stat-grid, solution-link, prev-next...).
+   Responsive riêng: cuối file (responsive.css vẫn nạp sau cùng).
+   ========================================================================== */
+
+.case-list {
+  list-style: none;
+}
+
+/* ==========================================================================
+   CASES – bộ lọc, lưới 3 cột (hàng cách 40), phân trang; các khối cách 40
+   ========================================================================== */
+.cases__inner {
+  gap: var(--space-40);
+}
+
+.case-grid {
+  row-gap: var(--space-40);
+}
+
+/* Thẻ bị bộ lọc ẩn (js/filter.js) */
+.case-grid > [hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   CHI TIẾT – tag + tiêu đề 36 + meta + ảnh chính cao 560
+   ========================================================================== */
+.case-hero {
+  padding-block: var(--space-64) var(--space-48);
+  background-color: var(--color-bg);
+}
+
+.case-hero__inner,
+.case-hero__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.case-hero__title {
+  font-size: var(--fs-h2-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.case-hero__meta {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.case-hero__media {
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+}
+
+.case-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OVERVIEW: tiêu đề -> bảng cách 24 */
+.section__inner--tight {
+  gap: var(--space-24);
+}
+
+/* ==========================================================================
+   STORY – 3 hàng xen kẽ: chữ (gap 12) + ảnh 520x320, gap 64
+   ========================================================================== */
+.story-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+.story__media {
+  flex-basis: 520px;
+  aspect-ratio: 520 / 320;
+}
+
+.story__body {
+  gap: var(--space-12);
+}
+
+.story__title {
+  font-size: var(--fs-h3-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.story__lead {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+/* ==========================================================================
+   PROCESS – 3 cột: ảnh cao 220 + tiêu đề 18 + mô tả 14
+   ========================================================================== */
+.process-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.process-card__media {
+  height: 220px;
+}
+
+.process-card__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.process-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   VOICE – thẻ trắng padding 40: khung logo 120x120 + trích dẫn
+   ========================================================================== */
+.voice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-40);
+  width: 100%;
+  padding: var(--space-40);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+/* Khung giữ chỗ (logo / ảnh khách hàng) – chưa có ảnh thật */
+.placeholder-box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-placeholder-alt);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.voice__logo {
+  width: 120px;
+  height: 120px;
+}
+
+.voice__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.voice__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.voice__quote {
+  font-size: var(--fs-h3-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.voice__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.voice__cite {
+  font-size: var(--fs-xs);
+  font-style: normal;
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   STAFF COMMENT – khung ảnh (giữ chỗ, theo Figma: ôm sát chữ) + lời nhắn
+   ========================================================================== */
+.staff {
+  display: flex;
+  align-items: center;
+  gap: var(--space-32);
+  width: 100%;
+}
+
+.staff__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.staff__text {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.staff__name {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   RELATED CASES – thẻ dự án (ảnh 200) + trước/sau + quay lại danh sách
+   ========================================================================== */
+.related__back {
+  align-self: center;
+}
+
+/* ==========================================================================
+   Responsive (chỉ nhóm trang cases)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .case-hero__media {
+    height: 420px;
+  }
+
+  .story__media {
+    flex-basis: 45%;
+  }
+
+  .process-card__media {
+    height: 180px;
+  }
+}
+
+@media (max-width: 767px) {
+  .case-hero {
+    padding-block: var(--space-40) var(--space-32);
+  }
+
+  .case-hero__inner,
+  .case-hero__head {
+    gap: var(--space-16);
+  }
+
+  .case-hero__media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .process-card__media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .voice {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-20);
+    padding: var(--space-24);
+  }
+
+  .voice__logo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .staff {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-12);
+  }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コラム | FUJISAKI TEXTILE VIETNAM</title>
+  <meta name="description" content="FUJISAKI TEXTILE VIETNAMのコラム：生地・素材の基礎知識、OEM・生産ノウハウ、ベトナム生産事情、サステナビリティ、品質管理。">
+  <link rel="icon" href="../../assets/icons/Favicon.jpg" type="image/jpeg">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Font: Google Fonts (nguồn font khai báo trong css/fonts.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Thứ tự CSS: fonts -> global -> components -> header -> footer -> (trang) -> responsive (luôn cuối) -->
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/header.css">
+  <link rel="stylesheet" href="../../css/footer.css">
+  <link rel="stylesheet" href="../../css/pages/posts.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="image" href="../../assets/images/posts/columns-header.jpg" fetchpriority="high">
+</head>
+<!-- Chuyên mục – Figma 2027:11044. Trang danh sách CMS: bản tĩnh, mọi bài dẫn tới trang mẫu sample-post/.
+     Nội dung placeholder giữ nguyên cho tới khi khách hàng cung cấp. -->
+<body data-page="columns">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <div data-include="header"></div>
+
+  <main id="main">
+    <!-- ===== PageHeader (Own) ===== -->
+    <section class="page-header is-dark" aria-labelledby="page-title">
+      <img class="page-header__bg" src="../../assets/images/posts/columns-header.jpg" alt="" width="1600" height="2400" fetchpriority="high">
+      <div class="container page-header__inner">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a href="../">ホーム</a></li>
+            <li class="breadcrumb__item" aria-current="page">コラム</li>
+          </ol>
+        </nav>
+        <div class="page-header__titles" data-anim="text">
+          <p class="eyebrow eyebrow--on-dark" data-latin>COLUMN</p>
+          <h1 class="page-header__title" id="page-title">コラム</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tab danh mục + PICK UP + danh sách + phân trang (2027:11047) ===== -->
+    <section class="section" aria-label="記事一覧">
+      <div class="container section__inner posts__inner">
+        <!-- Tab danh mục: js/filter.js (mở sẵn qua ?category=<giá trị>) -->
+        <div class="filter post-filter" data-filter="column-list" data-filter-unit="件" data-anim="fade">
+          <div class="filter__group" role="group" aria-label="カテゴリ" data-filter-group="category">
+            <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">すべて</button>
+            <button class="filter__chip" type="button" data-filter-value="fabric" aria-pressed="false">生地・素材の基礎知識</button>
+            <button class="filter__chip" type="button" data-filter-value="oem" aria-pressed="false">OEM・生産ノウハウ</button>
+            <button class="filter__chip" type="button" data-filter-value="vietnam" aria-pressed="false">ベトナム生産事情</button>
+            <button class="filter__chip" type="button" data-filter-value="sustainable" aria-pressed="false">サステナビリティ</button>
+            <button class="filter__chip" type="button" data-filter-value="quality" aria-pressed="false">品質管理</button>
+          </div>
+        </div>
+        <p class="sr-only" data-filter-status aria-live="polite"></p>
+
+        <!-- PICK UP: bài nổi bật, luôn hiển thị (không thuộc danh sách lọc) -->
+        <div data-anim="fade">
+          <a class="post-feature" href="sample-post/">
+            <div class="card-media post-feature__media">
+              <img src="../../assets/images/posts/post-01.jpg" alt="" width="1600" height="1067" loading="lazy">
+            </div>
+            <div class="post-feature__body">
+              <div class="post-tags">
+                <span class="chip chip--dark" data-latin>PICK UP</span>
+                <span class="chip">OEM・生産ノウハウ</span>
+              </div>
+              <h2 class="post-feature__title">ベトナムでOEM生産を始める前に知っておきたい7つのこと</h2>
+              <p class="post-feature__text">テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。</p>
+              <time class="post-date" datetime="2026-10-01" data-latin>2026.10.01</time>
+            </div>
+          </a>
+        </div>
+
+        <ul class="grid grid--3 post-grid" id="column-list" data-anim="stagger">
+          <li data-category="fabric">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-02.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <span class="chip">生地・素材の基礎知識</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">綿とポリエステルの違いとは？用途別の選び方</h2>
+            </a>
+          </li>
+          <li data-category="oem">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/columns-header.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <span class="chip">OEM・生産ノウハウ</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">小ロット生産を成功させる5つのポイント</h2>
+            </a>
+          </li>
+          <li data-category="vietnam">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-03.jpg" alt="" width="1600" height="2392" loading="lazy">
+              </div>
+              <span class="chip">ベトナム生産事情</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">ベトナム縫製業の今と、日本企業が選ばれる理由</h2>
+            </a>
+          </li>
+          <li data-category="sustainable">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-04.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <span class="chip">サステナビリティ</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">リサイクルポリエステルとは？メリットと注意点</h2>
+            </a>
+          </li>
+          <li data-category="quality">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-05.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <span class="chip">品質管理</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">検品の種類と、不良率を下げるための工夫</h2>
+            </a>
+          </li>
+          <li data-category="fabric">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-06.jpg" alt="" width="1600" height="900" loading="lazy">
+              </div>
+              <span class="chip">生地・素材の基礎知識</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">撥水加工と防水加工の違い</h2>
+            </a>
+          </li>
+          <li data-category="oem">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-07.jpg" alt="" width="1600" height="1068" loading="lazy">
+              </div>
+              <span class="chip">OEM・生産ノウハウ</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">OEMとODMの違いと、依頼時のチェックリスト</h2>
+            </a>
+          </li>
+          <li data-category="vietnam">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-08.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <span class="chip">ベトナム生産事情</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">ベトナムから日本への輸出の流れと必要書類</h2>
+            </a>
+          </li>
+          <li data-category="quality">
+            <a class="post-card" href="sample-post/">
+              <div class="card-media post-card__media">
+                <img src="../../assets/images/posts/post-09.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <span class="chip">品質管理</span>
+              <time class="post-date post-card__date" datetime="2026-10-01" data-latin>2026.10.01</time>
+              <h2 class="post-card__title">洗濯堅牢度とは？試験方法と基準値</h2>
+            </a>
+          </li>
+        </ul>
+        <p class="filter__empty" data-filter-empty hidden>選択したカテゴリに該当する記事はありません。</p>
+
+        <!-- Phân trang: bản tĩnh (trang 2 trở đi chưa có) – CMS sẽ sinh link thật -->
+        <nav class="pagination" aria-label="ページ送り">
+          <ul class="pagination__list">
+            <li><span class="pagination__item is-disabled" aria-hidden="true" data-latin>‹</span></li>
+            <li><a class="pagination__item" href="./" aria-current="page" data-latin>1</a></li>
+            <li><span class="pagination__item" data-latin>2</span></li>
+            <li><span class="pagination__item" data-latin>3</span></li>
+            <li><span class="pagination__item" aria-hidden="true">…</span></li>
+            <li><span class="pagination__item" data-latin>10</span></li>
+            <li><span class="pagination__item" aria-hidden="true" data-latin>›</span></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== CTA dùng chung (components/cta.html) ===== -->
+    <div data-include="cta"></div>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <!-- GSAP 3.15.1 (jsDelivr, version cố định + SRI) – nâng version: đổi số VÀ tính lại hash -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous" defer></script>
+  <script src="../../js/includes.js" defer></script>
+  <script src="../../js/i18n.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <script src="../../js/filter.js" defer></script>
+  <script src="../../js/animation.js" defer></script>
+</body>
+</html>

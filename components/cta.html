@@ -4,6 +4,7 @@
   - Animation: data-anim-root (khởi tạo sau khi nạp), data-anim, data-parallax – xem js/animation.js.
   - "Tải tài liệu": trỏ tới file PDF placeholder assets/docs/company-profile.pdf.
     Khi có tài liệu chính thức: thay file (giữ nguyên tên) hoặc sửa href bên dưới.
+  - TẠM ẨN nút "Tải tài liệu" (thuộc tính hidden) theo yêu cầu khách hàng: xoá hidden để hiện lại.
 -->
 <section class="cta is-dark" data-anim-root aria-labelledby="cta-title">
   <img class="cta__bg" data-parallax="5" src="{{root}}assets/images/common/cta-bg.jpg" alt="" width="1600" height="901" loading="lazy">
@@ -15,7 +16,7 @@
       <a class="btn btn--accent" href="{{root}}contact/">
         <span>Liên hệ</span><span class="btn__arrow" aria-hidden="true">→</span>
       </a>
-      <a class="btn btn--outline-light" href="{{root}}assets/docs/company-profile.pdf" download>
+      <a class="btn btn--outline-light" href="{{root}}assets/docs/company-profile.pdf" download hidden>
         <span>Tải tài liệu</span><span class="btn__arrow" aria-hidden="true">→</span>
       </a>
     </div>

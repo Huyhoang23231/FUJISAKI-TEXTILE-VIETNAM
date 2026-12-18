@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ | FUJISAKI TEXTILE VIETNAM</title>
+  <meta name="description" content="Liên hệ FUJISAKI TEXTILE VIETNAM để được tư vấn và báo giá về vải và sản xuất. Hỗ trợ tiếng Nhật, tiếng Anh và tiếng Việt.">
+  <link rel="icon" href="../assets/icons/Favicon.jpg" type="image/jpeg">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Font: Google Fonts (nguồn font khai báo trong css/fonts.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Thứ tự CSS: fonts -> global -> components -> header -> footer -> (trang) -> responsive (luôn cuối) -->
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/pages/contact.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="image" href="../assets/images/contact/page-header.jpg" fetchpriority="high">
+</head>
+<!-- Liên hệ – Figma 2027:11638. Form chỉ là giao diện + luồng nhập → xác nhận → hoàn tất (js/contact-form.js), CHƯA gửi dữ liệu.
+     Các mục nhập, loại yêu cầu, số ngày phản hồi, kênh Zalo / LINE chờ khách hàng xác nhận.
+     Nội dung placeholder giữ nguyên cho tới khi khách hàng cung cấp. -->
+<body data-page="contact">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div data-include="header"></div>
+
+  <main id="main">
+    <!-- ===== PageHeader (Own) ===== -->
+    <section class="page-header is-dark" aria-labelledby="page-title">
+      <img class="page-header__bg" src="../assets/images/contact/page-header.jpg" alt="" width="1600" height="2400" fetchpriority="high">
+      <div class="container page-header__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a href="../">Trang chủ</a></li>
+            <li class="breadcrumb__item" aria-current="page">Liên hệ</li>
+          </ol>
+        </nav>
+        <div class="page-header__titles" data-anim="text">
+          <p class="eyebrow eyebrow--on-dark">CONTACT</p>
+          <h1 class="page-header__title" id="page-title">Liên hệ</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tiêu đề + 3 kênh liên hệ (2027:11641) ===== -->
+    <section class="section" aria-labelledby="contact-title">
+      <div class="container section__inner">
+        <div class="contact-intro__heading" data-anim="text">
+          <h2 class="contact-intro__title" id="contact-title">Hãy liên hệ để được tư vấn và báo giá về vải và sản xuất</h2>
+          <p class="contact-intro__lead">Thông thường chúng tôi phản hồi trong vòng X ngày làm việc. Hỗ trợ bằng tiếng Nhật, tiếng Anh và tiếng Việt.</p>
+        </div>
+        <!-- Icon theo Figma (2068:18405 / 18408 / 18411). "Mã QR": chờ mã QR Zalo / LINE thật. -->
+        <ul class="grid grid--3 contact-channels" data-anim="stagger">
+          <li>
+            <div class="contact-card">
+              <span class="icon-badge"><img src="../assets/icons/contact-mail.svg" alt="" width="24" height="24"></span>
+              <p class="contact-card__label">Form</p>
+              <p class="contact-card__value">Tiếp nhận 24/7</p>
+              <p class="contact-card__note"><a href="#contact-form">Qua form bên dưới</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="contact-card">
+              <span class="icon-badge"><img src="../assets/icons/contact-phone.svg" alt="" width="24" height="24"></span>
+              <p class="contact-card__label">Điện thoại</p>
+              <a class="contact-card__value" href="tel:+842835350341">+84-28-3535-0341</a>
+              <p class="contact-card__note">Thứ 2–6, 8:00–17:00 (ICT)</p>
+            </div>
+          </li>
+          <li>
+            <div class="contact-card">
+              <span class="icon-badge"><img src="../assets/icons/contact-chat.svg" alt="" width="24" height="24"></span>
+              <p class="contact-card__label">Zalo / LINE</p>
+              <p class="contact-card__value">Mã QR</p>
+              <p class="contact-card__note">Tư vấn nhanh qua chat</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Form (2027:11664) ===== -->
+    <section class="form-section" id="contact-form" aria-label="Form liên hệ">
+      <div class="container form-section__inner">
+        <ol class="form-steps" aria-label="Các bước liên hệ">
+          <li class="form-steps__item" aria-current="step">1. Nhập thông tin</li>
+          <li class="form-steps__item">2. Xác nhận</li>
+          <li class="form-steps__item">3. Hoàn tất</li>
+        </ol>
+        <noscript><p class="form-notice">Form cần JavaScript để hoạt động. Vui lòng bật JavaScript hoặc liên hệ qua điện thoại.</p></noscript>
+        <form class="form" method="post" data-contact-flow data-next="confirm/">
+          <fieldset class="form-field" data-field="type">
+            <legend class="form-label"><span data-field-label>Loại yêu cầu</span><span class="form-badge">Bắt buộc</span></legend>
+            <div class="form-options">
+              <label class="form-option"><input type="radio" name="type" value="oem" data-label="Tư vấn sản xuất OEM" required checked>Tư vấn sản xuất OEM</label>
+              <label class="form-option"><input type="radio" name="type" value="fabric" data-label="Tư vấn về vải">Tư vấn về vải</label>
+              <label class="form-option"><input type="radio" name="type" value="sample" data-label="Yêu cầu làm mẫu">Yêu cầu làm mẫu</label>
+              <label class="form-option"><input type="radio" name="type" value="quote" data-label="Yêu cầu báo giá">Yêu cầu báo giá</label>
+              <label class="form-option"><input type="radio" name="type" value="document" data-label="Yêu cầu tài liệu">Yêu cầu tài liệu</label>
+              <label class="form-option"><input type="radio" name="type" value="other" data-label="Khác">Khác</label>
+            </div>
+          </fieldset>
+          <div class="form-field" data-field="company">
+            <label class="form-label" for="f-company"><span data-field-label>Tên công ty</span><span class="form-badge">Bắt buộc</span></label>
+            <div class="form-control">
+              <img class="form-control__icon" src="../assets/icons/form-building.svg" alt="" width="20" height="20">
+              <input class="form-control__input" type="text" id="f-company" name="company" placeholder="VD: FUJISAKI Co., Ltd." required autocomplete="organization">
+            </div>
+          </div>
+          <div class="form-field" data-field="name">
+            <label class="form-label" for="f-name"><span data-field-label>Họ tên người phụ trách</span><span class="form-badge">Bắt buộc</span></label>
+            <div class="form-control">
+              <img class="form-control__icon" src="../assets/icons/form-user.svg" alt="" width="20" height="20">
+              <input class="form-control__input" type="text" id="f-name" name="name" placeholder="VD: Nguyễn Văn A" required autocomplete="name">
+            </div>
+          </div>
+          <div class="form-field" data-field="country">
+            <label class="form-label" for="f-country"><span data-field-label>Quốc gia / khu vực</span><span class="form-badge">Bắt buộc</span></label>
+            <div class="form-control form-control--select">
+              <img class="form-control__icon" src="../assets/icons/form-pin.svg" alt="" width="20" height="20">
+              <select class="form-control__input" id="f-country" name="country" required autocomplete="country-name">
+                <option value="" disabled selected>Vui lòng chọn (Việt Nam / Nhật Bản / Khác)</option>
+                <option>Việt Nam</option>
+                <option>Nhật Bản</option>
+                <option>Khác</option>
+              </select>
+              <img class="form-control__chevron" src="../assets/icons/form-chevron.svg" alt="" width="20" height="20">
+            </div>
+          </div>
+          <div class="form-field" data-field="email">
+            <label class="form-label" for="f-email"><span data-field-label>Địa chỉ email</span><span class="form-badge">Bắt buộc</span></label>
+            <div class="form-control">
+              <img class="form-control__icon" src="../assets/icons/form-mail.svg" alt="" width="20" height="20">
+              <input class="form-control__input" type="email" id="f-email" name="email" placeholder="VD: info@example.com" required autocomplete="email">
+            </div>
+          </div>
+          <div class="form-field" data-field="phone">
+            <label class="form-label" for="f-phone"><span data-field-label>Số điện thoại</span><span class="form-badge form-badge--optional">Không bắt buộc</span></label>
+            <div class="form-control">
+              <img class="form-control__icon" src="../assets/icons/form-phone.svg" alt="" width="20" height="20">
+              <input class="form-control__input" type="tel" id="f-phone" name="phone" placeholder="VD: +84-XX-XXXX-XXXX" autocomplete="tel" pattern="[0-9+\(\)\-\s]*">
+            </div>
+          </div>
+          <div class="form-field" data-field="item">
+            <label class="form-label" for="f-item"><span data-field-label>Sản phẩm mong muốn</span><span class="form-badge form-badge--optional">Không bắt buộc</span></label>
+            <div class="form-control">
+              <img class="form-control__icon" src="../assets/icons/form-shirt.svg" alt="" width="20" height="20">
+              <input class="form-control__input" type="text" id="f-item" name="item" placeholder="VD: áo sơ mi, túi thân thiện môi trường...">
+            </div>
+          </div>
+          <div class="form-field" data-field="quantity">
+            <label class="form-label" for="f-quantity"><span data-field-label>Số lượng dự kiến</span><span class="form-badge form-badge--optional">Không bắt buộc</span></label>
+            <!-- TODO: các mức số lượng chờ khách hàng xác nhận (Figma chỉ có "Vui lòng chọn"; mẫu ở trang xác nhận: "XXX–XXX chiếc") -->
+            <div class="form-control form-control--select">
+              <img class="form-control__icon" src="../assets/icons/form-box.svg" alt="" width="20" height="20">
+              <select class="form-control__input" id="f-quantity" name="quantity">
+                <option value="" disabled selected>Vui lòng chọn</option>
+                <option>XXX–XXX chiếc</option>
+              </select>
+              <img class="form-control__chevron" src="../assets/icons/form-chevron.svg" alt="" width="20" height="20">
+            </div>
+          </div>
+          <div class="form-field" data-field="deadline">
+            <label class="form-label" for="f-deadline"><span data-field-label>Thời hạn giao hàng mong muốn</span><span class="form-badge form-badge--optional">Không bắt buộc</span></label>
+            <div class="form-control">
+              <img class="form-control__icon" src="../assets/icons/form-cal.svg" alt="" width="20" height="20">
+              <input class="form-control__input" type="text" id="f-deadline" name="deadline" placeholder="VD: khoảng tháng 3/2027">
+            </div>
+          </div>
+          <div class="form-field" data-field="file">
+            <label class="form-label" for="f-file"><span data-field-label>Đính kèm tệp</span><span class="form-badge form-badge--optional">Không bắt buộc</span></label>
+            <div class="form-control form-control--file">
+              <img class="form-control__icon" src="../assets/icons/form-clip.svg" alt="" width="20" height="20">
+              <span class="form-control__file-text" data-file-text>Chọn tệp (bảng thông số, ảnh tham khảo... / tối đa 10MB)</span>
+              <input class="form-control__file" type="file" id="f-file" name="file">
+            </div>
+          </div>
+          <div class="form-field" data-field="message">
+            <label class="form-label" for="f-message"><span data-field-label>Nội dung yêu cầu</span><span class="form-badge">Bắt buộc</span></label>
+            <div class="form-control form-control--textarea">
+              <img class="form-control__icon" src="../assets/icons/form-msg.svg" alt="" width="20" height="20">
+              <textarea class="form-control__input form-control__input--textarea" id="f-message" name="message" rows="6" placeholder="Vui lòng nhập nội dung cần tư vấn" required></textarea>
+            </div>
+          </div>
+          <div class="form-consent form-field" data-field="consent">
+            <label class="form-consent__label"><input type="checkbox" name="consent" required><span data-field-label>Tôi đồng ý với <a href="../privacy/">Chính sách bảo mật</a></span></label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--dark" type="submit"><span>Xác nhận nội dung</span><span class="btn__arrow" aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <!-- GSAP 3.15.1 (jsDelivr, version cố định + SRI) – nâng version: đổi số VÀ tính lại hash -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous" defer></script>
+  <script src="../js/includes.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contact-form.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+</body>
+</html>

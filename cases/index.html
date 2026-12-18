@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự án tiêu biểu | FUJISAKI TEXTILE VIETNAM</title>
+  <meta name="description" content="Dự án tiêu biểu của FUJISAKI TEXTILE VIETNAM: phát triển vải, sản xuất OEM, may và kiểm hàng cho các thương hiệu thời trang, phong cách sống, đồng phục và quà tặng doanh nghiệp.">
+  <link rel="icon" href="../assets/icons/Favicon.jpg" type="image/jpeg">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Font: Google Fonts (nguồn font khai báo trong css/fonts.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Thứ tự CSS: fonts -> global -> components -> header -> footer -> (trang) -> responsive (luôn cuối) -->
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/pages/cases.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="image" href="../assets/images/cases/page-header.jpg" fetchpriority="high">
+</head>
+<!-- Dịch vụ – Figma 2027:9475. Nội dung placeholder giữ nguyên cho tới khi khách hàng cung cấp. -->
+<!-- Dự án tiêu biểu – Figma 2027:9625. Nội dung placeholder giữ nguyên cho tới khi khách hàng cung cấp.
+     Trang danh sách CMS: bản tĩnh 9 thẻ, mọi thẻ dẫn tới trang mẫu sample-case/. -->
+<body data-page="cases">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+  <div data-include="header"></div>
+
+  <main id="main">
+    <!-- ===== PageHeader (Own) ===== -->
+    <section class="page-header is-dark" aria-labelledby="page-title">
+      <img class="page-header__bg" src="../assets/images/cases/page-header.jpg" alt="" width="1600" height="2400" fetchpriority="high">
+      <div class="container page-header__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a href="../">Trang chủ</a></li>
+            <li class="breadcrumb__item" aria-current="page">Dự án tiêu biểu</li>
+          </ol>
+        </nav>
+        <div class="page-header__titles" data-anim="text">
+          <p class="eyebrow eyebrow--on-dark">CASES</p>
+          <h1 class="page-header__title" id="page-title">Dự án tiêu biểu</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Bộ lọc + danh sách + phân trang (2027:9628) ===== -->
+    <section class="section" aria-label="Danh sách dự án">
+      <div class="container section__inner cases__inner">
+        <!-- Bộ lọc: js/filter.js -->
+        <div class="filter" data-filter="case-list" data-anim="fade">
+          <div class="filter__group" role="group" aria-labelledby="filter-industry" data-filter-group="industry">
+            <p class="filter__key" id="filter-industry"><img class="filter__key-icon" src="../assets/icons/industry.svg" alt="" width="16" height="16">Ngành nghề:</p>
+            <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">Tất cả</button>
+            <button class="filter__chip" type="button" data-filter-value="apparel" aria-pressed="false">Thời trang</button>
+            <button class="filter__chip" type="button" data-filter-value="lifestyle" aria-pressed="false">Phong cách sống</button>
+            <button class="filter__chip" type="button" data-filter-value="workwear" aria-pressed="false">Trang phục lao động &amp; thể thao</button>
+            <button class="filter__chip" type="button" data-filter-value="sustainable" aria-pressed="false">Bền vững</button>
+            <button class="filter__chip" type="button" data-filter-value="hotel" aria-pressed="false">Khách sạn &amp; đồng phục</button>
+            <button class="filter__chip" type="button" data-filter-value="gift" aria-pressed="false">Quà tặng doanh nghiệp</button>
+          </div>
+          <div class="filter__group filter__group--accent" role="group" aria-labelledby="filter-service" data-filter-group="service">
+            <p class="filter__key" id="filter-service"><img class="filter__key-icon" src="../assets/icons/service.svg" alt="" width="16" height="16">Dịch vụ:</p>
+            <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">Tất cả</button>
+            <button class="filter__chip" type="button" data-filter-value="oem" aria-pressed="false">Sản xuất OEM</button>
+            <button class="filter__chip" type="button" data-filter-value="fabric" aria-pressed="false">Phát triển vải</button>
+            <button class="filter__chip" type="button" data-filter-value="sewing" aria-pressed="false">May</button>
+            <button class="filter__chip" type="button" data-filter-value="logistics" aria-pressed="false">Kiểm hàng &amp; logistics</button>
+          </div>
+        </div>
+        <p class="sr-only" data-filter-status aria-live="polite"></p>
+
+        <ul class="grid grid--3 case-grid case-list" id="case-list" data-anim="stagger">
+          <li data-industry="apparel" data-service="fabric">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-01.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Thời trang</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>Phát triển vải</li>
+              </ul>
+              <h2 class="case-card__title">Phát triển vải riêng cho thương hiệu thời trang trong nước</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="hotel" data-service="sewing">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-02.jpg" alt="" width="1600" height="2401" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Khách sạn &amp; đồng phục</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>May</li>
+              </ul>
+              <h2 class="case-card__title">Làm mới đồng phục nhân viên cho resort</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="sustainable" data-service="oem">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-03.jpg" alt="" width="1600" height="2134" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Bền vững</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>Sản xuất OEM</li>
+              </ul>
+              <h2 class="case-card__title">Sản xuất túi thân thiện môi trường từ chất liệu tái chế</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="workwear" data-service="fabric">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-04.jpg" alt="" width="1600" height="1067" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Trang phục lao động</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>Phát triển vải</li>
+              </ul>
+              <h2 class="case-card__title">Phát triển đồ bảo hộ lao động từ vải co giãn chống thấm</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="lifestyle" data-service="sewing">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-05.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Phong cách sống</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>May</li>
+              </ul>
+              <h2 class="case-card__title">Sản xuất hàng loạt vỏ gối tựa cho thương hiệu nội thất</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="gift" data-service="oem">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-06.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Quà tặng doanh nghiệp</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>Sản xuất OEM</li>
+              </ul>
+              <h2 class="case-card__title">Khăn tenugui riêng nhân kỷ niệm thành lập doanh nghiệp</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="apparel" data-service="oem">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-07.jpg" alt="" width="1600" height="2400" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Thời trang</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>Sản xuất OEM</li>
+              </ul>
+              <h2 class="case-card__title">Sản xuất áo sơ mi lô nhỏ cho thương hiệu D2C</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="workwear" data-service="fabric">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-08.jpg" alt="" width="1600" height="1600" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Trẻ em</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>Phát triển vải</li>
+              </ul>
+              <h2 class="case-card__title">Vải cotton hữu cơ cho quần áo trẻ em</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li data-industry="hotel" data-service="sewing">
+            <a class="case-card" href="sample-case/">
+              <div class="card-media case-card__media">
+                <img src="../assets/images/cases/case-02.jpg" alt="" width="1600" height="2401" loading="lazy">
+              </div>
+              <ul class="case-tags">
+                <li class="case-tag"><img class="case-tag__icon" src="../assets/icons/industry.svg" alt="" width="16" height="16"><span class="sr-only">Ngành nghề: </span>Khách sạn &amp; đồng phục</li>
+                <li class="case-tag case-tag--service"><img class="case-tag__icon" src="../assets/icons/service.svg" alt="" width="16" height="16"><span class="sr-only">Dịch vụ: </span>May</li>
+              </ul>
+              <h2 class="case-card__title">Áo bếp và tạp dề cho nhà hàng</h2>
+              <p class="case-card__meta">Thách thức: XXXXXXXXXXXX<br>Kết quả: XXXXXXXXXXXX</p>
+              <span class="link-arrow"><span class="link-arrow__text">Xem chi tiết</span><span class="link-arrow__icon" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+        <p class="filter__empty" data-filter-empty hidden>Không có dự án phù hợp với điều kiện đã chọn.</p>
+
+        <!-- Phân trang: bản tĩnh (trang 2, 3 chưa có) – CMS sẽ sinh link thật -->
+        <nav class="pagination" aria-label="Phân trang">
+          <ul class="pagination__list">
+            <li><span class="pagination__item is-disabled" aria-hidden="true">‹</span></li>
+            <li><a class="pagination__item" href="./" aria-current="page">1</a></li>
+            <li><span class="pagination__item">2</span></li>
+            <li><span class="pagination__item">3</span></li>
+            <li><span class="pagination__item" aria-hidden="true">›</span></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===== CTA dùng chung (components/cta.html) ===== -->
+    <div data-include="cta"></div>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <!-- GSAP 3.15.1 (jsDelivr, version cố định + SRI) – nâng version: đổi số VÀ tính lại hash -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous" defer></script>
+  <script src="../js/includes.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/filter.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+</body>
+</html>

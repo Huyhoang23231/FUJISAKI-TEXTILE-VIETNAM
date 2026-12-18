@@ -5,6 +5,7 @@
    - Language Select + nút ngôn ngữ ở footer     initLangSelect
    - Header khi cuộn                             initHeaderScroll
    - FAQ accordion                               initAccordions
+   - Floating CTA: nút lên đầu trang            initBackToTop
    - Validate form liên hệ                       initContactForm
    Phần phụ thuộc header/footer chạy trong window.onIncludesReady().
    ========================================================================== */
@@ -58,7 +59,7 @@
         if (!open) openedByHover = false;
         item.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? label.replace('Mở', 'Đóng') : label);
+        toggle.setAttribute('aria-label', open ? label.replace('Mở', 'Đóng').replace('開く', '閉じる') : label);
       }
 
       var api = { close: function () { setOpen(false); } };
@@ -132,7 +133,8 @@
 
     function setOpen(open) {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+      var ja = document.documentElement.getAttribute('lang') === 'ja';
+      toggle.setAttribute('aria-label', open ? (ja ? 'メニューを閉じる' : 'Đóng menu') : (ja ? 'メニューを開く' : 'Mở menu'));
       nav.classList.toggle('is-open', open);
       document.body.classList.toggle('nav-open', open);
       if (!open) {
@@ -338,6 +340,30 @@
   }
 
   /* ======================================================================
+     Floating CTA – nút lên đầu trang ([data-back-to-top], trong components/footer.html)
+     Cuộn mượt (tắt khi prefers-reduced-motion), rồi đưa focus về đầu trang
+     (link đầu tiên của header) để người dùng bàn phím không bị "lạc" ở cuối trang.
+     ====================================================================== */
+  function initBackToTop() {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll('[data-back-to-top]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+
+        var first = document.querySelector('.site-header a[href]');
+        if (first) {
+          try {
+            first.focus({ preventScroll: true });
+          } catch (e) {
+            first.focus();
+          }
+        }
+      });
+    });
+  }
+
+  /* ======================================================================
      Form liên hệ ([data-contact-form]) – dùng cho trang Liên hệ
      ====================================================================== */
   function initContactForm() {
@@ -410,6 +436,7 @@
       initLangSelect();
       initHeaderScroll();
       initYear();
+      initBackToTop();
     });
   } else {
     console.warn('[main] includes.js chưa được load trước main.js');
