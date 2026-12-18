@@ -422,8 +422,31 @@
   line-height: var(--lh-body);
 }
 
+/* Hover / focus: màu nền chạy từ trái sang phải (background-size 0 -> 100%),
+   màu theo từng mạng xã hội; "Sao chép liên kết" dùng màu chữ chính. */
 .share__btn {
-  transition: border-color var(--transition-fast);
+  --share-fill: var(--color-text);
+  background-image: linear-gradient(var(--share-fill), var(--share-fill));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-origin: border-box;
+  background-size: 0% 100%;
+  transition:
+    background-size var(--transition-base),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.share__btn[data-share-to="facebook"] {
+  --share-fill: var(--color-facebook);
+}
+
+.share__btn[data-share-to="zalo"] {
+  --share-fill: var(--color-zalo);
+}
+
+.share__btn[data-share-to="line"] {
+  --share-fill: var(--color-line);
 }
 
 .share__btn[href],
@@ -431,9 +454,23 @@ button.share__btn {
   cursor: pointer;
 }
 
-.share__btn[href]:hover,
-button.share__btn:hover {
-  border-color: var(--color-text);
+/* Khi tô: chữ đổi trắng trễ 0.12s (lúc nền đã phủ gần giữa nút) để chữ không
+   bị trắng trên nền trắng; khi bỏ hover chữ đổi lại ngay (transition gốc). */
+.share__btn:focus-visible {
+  border-color: var(--share-fill);
+  background-size: 100% 100%;
+  color: var(--color-white);
+  transition-delay: 0s, 0.12s, 0s;
+}
+
+/* Chỉ thiết bị có chuột: tránh nút "dính" màu sau khi chạm trên mobile */
+@media (hover: hover) {
+  .share__btn:hover {
+    border-color: var(--share-fill);
+    background-size: 100% 100%;
+    color: var(--color-white);
+    transition-delay: 0s, 0.12s, 0s;
+  }
 }
 
 .share__status {

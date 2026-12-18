@@ -386,6 +386,11 @@
     padding: var(--space-24);
   }
 
+  /* WHY US: thẻ xếp 1 cột che gần hết sóng => sóng rộng hết màn hình */
+  .why-us__wave {
+    width: 100%;
+  }
+
   .step-card {
     padding: var(--space-20) var(--space-12);
   }
@@ -597,5 +602,173 @@
 
   .floating-cta__channels {
     gap: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   TOP – SERVICE stepper (tự chuyển đổi – Figma chỉ có PC)
+   ≤1024: timeline dọc. Cột trái = trục 01–06, cột phải = thẻ bước,
+   PHASE làm tiêu đề nhóm xen giữa (hàng 1 / 4 / 6). 3 danh sách giữ nguyên
+   HTML, xếp chung 1 lưới 9 hàng nhờ subgrid:
+     1 PHASE 01 · 2 STEP 01 · 3 STEP 02 · 4 PHASE 02 · 5 STEP 03
+     6 PHASE 03 · 7 STEP 04 · 8 STEP 05 · 9 STEP 06
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .service-flow {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: repeat(9, auto);
+    column-gap: var(--space-16);
+    row-gap: var(--space-12);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .service-flow__steps,
+  .service-flow__track,
+  .service-flow__phases {
+    grid-row: 1 / -1;
+    grid-template-columns: none;
+    grid-template-rows: subgrid;
+    column-gap: 0;
+  }
+
+  .service-flow__steps {
+    grid-column: 2;
+    align-items: stretch;
+  }
+
+  .service-flow__track {
+    grid-column: 1;
+  }
+
+  /* Danh sách PHASE phủ cả lưới: cho chuột / chọn chữ xuyên qua tới thẻ bên dưới */
+  .service-flow__phases {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    pointer-events: none;
+  }
+
+  .service-phase {
+    pointer-events: auto;
+  }
+
+  /* Hàng của từng bước (thẻ và vòng số dùng chung) */
+  .service-step:nth-child(1), .service-flow__node:nth-child(1) { grid-row: 2; }
+  .service-step:nth-child(2), .service-flow__node:nth-child(2) { grid-row: 3; }
+  .service-step:nth-child(3), .service-flow__node:nth-child(3) { grid-row: 5; }
+  .service-step:nth-child(4), .service-flow__node:nth-child(4) { grid-row: 7; }
+  .service-step:nth-child(5), .service-flow__node:nth-child(5) { grid-row: 8; }
+  .service-step:nth-child(6), .service-flow__node:nth-child(6) { grid-row: 9; }
+
+  /* Thẻ: bỏ chiều cao bậc thang */
+  .service-step {
+    min-height: 0;
+    scroll-snap-align: none;
+  }
+
+  .service-step__progress {
+    max-width: 320px;
+    margin-top: var(--space-4);
+  }
+
+  /* Trục dọc: 1 đường liền từ tâm vòng 01 (hàng 2) tới tâm vòng 06 (hàng 9).
+     Tâm vòng = 20 (padding thẻ) + 22 (nửa vòng 44) = 42px từ đỉnh hàng. */
+  .service-flow__track::before {
+    content: "";
+    grid-row: 2 / 9;
+    grid-column: 1;
+    justify-self: center;
+    width: 3px;
+    margin-top: 42px;
+    margin-bottom: calc((var(--space-12) + 42px) * -1);
+    border-radius: 2px;
+    background-image: linear-gradient(to bottom, var(--color-step-line-1), var(--color-step-line-5));
+  }
+
+  .service-flow__node {
+    grid-column: 1;
+    align-self: start;
+    margin-top: var(--space-20);
+  }
+
+  .service-flow__node:not(:last-child)::before {
+    content: none;
+  }
+
+  /* PHASE: tiêu đề nhóm (vạch màu + mã + tên) ở cột thẻ để trục dọc không
+     cắt qua chữ; cách nhóm trước thêm 12 */
+  .service-phase,
+  .service-phase:nth-child(2),
+  .service-phase:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .service-phase:nth-child(1) { grid-row: 1; }
+  .service-phase:nth-child(2) { grid-row: 4; }
+  .service-phase:nth-child(3) { grid-row: 6; }
+
+  .service-phase:not(:first-child) {
+    margin-top: var(--space-12);
+  }
+}
+
+/* Tablet (768–1024): thẻ nằm ngang cho đỡ trống – icon | nội dung | tiến độ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .service-step {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 200px;
+    column-gap: var(--space-16);
+    row-gap: var(--space-4);
+    align-items: start;
+  }
+
+  .service-step__icon {
+    grid-row: 1 / span 3;
+  }
+
+  .service-step__label,
+  .service-step__title,
+  .service-step__text {
+    grid-column: 2;
+  }
+
+  .service-step__progress {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-self: center;
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .service-flow {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: var(--space-12);
+  }
+
+  .service-flow__node span {
+    width: 36px;
+    height: 36px;
+    border-width: 3px;
+    font-size: var(--fs-2xs);
+  }
+
+  /* Tâm vòng 36 = 20 + 18 = 38px */
+  .service-flow__track::before {
+    margin-top: 38px;
+    margin-bottom: calc((var(--space-12) + 38px) * -1);
+  }
+
+  .service-flow__node {
+    margin-top: var(--space-20);
+  }
+
+  .service-step__progress {
+    max-width: none;
   }
 }

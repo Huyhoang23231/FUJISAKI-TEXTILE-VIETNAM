@@ -12,6 +12,8 @@
 - Ưu tiên độ chính xác so với Figma. KHÔNG tự sửa nội dung/thiết kế; nội dung placeholder
   (XX, "Văn bản mẫu", 2026.10.01, "XXXX 2026") giữ nguyên cho tới khi khách hàng cung cấp.
 - Responsive tablet/mobile là thiết kế tự chuyển đổi (Figma chưa có bản SP).
+  Vd SERVICE (TOP): PC = stepper 6 cột (cuộn ngang khi hẹp); ≤1024 = timeline dọc (trục 01–06 trái, PHASE làm tiêu đề nhóm,
+  3 danh sách xếp chung lưới 9 hàng bằng `subgrid`), 768–1024 thẻ nằm ngang; CSS ở cuối `responsive.css`.
 
 ## Chạy local
 ```bash
@@ -120,6 +122,7 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 ## Assets
 - `assets/images/logo/` – logo PNG tạm (emblem + wordmark). Khi có SVG: thay file và sửa `src` ở `components/header.html`, `components/footer.html`.
 - `assets/images/top/` – ảnh trang TOP; `assets/images/common/` – ảnh dùng chung (nền CTA).
+  `top/why-wave.svg` = sóng trang trí WHY US (Figma Layer_5 2101:6579), đã tối ưu từ SVG Figma 1,5 MB (làm tròn 1 chữ số thập phân, gộp gradient trùng); `.why-us__wave` trong `home.css`.
 - `assets/icons/` – icon SVG từ Figma (globe – hiện không dùng, chevron, check, facebook, zalo, line, quốc kỳ `flag-vi/en/ja.svg`).
 - `assets/docs/company-profile.pdf` – PDF PLACEHOLDER cho nút "Tải tài liệu".
   Nút này đang TẠM ẨN (thuộc tính `hidden`, CSS `.btn[hidden]`) ở CTA dùng chung + Intro 6 LP (vi + ja): hiện lại = xoá `hidden`.

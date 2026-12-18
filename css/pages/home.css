@@ -100,6 +100,31 @@
 }
 
 /* ==========================================================================
+   WHY US – sóng trang trí (Figma Layer_5 2101:6579: 1438×420, neo góc dưới
+   trái, nằm dưới thẻ). Thẻ nền trắng như Figma để sóng không lộ qua thẻ.
+   ========================================================================== */
+.why-us {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.why-us__wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  width: min(1438px, 74.9%); /* 1438 / 1920 */
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.why-us .reason-card {
+  background-color: var(--color-white);
+}
+
+/* ==========================================================================
    SERVICE – stepper 6 bước (node 2088:4020)
    Thẻ 190px gap 12, cao 236 -> 356 (+24 mỗi bước, dạng bậc thang, căn đáy);
    trục 01–06 (vòng 44px, đoạn nối 3px) và 3 PHASE (2 + 1 + 3 cột) thẳng cột với thẻ.
