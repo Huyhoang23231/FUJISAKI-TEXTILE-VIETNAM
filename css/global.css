@@ -20,6 +20,7 @@
   --color-bg: #ffffff;
   --color-bg-muted: #f4f4f2;           /* nền section xen kẽ, footer, thẻ số liệu */
   --color-border: #e5e5e2;
+  --color-divider: #d9d9de;            /* vạch ngăn mục meta bài viết (Figma 2129:4478) */
   --color-white: #ffffff;
   --color-on-dark-muted: #b9bdc3;      /* chữ phụ trên nền tối (CTA) */
   --color-on-dark-light: #e8e9eb;      /* chữ danh sách trên nền tối (CTA bên cạnh bài viết) */

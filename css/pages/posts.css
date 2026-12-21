@@ -237,10 +237,36 @@
   line-height: var(--lh-heading);
 }
 
+/* Meta bài viết (Figma 2129:4472): icon 16 + chữ, gap 6; các mục cách 16 có vạch ngăn 1×14 ở giữa */
 .article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-16);
+  row-gap: var(--space-4);
   font-size: var(--fs-xs);
-  line-height: var(--lh-body);
+  line-height: 22px;
   color: var(--color-text-muted);
+}
+
+.article__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.article__meta-item img {
+  flex-shrink: 0;
+}
+
+.article__meta-item + .article__meta-item::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  /* vạch nằm giữa khoảng cách 16 giữa 2 mục; margin phải bù gap 6 để icon không bị đẩy */
+  margin-left: calc(var(--space-16) / -2 - 0.5px);
+  margin-right: calc(var(--space-16) / 2 - 0.5px - var(--space-6));
+  background-color: var(--color-divider);
 }
 
 .article__figure {
@@ -766,6 +792,16 @@ button.share__btn {
 }
 
 @media (max-width: 767px) {
+  /* Meta bài viết: xếp dọc, bỏ vạch ngăn (tránh vạch lơ lửng đầu dòng khi xuống hàng) */
+  .article__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .article__meta-item + .article__meta-item::before {
+    content: none;
+  }
+
   .grid--3.post-grid {
     grid-template-columns: minmax(0, 1fr);
   }
