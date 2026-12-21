@@ -64,6 +64,26 @@
   color: var(--color-text-muted);
 }
 
+/* Icon lịch trước ngày (Figma: trang 15 / 17 / 18; trang 16 không có): 15px với chữ 13, 14px trong thẻ (chữ 12), gap 6 */
+.post-date--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.post-date--icon::before {
+  content: "";
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  background: url("../../assets/icons/date-calendar.svg") center / contain no-repeat;
+}
+
+.post-card__date.post-date--icon::before {
+  width: 14px;
+  height: 14px;
+}
+
 /* ---------- Bài nổi bật (PICK UP): ảnh 680×400 + chữ 472 ---------- */
 .post-feature {
   display: flex;

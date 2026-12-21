@@ -58,7 +58,7 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - Nhóm Bài viết: `columns/` + `columns/sample-post/` (Chuyên mục), `blogs/` + `blogs/sample-post/` (Blog) dùng chung
   `css/pages/posts.css`, ảnh ở `assets/images/posts/`; icon CTA bên cạnh `assets/icons/gift.svg`, `check-sm.svg`, `phone.svg`.
   Lớp chính: `.post-filter` (tab danh mục = `.filter` không khung), `.post-feature` (PICK UP), `.post-grid`/`.post-card` (+ `--related`),
-  `.blog-list`/`.post-row`, `.post-layout` (thân bài 816 + sidebar 320), `.article` (`__title`, `__meta` (icon `meta-calendar/update/author.svg`, ≤767 xếp dọc), `__h2` (+ `--sm`), `__h3`, `__figure`),
+  `.blog-list`/`.post-row`, `.post-date` (+ `--icon` = icon lịch `date-calendar.svg`, trang 15/17/18; trang 16 không có), `.post-layout` (thân bài 816 + sidebar 320), `.article` (`__title`, `__meta` (icon `meta-calendar/update/author.svg`, ≤767 xếp dọc), `__h2` (+ `--sm`), `__h3`, `__figure`),
   `.toc`, `.article-cta`, `.supervisor`, `.share`, `.side-box`, `.side-cta` (bám theo khi cuộn, chỉ desktop ≥1025px),
   `.info-table.article-table`, `.article-gallery`. LƯU Ý: `.post-list` / `.post-item` là của TOP, không dùng lại tên này.
 - Bộ lọc `js/filter.js` (`cases/`, `columns/`, `blogs/` nạp, sau `main.js`): `[data-filter="<id danh sách>"]`, nhóm `[data-filter-group]`,
