@@ -26,7 +26,7 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Trang chủ là `index.html` ở gốc. Trong trang dùng **đường dẫn tương đối** (`../css/...`, `../../css/...`).
 - `components/*.html`: `header`, `footer`, `cta`, chèn vào `<div data-include="name">`.
   - Mọi đường dẫn trong component phải dùng `{{root}}` (vd: `{{root}}about/`, `{{root}}assets/icons/check.svg`).
-  - Floating CTA (Figma 2091:4116 / JA 2091:6833: Facebook · Zalo · LINE + lên đầu trang) nằm ở CUỐI `components/footer.html`
+  - Floating CTA (Figma 2091:4116 / JA 2091:6833: Gọi điện (tel:) · Messenger · Zalo · LINE + lên đầu trang) nằm ở CUỐI `components/footer.html`
     (+ `components/ja/footer.html`) nên có ở mọi trang; CSS `.floating-cta` trong `components.css`, JS `initBackToTop` (`main.js`).
     Nhãn hiện khi hover (chỉ thiết bị có chuột) / focus; link SNS chưa có => `<a>` không `href` như footer.
   - PageHeader (banner đầu trang con) KHÔNG làm component vì tiêu đề/breadcrumb khác nhau: viết trong từng trang

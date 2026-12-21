@@ -1227,6 +1227,7 @@ a.pagination__item:hover {
 
 /* ==========================================================================
    Floating CTA (Figma 2091:4116 / JA 2091:6833) – markup ở cuối components/footer.html
+   Thứ tự: Gọi điện (tel:) · Messenger · Zalo · LINE + nút lên đầu trang.
    Cố định góc phải dưới (Figma: cách phải 32, cách đáy 40). Nút 52px, khung trắng padding 8.
    Default: thu gọn (chỉ icon) · Expanded: hover (thiết bị có chuột) hoặc focus bàn phím =>
    khung giãn sang TRÁI hiện nhãn (padding trái 20, bo 32); icon và nút lên đầu trang đứng yên.
@@ -1266,7 +1267,8 @@ a.pagination__item:hover {
   -webkit-tap-highlight-color: transparent;
 }
 
-.floating-cta__item[data-social="facebook"] { --social-color: var(--color-facebook); }
+.floating-cta__item[data-social="phone"] { --social-color: var(--color-accent); }
+.floating-cta__item[data-social="messenger"] { --social-color: var(--color-messenger); }
 .floating-cta__item[data-social="zalo"] { --social-color: var(--color-zalo); }
 .floating-cta__item[data-social="line"] { --social-color: var(--color-line); }
 
@@ -1312,6 +1314,11 @@ a.pagination__item:hover {
   border-radius: var(--radius-pill);
   background-color: var(--social-color);
   transition: transform var(--transition-fast);
+}
+
+/* Messenger: nền gradient (chữ phụ + viền focus dùng --color-messenger) */
+.floating-cta__icon--messenger {
+  background-image: var(--gradient-messenger);
 }
 
 /* Chữ "Zalo" / "LINE" nằm trên bong bóng chat (Figma: Inter Bold 6.5px, giữa ngang, top 9.5 trong khung 28) */

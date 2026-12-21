@@ -97,12 +97,18 @@
 <!-- Floating CTA (Figma "Floating CTA (Own JA)" 2091:6833): cố định góc phải dưới, mọi trang.
      Default: thu gọn · Expanded: hiện nhãn khi hover (chỉ thiết bị có chuột) / khi focus bằng bàn phím. -->
 <div class="floating-cta" data-floating-cta>
-  <ul class="floating-cta__channels" aria-label="お問い合わせ（SNS）">
+  <ul class="floating-cta__channels" aria-label="お問い合わせ">
     <li>
-      <!-- Chưa có link Facebook: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
-      <a class="floating-cta__item" data-social="facebook">
-        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Facebookで相談する</span><span class="floating-cta__label-sub" data-latin>Facebook</span></span></span>
-        <span class="floating-cta__icon floating-cta__icon--facebook"><img src="{{root}}assets/icons/fab-facebook.svg" alt="" width="24" height="24"></span>
+      <a class="floating-cta__item" data-social="phone" href="tel:+842835350341">
+        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">電話で相談する</span><span class="floating-cta__label-sub" data-latin>+84-28-3535-0341</span></span></span>
+        <span class="floating-cta__icon floating-cta__icon--phone"><img src="{{root}}assets/icons/fab-phone.svg" alt="" width="22" height="22"></span>
+      </a>
+    </li>
+    <li>
+      <!-- Chưa có link Messenger: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
+      <a class="floating-cta__item" data-social="messenger">
+        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Messengerで相談する</span><span class="floating-cta__label-sub" data-latin>Messenger</span></span></span>
+        <span class="floating-cta__icon floating-cta__icon--messenger"><img src="{{root}}assets/icons/fab-messenger.svg" alt="" width="26" height="26"></span>
       </a>
     </li>
     <li>
