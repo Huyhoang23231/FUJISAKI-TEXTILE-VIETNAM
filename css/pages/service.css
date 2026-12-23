@@ -54,16 +54,7 @@
   content: "・";
 }
 
-/* ==========================================================================
-   FLOW – 7 bước, gap 12 (thẻ: .step-card.step-card--outline)
-   ========================================================================== */
-.flow-steps {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-12);
-  width: 100%;
-  list-style: none;
-}
+/* FLOW – Flow Stepper 7 bước: .lp-flow.lp-flow--sm (components.css) */
 
 /* ==========================================================================
    CONDITIONS – Figma: nhãn cột trái 1 dòng (nowrap), chữ dài tràn vào padding phải
@@ -86,12 +77,6 @@
 /* ==========================================================================
    Responsive (chỉ trang service)
    ========================================================================== */
-@media (max-width: 1024px) {
-  .flow-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 767px) {
   .service-card {
     padding: var(--space-20);
@@ -104,9 +89,5 @@
 
   .service-card__list {
     gap: var(--space-8);
-  }
-
-  .flow-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

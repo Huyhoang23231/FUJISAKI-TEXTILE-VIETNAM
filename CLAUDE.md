@@ -50,11 +50,15 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   ảnh ở `assets/images/service/`, `assets/images/cases/`; icon tag `assets/icons/industry.svg`, `service.svg`.
   Dùng chung (components.css): `.info-table` (+ `__highlight`; trước là `.profile-table`), `.stat-grid` (`--3`/`--4`),
   `.solution-link` (+ `--sm`), `.case-tags`/`.case-tag` (+ `--service`), `.case-card__meta`, `.case-card__media--sm`,
-  `.step-card--outline`, `.filter`, `.pagination`, `.breadcrumb-bar` + `.breadcrumb--light`, `.prev-next`.
+  `.lp-flow` (Flow Stepper, xem dưới), `.filter`, `.pagination`, `.breadcrumb-bar` + `.breadcrumb--light`, `.prev-next`.
 - Nhóm Giải pháp sản xuất: `solutions/` + 6 LP `solutions/<slug>/` (apparel-brands, lifestyle-goods, functional-wear,
   sustainable-fabrics, hotel-uniforms, corporate-merchandise) dùng chung `css/pages/solutions.css`, ảnh ở `assets/images/solutions/`.
   6 LP cùng 1 khung (Intro · PROBLEMS · SOLUTION · ITEMS · CASES · FLOW · FAQ · OTHER SOLUTIONS): sửa khung thì sửa đủ 6 trang.
   Liên kết dự án trên LP trỏ tới trang mẫu `cases/sample-case/` (chờ CMS).
+  FLOW trên LP = Flow Stepper (Figma 2142:7207): `.lp-flow` > `li.lp-flow__step` (`__node` (+ `--done` = bước 1 dấu tích), `__card`, `__icon` `flow-0N.svg`,
+  `__label`, `__title`); đường nối = `li::after` (đoạn 01→02 đỏ một nửa). ≤1024 = timeline dọc. Animation: `data-anim="flow"`. Không còn dùng `.step-card` trên LP.
+  CSS `.lp-flow` ở `components.css` (dùng chung): FLOW trang Dịch vụ (`service/`, Figma 2149:7879) = biến thể 7 bước `.lp-flow--sm`
+  (thẻ viền, thêm `__desc`; icon `flow-01/02/quote/03/order/04/05.svg`).
 - Nhóm Bài viết: `columns/` + `columns/sample-post/` (Chuyên mục), `blogs/` + `blogs/sample-post/` (Blog) dùng chung
   `css/pages/posts.css`, ảnh ở `assets/images/posts/`; icon CTA bên cạnh `assets/icons/gift.svg`, `check-sm.svg`, `phone.svg`.
   Lớp chính: `.post-filter` (tab danh mục = `.filter` không khung), `.post-feature` (PICK UP), `.post-grid`/`.post-card` (+ `--related`),
@@ -70,6 +74,8 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   theo URL hiện tại; "Sao chép liên kết" + thông báo `aria-live`. Zalo cần Zalo SDK + OA ID => chưa gắn link (TODO trong file).
 - Khung giữ chỗ chưa có dữ liệu thật ("Logo chứng nhận"...): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
   ACCESS trang `about/` đã thay khung "Nhúng Google Maps" bằng ảnh cơ sở theo Figma (`.access-card__media`, `access-vietnam.jpg` / `access-japan.jpg`).
+  Mỗi thẻ có nút "Xem trên Google Maps" / 「Googleマップで見る」 (Figma 2147:7855 / JA 2147:7880): `.access-card__actions` > `a.map-btn`
+  (`target="_blank" rel="noopener"`, icon `map-pin.svg` + `external.svg`), link Google Maps lấy nguyên từ Prototype của Figma.
 - Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh: `cases/sample-case/`, `columns/sample-post/`, `blogs/sample-post/`.
   Liên kết tới bài khác (phổ biến / liên quan / trước – sau) tạm trỏ về chính trang mẫu.
 - Nhóm Câu hỏi thường gặp & Liên hệ: `faqs/`, `contact/`, `contact/confirm/`, `contact/thanks/` dùng chung `css/pages/contact.css`,
@@ -142,6 +148,8 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - `data-anim-timeline` (vd HISTORY trang about, `.history`): JS thêm `.is-timeline`; đoạn kẻ đỏ chạy theo cuộn (biến `--history-fill`
   trên từng `li`), chấm tới mốc thì đặc lại (`.is-passed`), mốc vừa tới phát sáng (`.is-current`). Theo vị trí cuộn (cuộn ngược thì lùi),
   chạy cả desktop + mobile. Không JS / reduced motion => trạng thái tĩnh như Figma (`.history__item--current` = mốc 2026).
+- `data-anim="flow"` (FLOW trên 6 LP + trang Dịch vụ, `.lp-flow`): khi cuộn tới, Step 01 → bước cuối lần lượt: vòng tròn chuyển đỏ + số đổi thành dấu tích (`.is-reached`), thẻ trồi lên,
+  đoạn nối tô đỏ (`--flow-fill` 0 → 100%, xong `.is-filled`); kết thúc mọi bước đỏ. Không JS / reduced motion = trạng thái tĩnh Figma.
 - Chạy 1 lần duy nhất; xong thì xoá style inline và gắn `data-anim-done`. Tablet/mobile: quãng di chuyển ×0.6, tắt parallax.
 - Tiêu đề (h1/h2/.section-title/.cta__title) hiện theo dòng bằng SplitText; `<br>` bị ẩn được gỡ tạm khi tách dòng;
   `.split-line-mask` (global.css) nới padding để không cắt dấu tiếng Việt; tách xong `revert()` về HTML gốc.

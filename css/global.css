@@ -60,6 +60,8 @@
   --color-step-line-3: #e38380;
   --color-step-line-4: #db625f;
   --color-step-line-5: #d4413e;
+  --color-flow-track: #d9dade;         /* FLOW (LP): đường nối + viền vòng tròn bước (Figma 2142:7207) */
+  --color-flow-label: #737880;         /* FLOW (LP): chữ STEP 01... */
   --color-phase-1: #f0bcba;            /* thanh PHASE 01, 02 (PHASE 03 = --color-accent) */
   --color-phase-2: #e17b78;
 
@@ -129,12 +131,14 @@
   --space-6: 6px;
   --space-8: 8px;
   --space-10: 10px;
+  --space-11: 11px;                     /* khoảng cách thẻ FLOW 7 bước (Dịch vụ) */
   --space-12: 12px;
   --space-14: 14px;
   --space-16: 16px;
   --space-20: 20px;
   --space-22: 22px;
   --space-24: 24px;
+  --space-25: 25px;                     /* khoảng cách thẻ FLOW (LP) */
   --space-28: 28px;
   --space-32: 32px;
   --space-40: 40px;

@@ -1044,14 +1044,6 @@ a:focus-visible > .card-media img {
 }
 
 /* ==========================================================================
-   Step card viền (nền trắng, viền 1px) – FLOW trang Dịch vụ
-   ========================================================================== */
-.step-card--outline {
-  border: 1px solid var(--color-border);
-  background-color: var(--color-white);
-}
-
-/* ==========================================================================
    Filter – lọc theo nhóm chip (Cases). Hoạt động: js/filter.js
    ========================================================================== */
 .filter {
@@ -1424,5 +1416,312 @@ a.pagination__item:hover {
 @media print {
   .floating-cta {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Flow Stepper – FLOW trên 6 LP Giải pháp (Figma 2142:7207 / JA "Flow Stepper (Own JA)")
+   + biến thể 7 bước .lp-flow--sm (trang Dịch vụ, Figma 2149:7879)
+   ==========================================================================
+   Mỗi li = vòng tròn bước (56px) + thẻ trắng 220×216; 5 cột cách 25.
+   Đường nối = li::after (từ mép vòng tròn này tới vòng tròn kế), đoạn 01→02 đỏ một nửa (tiến độ, Figma 95/189).
+   ≤1024: timeline dọc (vòng tròn trái, thẻ nằm ngang) – CSS ở cuối file. */
+.lp-flow {
+  --flow-node: 56px;
+  --flow-gap: var(--space-25);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--flow-gap);
+  width: 100%;
+  list-style: none;
+}
+
+.lp-flow__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+/* --flow-fill = phần đỏ của đoạn nối (tĩnh: đoạn 01→02 = 50% theo Figma; animation chạy 0 → 100%) */
+.lp-flow__step {
+  --flow-fill: 0%;
+}
+
+.lp-flow__step:first-child {
+  --flow-fill: 50%;
+}
+
+.lp-flow__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--flow-node) / 2 - 1px);
+  left: calc(50% + var(--flow-node) / 2);
+  width: calc(100% + var(--flow-gap) - var(--flow-node));
+  height: 2px;
+  background: linear-gradient(var(--flow-dir, to right),
+    var(--color-accent) var(--flow-fill), var(--color-flow-track) var(--flow-fill));
+}
+
+.lp-flow__node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--flow-node);
+  height: var(--flow-node);
+  border: 2px solid var(--color-flow-track);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: 24px;
+  color: var(--color-text-muted);
+}
+
+.lp-flow__node--done {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+/* Mỗi vòng tròn có số + dấu tích chồng lên nhau: tĩnh (Figma) = 01 dấu tích, 02–05 số;
+   animation: bước được chạy tới (.is-reached) đổi số thành dấu tích */
+.lp-flow__node {
+  position: relative;
+}
+
+.lp-flow__check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46.4%;                         /* 26 / 56 */
+  height: auto;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.lp-flow__node--done .lp-flow__num {
+  opacity: 0;
+}
+
+.lp-flow__node--done .lp-flow__check {
+  opacity: 1;
+}
+
+/* Animation (js/animation.js, data-anim="flow"): JS thêm .is-flow rồi lần lượt .is-reached cho từng bước
+   (vòng tròn chuyển đỏ, số đổi thành dấu tích) và tô đoạn nối (--flow-fill → 100%, xong gắn .is-filled). Kết thúc: mọi bước đỏ.
+   Không JS / reduced motion: giữ trạng thái tĩnh như Figma ở trên. */
+.lp-flow.is-flow .lp-flow__node {
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.lp-flow.is-flow .lp-flow__node--done {
+  border-color: var(--color-flow-track);
+  background-color: transparent;
+}
+
+.lp-flow.is-flow .lp-flow__num,
+.lp-flow.is-flow .lp-flow__check {
+  transition: opacity var(--transition-fast);
+}
+
+.lp-flow.is-flow .lp-flow__node--done .lp-flow__num {
+  opacity: 1;
+}
+
+.lp-flow.is-flow .lp-flow__node--done .lp-flow__check {
+  opacity: 0;
+}
+
+.lp-flow.is-flow .lp-flow__step.is-reached .lp-flow__node {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.lp-flow.is-flow .lp-flow__step.is-reached .lp-flow__num {
+  opacity: 0;
+}
+
+.lp-flow.is-flow .lp-flow__step.is-reached .lp-flow__check {
+  opacity: 1;
+}
+
+.lp-flow.is-flow .lp-flow__step {
+  --flow-fill: 0%;
+}
+
+.lp-flow.is-flow .lp-flow__step.is-filled {
+  --flow-fill: 100%;
+}
+
+.lp-flow__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-32);
+  min-height: 216px;
+  padding: var(--space-28) var(--space-20) var(--space-28) var(--space-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+.lp-flow__icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.lp-flow__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.lp-flow__label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  color: var(--color-flow-label);
+}
+
+.lp-flow__title {
+  font-size: var(--fs-h3-md);
+  font-weight: var(--fw-semibold);
+  line-height: 28px;
+}
+
+/* Biến thể 7 bước (trang Dịch vụ, Figma 2149:7879 / JA 2149:7961): thẻ viền 162 cách 11,
+   padding 24 12 24 16 (viền nằm trong => trừ 1px), icon → chữ 28; nhãn 12, tiêu đề 16, thêm dòng mô tả 12 */
+.lp-flow--sm {
+  --flow-gap: var(--space-11);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.lp-flow--sm .lp-flow__card {
+  gap: var(--space-28);
+  min-height: 0;
+  padding: calc(var(--space-24) - 1px) calc(var(--space-12) - 1px) calc(var(--space-24) - 1px) calc(var(--space-16) - 1px);
+  border: 1px solid var(--color-border);
+}
+
+.lp-flow--sm .lp-flow__label {
+  font-size: var(--fs-2xs);
+  line-height: 18px;
+}
+
+.lp-flow--sm .lp-flow__title {
+  font-size: var(--fs-md);
+  line-height: 24px;
+}
+
+.lp-flow__desc {
+  font-size: var(--fs-2xs);
+  line-height: 18px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Flow Stepper – tablet/mobile: timeline dọc (tự chuyển đổi, Figma chưa có bản SP) ----------
+   Vòng tròn bên trái (lệch xuống --flow-node-top để thẳng giữa thẻ 1 dòng tiêu đề), thẻ: icon | chữ.
+   Đường nối dọc từ đáy vòng tròn tới vòng tròn kế (= 100% + gap - đường kính). */
+@media (max-width: 1024px) {
+  .lp-flow {
+    --flow-node: 44px;
+    --flow-node-top: 25px;
+    --flow-gap: var(--space-16);
+    --flow-dir: to bottom;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--flow-gap);
+  }
+
+  .lp-flow__step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-16);
+  }
+
+  .lp-flow__step:not(:last-child)::after {
+    top: calc(var(--flow-node-top) + var(--flow-node));
+    left: calc(var(--flow-node) / 2 - 1px);
+    width: 2px;
+    height: calc(100% + var(--flow-gap) - var(--flow-node));
+  }
+
+
+  .lp-flow__node {
+    margin-top: var(--flow-node-top);
+    font-size: var(--fs-md);
+  }
+
+  .lp-flow__card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-16);
+    min-height: 0;
+    padding: var(--space-20) var(--space-24);
+  }
+
+  /* <br> theo Figma chỉ dành cho thẻ hẹp 220px */
+  .lp-flow__title br {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-flow {
+    --flow-node: 36px;
+    --flow-node-top: 24px;
+    --flow-gap: var(--space-12);
+  }
+
+  .lp-flow__step {
+    gap: var(--space-12);
+  }
+
+  .lp-flow__node {
+    font-size: var(--fs-sm);
+  }
+
+  .lp-flow__card {
+    gap: var(--space-12);
+    padding: var(--space-16) var(--space-20);
+  }
+
+  .lp-flow__icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lp-flow__title {
+    font-size: var(--fs-h3);
+    line-height: 26px;
+  }
+
+}
+
+/* Biến thể 7 bước – timeline dọc: vòng tròn thẳng giữa thẻ 3 dòng (nhãn + tiêu đề + mô tả; ≤1024: 112 - 44, ≤767: 104 - 36 => 34) */
+@media (max-width: 1024px) {
+  .lp-flow--sm {
+    --flow-node-top: 34px;
+  }
+
+  .lp-flow--sm .lp-flow__card {
+    gap: var(--space-16);
+    padding: calc(var(--space-20) - 1px) calc(var(--space-24) - 1px);
+  }
+
+  .lp-flow__desc br {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-flow--sm .lp-flow__card {
+    gap: var(--space-12);
+    padding: calc(var(--space-16) - 1px) calc(var(--space-20) - 1px);
   }
 }

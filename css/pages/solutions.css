@@ -220,19 +220,7 @@
   font-size: var(--fs-h3-md);
 }
 
-/* ---------- FLOW (LP): 5 bước, thẻ trắng trên nền xám ---------- */
-.lp-flow {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-12);
-  width: 100%;
-  list-style: none;
-}
-
-.lp-flow .step-card {
-  height: 100%;
-  background-color: var(--color-white);
-}
+/* FLOW (LP): Flow Stepper .lp-flow dùng chung với trang Dịch vụ => components.css */
 
 /* ---------- OTHER SOLUTIONS: 5 thẻ nhỏ, section padding 64 ---------- */
 .lp-others {
@@ -297,10 +285,6 @@
     height: 220px;
   }
 
-  .lp-flow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .other-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -347,7 +331,6 @@
     aspect-ratio: 584 / 260;
   }
 
-  .lp-flow,
   .other-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -356,3 +339,5 @@
     padding-block: var(--section-pad-y);
   }
 }
+
+
