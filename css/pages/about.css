@@ -1,0 +1,574 @@
+/* ==========================================================================
+   pages/about.css – Nhóm trang "Giới thiệu công ty"
+     about/                 Figma 02_about          (2027:9034)
+     about/capabilities/    Figma 03_capabilities   (2027:9184)
+     about/sustainability/  Figma 04_sustainability (2027:9381)
+   Chỉ 3 trang này nạp file. Component dùng chung: components.css.
+   Responsive riêng của nhóm trang: cuối file (responsive.css vẫn nạp sau cùng).
+   ========================================================================== */
+
+/* Danh sách thẻ dạng <ul>/<ol> */
+.about-list {
+  list-style: none;
+}
+
+/* Thẻ nền trắng, bo 16 (dùng cho nhiều thẻ trên nền xám) */
+.panel {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-white);
+}
+
+/* ==========================================================================
+   ABOUT – MESSAGE: ảnh 480x520 + cột chữ (gap 20), căn trên
+   ========================================================================== */
+.message {
+  align-items: flex-start;
+}
+
+.message__media {
+  flex-basis: 480px;
+  aspect-ratio: 480 / 520;
+}
+
+.message__signature {
+  align-self: stretch;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+  text-align: right;
+}
+
+/* ==========================================================================
+   ABOUT – PHILOSOPHY: 3 thẻ trắng, padding 40, gap 12, căn giữa
+   ========================================================================== */
+.philosophy-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  height: 100%;
+  padding: var(--space-40);
+  text-align: center;
+}
+
+.philosophy-card__title {
+  font-size: var(--fs-h3-lg);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+/* ==========================================================================
+   ABOUT – HISTORY: mỗi dòng cao 81 (padding 20), năm rộng 120, cách mô tả 72.
+   Thanh timeline (Figma 2070:4020…) nằm giữa khoảng cách 72: đường kẻ 2px xám
+   nối tâm các chấm; chấm 12px viền đỏ 2px; mốc hiện tại (2026) chấm đặc + quầng 24px.
+   ========================================================================== */
+.history {
+  --history-year-w: 120px;
+  --history-gap: var(--space-72);
+  --history-marker: 24px;
+  /* tâm thanh timeline: giữa khoảng cách năm – mô tả */
+  --history-axis: calc(var(--history-year-w) + var(--history-gap) / 2);
+  width: 100%;
+}
+
+.history__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--history-gap);
+  padding-block: var(--space-20);
+}
+
+/* Đường kẻ: dòng đầu bắt đầu từ tâm chấm, dòng cuối dừng ở tâm chấm */
+.history__item::before,
+.history__item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--history-axis) - 1px);
+  width: 2px;
+}
+
+.history__item::before {
+  background-color: var(--color-tag-border);
+}
+
+.history__item:first-child::before,
+.history__item:first-child::after {
+  top: 50%;
+}
+
+.history__item:last-child::before,
+.history__item:last-child::after {
+  bottom: 50%;
+}
+
+/* Đoạn đỏ chạy theo khi cuộn: chỉ hiện khi JS bật .is-timeline (xem animation.js) */
+.history__item::after {
+  display: none;
+  background-color: var(--color-accent);
+  transform: scaleY(var(--history-fill, 0));
+  transform-origin: 50% 0;
+}
+
+.history__dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--history-axis) - 6px);
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background-color: var(--color-bg-muted);
+  transform: translateY(-50%);
+}
+
+/* Mốc hiện tại: chấm đặc + quầng (24px) */
+.history__item--current .history__dot {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 6px var(--color-accent-soft);
+}
+
+.history__year {
+  flex: 0 0 var(--history-year-w);
+  font-size: var(--fs-h3-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.history__item--current .history__year {
+  color: var(--color-accent);
+}
+
+.history__text {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+/* ---------- Timeline chạy theo cuộn (.is-timeline do JS thêm) ----------
+   Chưa tới: chấm rỗng · đã qua: chấm đặc · mốc vừa tới: chấm đặc + quầng phát sáng.
+   Không JS / CDN lỗi / reduced motion => giữ nguyên trạng thái tĩnh như Figma. */
+.history.is-timeline .history__item::after {
+  display: block;
+}
+
+.history.is-timeline .history__dot {
+  background-color: var(--color-bg-muted);
+  box-shadow: 0 0 0 0 var(--color-accent-soft), 0 0 0 0 var(--color-accent-glow);
+  transition: background-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.history.is-timeline .history__item.is-passed .history__dot {
+  background-color: var(--color-accent);
+}
+
+.history.is-timeline .history__item.is-current .history__dot {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 6px var(--color-accent-soft), 0 0 16px 4px var(--color-accent-glow);
+  animation: history-glow 0.9s ease-out;
+}
+
+@keyframes history-glow {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-accent-soft), 0 0 0 0 var(--color-accent-glow);
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px var(--color-accent-soft), 0 0 24px 8px var(--color-accent-glow);
+  }
+
+  100% {
+    box-shadow: 0 0 0 6px var(--color-accent-soft), 0 0 16px 4px var(--color-accent-glow);
+  }
+}
+
+/* ==========================================================================
+   ABOUT – ACCESS: ảnh cơ sở cao 280 (Figma 2027:9140/9145) + tiêu đề + địa chỉ
+   ========================================================================== */
+.access-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.access-card__media {
+  height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-placeholder);
+}
+
+.access-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ảnh Nhật Bản: Figma căn theo mép trên (phần mái + biển hiệu) */
+.access-card__media--top img {
+  object-position: center top;
+}
+
+.access-card__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.access-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* Nút "Xem trên Google Maps" (Figma Button / Google Maps (Own) 2147:7855): mở tab mới.
+   Viền 1px nằm trong khung 44px như Figma => padding trừ 1px. */
+.access-card__actions {
+  display: flex;
+  padding-top: var(--space-8);
+}
+
+.map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: calc(var(--space-12) - 1px) calc(var(--space-20) - 1px);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.map-btn__pin {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.map-btn__ext {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.map-btn:hover {
+  background-color: var(--color-bg-muted);
+}
+
+.map-btn:hover .map-btn__ext {
+  transform: translate(2px, -2px);
+}
+
+.map-btn:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   ABOUT – MORE: thẻ liên kết, ảnh cao 240 + nội dung padding 32
+   ========================================================================== */
+.link-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: box-shadow var(--transition-base);
+}
+
+.link-card:hover,
+.link-card:focus-visible {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.link-card__media {
+  height: 240px;
+  flex-shrink: 0;
+}
+
+.link-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-32);
+}
+
+.link-card__title {
+  font-size: var(--fs-h3-xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+/* ==========================================================================
+   CAPABILITIES – POINT 01–04: ảnh 600x360 + cột chữ (gap 16), xen kẽ trái/phải
+   ========================================================================== */
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+/* Hiệu ứng xếp chồng khi cuộn (js/animation.js – data-anim-stack).
+   .is-stacked chỉ được JS thêm khi GSAP sẵn sàng, không reduced motion và mọi hàng
+   vừa màn hình => thiếu điều kiện thì giữ bố cục thường. Nền trắng để hàng sau che hàng trước. */
+.points.is-stacked > .point {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-24));
+  background-color: var(--color-bg);
+}
+
+/* Hàng bị che mờ dần: lớp phủ cùng màu nền, độ đậm do JS điều khiển (--stack-fade) */
+.points.is-stacked > .point::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg);
+  opacity: var(--stack-fade, 0);
+  pointer-events: none;
+}
+
+.point__media {
+  flex-basis: 600px;
+  aspect-ratio: 600 / 360;
+}
+
+.point__body {
+  gap: var(--space-16);
+}
+
+.point__title {
+  font-size: var(--fs-h3-2xl);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+/* ==========================================================================
+   CAPABILITIES – MATERIALS & PROCESSING: 3 nhóm chip (gap 48)
+   ========================================================================== */
+.chip-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  width: 100%;
+}
+
+.chip-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.chip-group__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.chip-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-10);
+  list-style: none;
+}
+
+/* Figma trang này: chip padding 6 / 14 + viền ngoài => cao 36 (chip TOP: 34) */
+.chip-group__list .chip {
+  padding: var(--space-6) var(--space-14);
+}
+
+/* ==========================================================================
+   CAPABILITIES – FACILITIES / SUSTAINABILITY – INITIATIVES: thẻ trắng có ảnh
+   ========================================================================== */
+.media-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  height: 100%;
+  padding: var(--space-20);
+}
+
+.media-card--lg {
+  padding: var(--space-24);
+}
+
+.media-card__media {
+  width: 100%;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.media-card--lg .media-card__media {
+  height: 220px;
+}
+
+.media-card__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+}
+
+.media-card__text {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   CAPABILITIES – QUALITY CONTROL: 5 thẻ bước, gap 12 (thẻ: .step-card)
+   ========================================================================== */
+.qc-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-12);
+  width: 100%;
+}
+
+/* ==========================================================================
+   SUSTAINABILITY – OUR POLICY: ảnh toàn khung cao 480
+   ========================================================================== */
+.policy__media {
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+}
+
+.policy__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   SUSTAINABILITY – CERTIFICATIONS: 4 thẻ viền, căn giữa
+   ========================================================================== */
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  height: 100%;
+  padding: var(--space-24);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+/* Chưa có logo chính thức: khung giữ chỗ 102x20 theo Figma */
+.cert-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 102px;
+  min-height: 20px;
+  padding-inline: var(--space-4);
+  background-color: var(--color-placeholder-alt);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.cert-card__name {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--color-accent);
+}
+
+/* Figma: "BSCI / amfori" màu chữ thường, không giãn chữ – giữ theo Figma */
+.cert-card__name--plain {
+  letter-spacing: normal;
+  color: var(--color-text);
+}
+
+.cert-card__text {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Responsive (chỉ nhóm trang about)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .philosophy-card {
+    padding: var(--space-32) var(--space-24);
+  }
+
+  .qc-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .policy__media {
+    height: 400px;
+  }
+}
+
+@media (max-width: 767px) {
+  .philosophy-card,
+  .link-card__body {
+    padding: var(--space-24);
+  }
+
+  .history {
+    --history-year-w: 72px;
+    --history-gap: var(--space-40);
+  }
+
+  .history__item {
+    padding-block: var(--space-16);
+  }
+
+  .history__text {
+    font-size: var(--fs-body);
+  }
+
+  .access-card__media {
+    height: 220px;
+  }
+
+  .link-card__media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .media-card__media,
+  .media-card--lg .media-card__media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .qc-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cert-grid {
+    gap: var(--space-12);
+  }
+
+  .cert-card {
+    padding: var(--space-20) var(--space-12);
+  }
+
+  .policy__media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

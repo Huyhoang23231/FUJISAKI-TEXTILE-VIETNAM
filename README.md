@@ -42,17 +42,45 @@ Website/
 ├── css/
 │   ├── fonts.css                 # Nguồn font (Google Fonts), nơi duy nhất cần sửa khi self-host
 │   ├── global.css                # Design tokens, reset, layout
-│   ├── components.css            # Button, chip, card, FAQ, Language Select, CTA...
+│   ├── components.css            # Button, chip, card, FAQ, Language Select, CTA, PageHeader, Prose...
 │   ├── header.css
 │   ├── footer.css
-│   ├── pages/home.css            # Phần riêng của trang TOP
+│   ├── pages/home.css            # Phần riêng của trang TOP (trang con: pages/<tên>.css)
+│   ├── pages/about.css           # Nhóm trang Giới thiệu công ty (about, capabilities, sustainability)
+│   ├── pages/service.css         # Trang Dịch vụ
+│   ├── pages/cases.css           # Danh sách dự án + chi tiết dự án
+│   ├── pages/solutions.css       # Giải pháp sản xuất + 6 LP theo ngành
+│   ├── pages/posts.css           # Chuyên mục + Blog (danh sách, chi tiết)
+│   ├── pages/contact.css         # Câu hỏi thường gặp + Liên hệ (nhập, xác nhận, hoàn tất)
 │   └── responsive.css            # Media queries, luôn load cuối
 ├── js/
 │   ├── includes.js               # Nạp component, xử lý {{root}}, đánh dấu menu active
-│   ├── i18n.js                   # Khung đa ngôn ngữ (chưa có bản dịch)
+│   ├── i18n.js                   # Đa ngôn ngữ: vi (gốc) + ja (ja/)
 │   ├── main.js                   # Menu mobile, dropdown, Language Select, FAQ, header khi cuộn
+│   ├── filter.js                 # Bộ lọc theo chip (cases/, columns/, blogs/), hỗ trợ ?<nhóm>=<giá trị>
+│   ├── share.js                  # Nút chia sẻ / sao chép liên kết (trang chi tiết bài viết)
+│   ├── contact-form.js           # Luồng form liên hệ nhập → xác nhận → hoàn tất (chưa gửi dữ liệu)
 │   └── animation.js              # Animation GSAP (ScrollTrigger + SplitText), an toàn khi CDN lỗi
 ├── index.html                    # Trang TOP
+├── about/index.html              # Giới thiệu công ty
+├── about/capabilities/index.html # Năng lực đáp ứng
+├── about/sustainability/index.html # Phát triển bền vững
+├── service/index.html            # Dịch vụ
+├── cases/index.html              # Dự án tiêu biểu (có bộ lọc)
+├── cases/sample-case/index.html  # Chi tiết dự án (trang mẫu tĩnh cho CMS)
+├── solutions/index.html          # Giải pháp sản xuất
+├── solutions/<slug>/index.html   # 6 LP theo ngành (apparel-brands, lifestyle-goods, functional-wear,
+│                                 #   sustainable-fabrics, hotel-uniforms, corporate-merchandise)
+├── columns/index.html            # Chuyên mục (tab danh mục + PICK UP)
+├── columns/sample-post/index.html # Chi tiết chuyên mục (trang mẫu tĩnh cho CMS, có sidebar)
+├── blogs/index.html              # Blog (tab danh mục)
+├── blogs/sample-post/index.html  # Chi tiết blog (trang mẫu tĩnh cho CMS)
+├── faqs/index.html               # Câu hỏi thường gặp
+├── contact/index.html            # Liên hệ (form)
+├── contact/confirm/index.html    # Xác nhận nội dung đã nhập
+├── contact/thanks/index.html     # Gửi thành công
+├── terms/index.html              # Điều khoản sử dụng (trang mẫu cho các trang con)
+├── privacy/index.html            # Chính sách bảo mật
 ├── CLAUDE.md                     # Quy ước dự án
 └── README.md
 ```
@@ -81,11 +109,11 @@ Mỗi trang khai báo `<body data-page="about">`. Link trong header có `data-na
 4. Thêm file CSS riêng `css/pages/<trang>.css` nếu cần, đặt link trước `responsive.css`.
 
 ### Đa ngôn ngữ
-Language Select đã hoạt động: mở/đóng, chọn được, điều khiển được bằng bàn phím. Website hiện **chỉ có tiếng Việt**.
-Khi có bản dịch thủ công, xem hướng dẫn ở đầu `js/i18n.js` (gợi ý cấu trúc URL `/en/`, `/ja/`).
+Language Select hoạt động: mở/đóng, chọn được, điều khiển được bằng bàn phím.
+Tiếng Việt (mặc định) và tiếng Nhật (thư mục `ja/`, component `components/ja/`). Bấm ô ngôn ngữ ở Header hoặc Footer để chuyển sang cùng trang ở ngôn ngữ kia. Tiếng Anh: chưa có bản dịch. Chi tiết: đầu `js/i18n.js` và mục "Đa ngôn ngữ" trong `CLAUDE.md`.
 
 ### Font
-Đang dùng Google Fonts (Be Vietnam Pro 400/500/600, Noto Sans JP 400/500), khai báo trong `css/fonts.css`.
+Đang dùng Google Fonts (Be Vietnam Pro 400/500/600, Noto Sans JP 400/500/700), khai báo trong `css/fonts.css`.
 Chuyển sang self-host: làm theo hướng dẫn trong `css/fonts.css`.
 
 ### Animation
@@ -103,4 +131,4 @@ GSAP 3.15.1 (jsDelivr, version cố định + SRI) đã bật trên trang TOP. K
 - Câu trả lời FAQ cho câu 2–4.
 - URL Facebook / Zalo / LINE.
 - File PDF giới thiệu công ty, để thay `assets/docs/company-profile.pdf`.
-- Bản dịch tiếng Anh / tiếng Nhật.
+- Bản dịch tiếng Anh. Rà soát bản tiếng Nhật bởi người bản ngữ.

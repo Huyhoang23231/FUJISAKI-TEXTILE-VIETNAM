@@ -1,8 +1,9 @@
 /* ==========================================================================
-   i18n.js – Khung đa ngôn ngữ (chưa có bản dịch)
+   i18n.js – Chuyển ngôn ngữ
    --------------------------------------------------------------------------
-   Giai đoạn hiện tại: website chỉ có tiếng Việt. Chưa tích hợp plugin dịch,
-   chưa có nội dung dịch. File này chuẩn bị cấu trúc để bổ sung thủ công sau.
+   Hiện có: tiếng Việt (mặc định, ở gốc) và tiếng Nhật (thư mục ja/, <html lang="ja">).
+   Tiếng Anh chưa có bản dịch (basePath: null). Không dùng plugin dịch: mỗi ngôn ngữ
+   là một bộ trang HTML tĩnh riêng; component dịch nằm trong components/<lang>/.
 
    CÁCH BỔ SUNG MỘT NGÔN NGỮ (ví dụ tiếng Anh, theo hướng URL /en/...):
    1. Tạo bản HTML đã dịch theo cùng cấu trúc thư mục, đặt trong /en/
@@ -34,7 +35,7 @@
   var LANGUAGES = {
     vi: { code: 'vi', short: 'VI', label: 'Tiếng Việt', basePath: '' },
     en: { code: 'en', short: 'EN', label: 'English', basePath: null },
-    ja: { code: 'ja', short: 'JA', label: '日本語', basePath: null }
+    ja: { code: 'ja', short: 'JA', label: '日本語', basePath: 'ja/' }
   };
 
   var root = window.SITE_ROOT || (window.location.origin + '/');

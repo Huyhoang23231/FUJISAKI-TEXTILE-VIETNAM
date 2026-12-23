@@ -22,6 +22,18 @@
                            tuỳ chọn: data-anim-from="left|right"
      data-anim="fade"      Một phần tử: mờ dần + trồi lên (button, link...)
      data-parallax="4"     Ảnh trôi nhẹ ±4% theo cuộn – CHỈ desktop (>= 1025px)
+     data-anim-stack       Nhóm hàng xếp chồng khi cuộn (vd: POINT 01–04 trang capabilities):
+                           mỗi hàng dừng dưới header (CSS .is-stacked > * : position sticky),
+                           hàng sau trượt lên che hàng trước; hàng trước thu nhỏ + mờ dần.
+                           Chỉ bật khi mọi hàng vừa chiều cao màn hình (không che mất nội dung).
+     data-anim-timeline    Timeline dọc (vd: HISTORY trang about): JS thêm .is-timeline, đoạn kẻ đỏ
+                           chạy theo cuộn (biến CSS --history-fill trên từng dòng); chấm tới mốc
+                           thì sáng lên (.is-passed), mốc vừa tới phát sáng (.is-current).
+                           Chạy theo vị trí cuộn (cuộn ngược thì lùi lại), cả desktop và mobile.
+     data-anim="flow"      Flow Stepper (.lp-flow: FLOW 6 LP Giải pháp + trang Dịch vụ): khi cuộn tới, từng bước lần lượt
+                           Step 01 → bước cuối: vòng tròn chuyển đỏ + số đổi thành dấu tích (.is-reached), thẻ trồi lên, rồi đoạn nối
+                           tô đỏ (--flow-fill 0 → 100%, xong gắn .is-filled) sang bước kế. Kết thúc: mọi bước đỏ.
+                           Không JS / reduced motion: trạng thái tĩnh như Figma (bước 01 xong, nửa đoạn nối).
      data-anim-root        Gốc của component nạp bằng includes.js (vd: CTA) –
                            được khởi tạo sau khi component đã chèn vào trang
    Tương thích ngược: data-animate="fade-up|fade-in|fade-left|fade-right|zoom-in" (+ data-delay).
@@ -55,6 +67,10 @@
   var HERO_PARALLAX_SCALE = 1.12;
   var HERO_PARALLAX_Y = 5;       // % – nền KV trôi xuống khi cuộn qua
   var FONT_WAIT_MS = 1500;       // chờ font tối đa trước khi tách dòng
+  var STACK_SCALE = 0.9;         // hàng bị che: thu nhỏ còn 90%
+  var STACK_FADE = 0.7;          // ... và mờ dần (độ đậm lớp phủ trắng)
+  var TIMELINE_SCAN = 0.6;       // timeline: mốc sáng khi tâm chấm vượt 60% chiều cao màn hình
+  var FLOW_STEP = 0.35;           // flow stepper: thời gian mỗi bước (vòng tròn sáng + tô đoạn nối)
 
   var CLEAR = 'transform,opacity,visibility,transition,clipPath';
 
@@ -143,6 +159,7 @@
 
   /** Đặt trạng thái ẩn ban đầu (chỉ gọi khi đã chắc chắn sẽ animate). */
   var hide = function (els, y) {
+    if (!els.length) return; // khối chữ không có h1/h2 (vd: POINT dùng h3) => tránh cảnh báo GSAP
     gsap.set(els, { opacity: 0, y: y || 0, transition: 'none' });
   };
 
@@ -444,6 +461,74 @@
   }
 
   /* ======================================================================
+     FLOW STEPPER – Step 01 → bước cuối lần lượt (data-anim="flow")
+     ====================================================================== */
+  function setupFlow(list, ctx) {
+    if (isDone(list) || skipIfPainted(list)) return null;
+    var k = ctx.conditions.desktop ? 1 : COMPACT_FACTOR;
+    var steps = toArray(list.children);
+    var cards = steps.map(function (step) { return step.querySelector('.lp-flow__card'); })
+      .filter(Boolean);
+    if (!steps.length) return null;
+
+    var tl = null;
+    var start = function () {
+      list.classList.add('is-flow');
+      gsap.set(cards, { opacity: 0, y: 24 * k, transition: 'none' });
+    };
+    var finish = function () {
+      steps.forEach(function (step, i) {
+        step.classList.add('is-reached');
+        if (i < steps.length - 1) step.classList.add('is-filled');
+      });
+      gsap.set(steps, { clearProps: '--flow-fill' });
+      gsap.set(cards, { clearProps: CLEAR });
+      markDone(list);
+    };
+    // Đổi breakpoint / reduced motion khi chưa chạy xong => về trạng thái tĩnh (Figma)
+    var cleanup = function () {
+      if (isDone(list)) return;
+      if (tl) tl.kill();
+      list.classList.remove('is-flow');
+      steps.forEach(function (step) { step.classList.remove('is-reached', 'is-filled'); });
+      gsap.set(steps, { clearProps: '--flow-fill' });
+      gsap.set(cards, { clearProps: CLEAR });
+      finishers.delete(list);
+    };
+
+    start();
+
+    finishers.set(list, function () {
+      if (tl) tl.kill();
+      finish();
+    });
+
+    ScrollTrigger.create({
+      trigger: list,
+      start: START_IMAGE,
+      once: true,
+      onEnter: ctx.add(null, function () {
+        tl = gsap.timeline({ onComplete: finish });
+        steps.forEach(function (step, i) {
+          var at = i * FLOW_STEP;
+          tl.call(function () { step.classList.add('is-reached'); }, null, at);
+          tl.fromTo(step.querySelector('.lp-flow__node'), { scale: 0.8 },
+            { scale: 1, duration: 0.4, ease: 'back.out(2.5)', clearProps: 'transform' }, at);
+          if (cards[i]) {
+            tl.to(cards[i], { opacity: 1, y: 0, duration: 0.5, ease: EASE_TEXT }, at);
+          }
+          if (i < steps.length - 1) {
+            tl.fromTo(step, { '--flow-fill': '0%' },
+              { '--flow-fill': '100%', duration: FLOW_STEP - 0.05, ease: 'power1.inOut' }, at + 0.05);
+          }
+        });
+      })
+    });
+
+    return cleanup;
+  }
+
+  /* ======================================================================
      PARALLAX – chỉ desktop
      ====================================================================== */
   function setupParallax(img) {
@@ -456,6 +541,101 @@
       ease: 'none',
       scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true }
     });
+  }
+
+  /* ======================================================================
+     STACK – các hàng xếp chồng khi cuộn
+     Trả về hàm dọn dẹp (gỡ .is-stacked) khi đổi breakpoint / bật reduced motion.
+     ====================================================================== */
+  function setupStack(list) {
+    var items = toArray(list.children);
+    if (items.length < 2) return null;
+
+    list.classList.add('is-stacked');
+    var cleanup = function () { list.classList.remove('is-stacked'); };
+
+    // Vị trí dừng (top của sticky) lấy từ CSS => khoảng trống còn lại dưới header
+    var top = parseFloat(getComputedStyle(items[0]).top) || 0;
+    var room = window.innerHeight - top;
+    var fits = items.every(function (item) { return item.offsetHeight <= room; });
+    if (!fits) {
+      cleanup();
+      return null;
+    }
+
+    items.slice(0, -1).forEach(function (item, i) {
+      var next = items[i + 1];
+      gsap.set(item, { transformOrigin: '50% 0%', '--stack-fade': 0 });
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: next,
+          // từ lúc hàng sau chạm đáy hàng đang dừng -> tới lúc nó dừng đúng chỗ
+          start: function () { return 'top ' + (top + item.offsetHeight) + 'px'; },
+          end: 'top ' + top + 'px',
+          scrub: true
+        }
+      })
+        // Mờ bằng lớp phủ trắng (::after, biến --stack-fade) thay vì opacity của hàng:
+        // nền hàng luôn đục để che kín hàng nằm dưới, và không đụng opacity/clip-path
+        // mà animation text/image của các phần tử con đang dùng
+        .to(item, { scale: STACK_SCALE, '--stack-fade': STACK_FADE, ease: 'none' }, 0);
+    });
+    return cleanup;
+  }
+
+  /* ======================================================================
+     TIMELINE – đoạn kẻ đỏ chạy theo cuộn, chấm sáng khi tới mốc
+     Mỗi dòng có đoạn kẻ riêng (dòng đầu từ tâm chấm, dòng cuối tới tâm chấm,
+     chiều cao dòng có thể khác nhau khi chữ xuống dòng) => tính theo toạ độ thật.
+     Trả về hàm dọn dẹp khi đổi breakpoint / bật reduced motion.
+     ====================================================================== */
+  function setupTimeline(list) {
+    var items = toArray(list.children).filter(function (item) {
+      return item.querySelector('.history__dot, [data-timeline-dot]');
+    });
+    if (!items.length) return null;
+
+    var current = null;
+    var update = function () {
+      var scan = window.innerHeight * TIMELINE_SCAN;
+      var last = items.length - 1;
+      var reached = null;
+      items.forEach(function (item, i) {
+        var rect = item.getBoundingClientRect();
+        var mid = rect.top + rect.height / 2;
+        var segTop = i === 0 ? mid : rect.top;
+        var segBottom = i === last ? mid : rect.bottom;
+        var span = segBottom - segTop;
+        var fill = span > 0 ? (scan - segTop) / span : (scan >= segTop ? 1 : 0);
+        item.style.setProperty('--history-fill', Math.min(1, Math.max(0, fill)).toFixed(4));
+        var passed = scan >= mid;
+        item.classList.toggle('is-passed', passed);
+        if (passed) reached = item;
+      });
+      if (reached !== current) {
+        if (current) current.classList.remove('is-current');
+        if (reached) reached.classList.add('is-current');
+        current = reached;
+      }
+    };
+
+    list.classList.add('is-timeline');
+    ScrollTrigger.create({
+      trigger: list,
+      start: 'top bottom',
+      end: 'bottom top',
+      onUpdate: update,
+      onRefresh: update
+    });
+    update();
+
+    return function () {
+      list.classList.remove('is-timeline');
+      items.forEach(function (item) {
+        item.classList.remove('is-passed', 'is-current');
+        item.style.removeProperty('--history-fill');
+      });
+    };
   }
 
   /* ======================================================================
@@ -475,6 +655,7 @@
     // matchMedia chạy khi BẤT KỲ điều kiện nào khớp => desktop + compact phủ mọi độ rộng
     mm.add({ desktop: DESKTOP_QUERY, compact: COMPACT_QUERY, reduce: REDUCED_QUERY }, function (ctx) {
       if (ctx.conditions.reduce) return;
+      var cleanups = [];
       try {
         within(root, '[data-anim="hero"]', isIncludeRoot).forEach(function (el) { setupHero(el, ctx); });
         within(root, '[data-anim="text"]', isIncludeRoot).forEach(function (el) { setupText(el, ctx); });
@@ -484,11 +665,28 @@
         if (ctx.conditions.desktop) {
           within(root, '[data-parallax]', isIncludeRoot).forEach(setupParallax);
         }
+        within(root, '[data-anim-stack]', isIncludeRoot).forEach(function (el) {
+          var cleanup = setupStack(el);
+          if (cleanup) cleanups.push(cleanup);
+        });
+        within(root, '[data-anim="flow"]', isIncludeRoot).forEach(function (el) {
+          var cleanup = setupFlow(el, ctx);
+          if (cleanup) cleanups.push(cleanup);
+        });
+        within(root, '[data-anim-timeline]', isIncludeRoot).forEach(function (el) {
+          var cleanup = setupTimeline(el);
+          if (cleanup) cleanups.push(cleanup);
+        });
       } catch (err) {
         // Lỗi bất ngờ: hiện toàn bộ nội dung, không để trang bị trắng
         console.error('[animation]', err);
+        cleanups.forEach(function (fn) { fn(); });
         revealAll();
       }
+      // gsap.matchMedia gọi hàm này khi điều kiện đổi (tween đã được tự revert)
+      return function () {
+        cleanups.forEach(function (fn) { fn(); });
+      };
     });
     return mm;
   }

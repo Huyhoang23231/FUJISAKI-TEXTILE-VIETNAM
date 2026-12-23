@@ -93,3 +93,40 @@
     </div>
   </div>
 </footer>
+
+<!-- Floating CTA (Figma "Floating CTA (Own)" 2091:4116): cố định góc phải dưới, mọi trang.
+     Default: thu gọn · Expanded: hiện nhãn khi hover (chỉ thiết bị có chuột) / khi focus bằng bàn phím. -->
+<div class="floating-cta" data-floating-cta>
+  <ul class="floating-cta__channels" aria-label="Liên hệ nhanh">
+    <li>
+      <a class="floating-cta__item" data-social="phone" href="tel:+842835350341">
+        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Gọi điện tư vấn</span><span class="floating-cta__label-sub">+84-28-3535-0341</span></span></span>
+        <span class="floating-cta__icon floating-cta__icon--phone"><img src="{{root}}assets/icons/fab-phone.svg" alt="" width="22" height="22"></span>
+      </a>
+    </li>
+    <li>
+      <!-- Chưa có link Messenger: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
+      <a class="floating-cta__item" data-social="messenger">
+        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Nhắn tin qua Messenger</span><span class="floating-cta__label-sub">Messenger</span></span></span>
+        <span class="floating-cta__icon floating-cta__icon--messenger"><img src="{{root}}assets/icons/fab-messenger.svg" alt="" width="26" height="26"></span>
+      </a>
+    </li>
+    <li>
+      <!-- Chưa có link Zalo: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
+      <a class="floating-cta__item" data-social="zalo">
+        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Chat qua Zalo</span><span class="floating-cta__label-sub">Zalo</span></span></span>
+        <span class="floating-cta__icon floating-cta__icon--zalo"><img src="{{root}}assets/icons/fab-chat.svg" alt="" width="28" height="28"><span class="floating-cta__logo-text" aria-hidden="true">Zalo</span></span>
+      </a>
+    </li>
+    <li>
+      <!-- Chưa có link LINE: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
+      <a class="floating-cta__item" data-social="line">
+        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Chat qua LINE</span><span class="floating-cta__label-sub">LINE</span></span></span>
+        <span class="floating-cta__icon floating-cta__icon--line"><img src="{{root}}assets/icons/fab-chat.svg" alt="" width="28" height="28"><span class="floating-cta__logo-text" aria-hidden="true">LINE</span></span>
+      </a>
+    </li>
+  </ul>
+  <button class="floating-cta__top" type="button" data-back-to-top aria-label="Lên đầu trang">
+    <img src="{{root}}assets/icons/arrow-up.svg" alt="" width="20" height="20">
+  </button>
+</div>

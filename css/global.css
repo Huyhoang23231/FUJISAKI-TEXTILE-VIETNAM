@@ -20,15 +20,57 @@
   --color-bg: #ffffff;
   --color-bg-muted: #f4f4f2;           /* nền section xen kẽ, footer, thẻ số liệu */
   --color-border: #e5e5e2;
+  --color-divider: #d9d9de;            /* vạch ngăn mục meta bài viết (Figma 2129:4478) */
   --color-white: #ffffff;
   --color-on-dark-muted: #b9bdc3;      /* chữ phụ trên nền tối (CTA) */
+  --color-on-dark-light: #e8e9eb;      /* chữ danh sách trên nền tối (CTA bên cạnh bài viết) */
+  --overlay-side-cta: linear-gradient(180deg, rgba(17, 20, 24, 0.15) 0%, #111418 100%);
+  --color-on-dark-divider: rgba(255, 255, 255, 0.12); /* đường kẻ trên nền tối (CTA bên cạnh bài viết) */
+  --color-accent-tint-dark: rgba(208, 49, 45, 0.22);   /* nền vòng tròn dấu tích trên nền tối */
+  --color-accent-glow: rgba(208, 49, 45, 0.35);        /* (tự đặt) quầng sáng khi chấm timeline vừa tới */
   --color-on-dark-soft: rgba(255, 255, 255, 0.82);       /* #ffffffd1 – đoạn dẫn KV */
   --color-on-dark-breadcrumb: rgba(255, 255, 255, 0.72); /* #ffffffb8 – breadcrumb PageHeader */
+  --color-placeholder: #eef0ee;        /* khung giữ chỗ bản đồ (ACCESS) */
+  --color-placeholder-alt: #ecebe8;    /* khung giữ chỗ logo chứng nhận */
+  --color-accent-soft: #fbeceb;        /* nền tag Dịch vụ (Case Tag) */
+  --color-accent-strong: #b3261e;      /* chữ tag Dịch vụ (Case Tag) */
+  --color-tag-border: #d9dade;         /* viền tag Ngành nghề (Case Tag) */
+  --color-tag-text: #3a3f45;           /* chữ tag Ngành nghề (Case Tag) */
+
+  /* SERVICE stepper (TOP, node 2088:4020): sắc đỏ nhạt -> đậm theo bước 1 -> 6
+     (bước 1 icon = --color-accent-soft, bước 6 = --color-accent / --color-accent-light) */
+  --color-step-icon-2: #f9e4e2;
+  --color-step-icon-3: #f8dcda;
+  --color-step-icon-4: #f6d4d1;
+  --color-step-icon-5: #f5ccc9;
+  --color-step-fill-1: #e9a19c;        /* thanh tiến độ 1/6 ... 5/6 */
+  --color-step-fill-2: #e48b86;
+  --color-step-fill-3: #df7470;
+  --color-step-fill-4: #da5e59;
+  --color-step-fill-5: #d54743;
+  --color-step-bar: #ececea;           /* nền thanh tiến độ */
+  --color-step-bar-dark: rgba(255, 255, 255, 0.18); /* #ffffff2e – nền thanh trên thẻ tối */
+  --color-step-node-1: #f6d5d3;        /* vòng tròn 01 ... 05 trên trục */
+  --color-step-node-2: #eeb4b2;
+  --color-step-node-3: #e79391;
+  --color-step-node-4: #df736f;
+  --color-step-node-5: #d8524e;
+  --color-step-line-1: #f2c5c2;        /* đoạn nối 01-02 ... 05-06 */
+  --color-step-line-2: #eba4a1;
+  --color-step-line-3: #e38380;
+  --color-step-line-4: #db625f;
+  --color-step-line-5: #d4413e;
+  --color-flow-track: #d9dade;         /* FLOW (LP): đường nối + viền vòng tròn bước (Figma 2142:7207) */
+  --color-flow-label: #737880;         /* FLOW (LP): chữ STEP 01... */
+  --color-phase-1: #f0bcba;            /* thanh PHASE 01, 02 (PHASE 03 = --color-accent) */
+  --color-phase-2: #e17b78;
 
   /* Màu thương hiệu mạng xã hội (lấy từ icon SVG trong Figma) */
   --color-facebook: #1877f2;
   --color-zalo: #0068ff;
   --color-line: #06c755;
+  --color-messenger: #7b3cf5;          /* chữ phụ + nét trong logo Messenger (Floating CTA) */
+  --gradient-messenger: linear-gradient(135deg, #0099ff 0%, #a033ff 60%, #ff5c87 100%); /* nền nút Messenger (Figma 2091:4070) */
 
   /* Lớp phủ ảnh */
   --overlay-kv: linear-gradient(90deg, rgba(10, 13, 15, 0.82) 0%, rgba(10, 13, 15, 0.45) 60%, rgba(10, 13, 15, 0.15) 100%);
@@ -43,6 +85,7 @@
   /* Tên font: đổi NGUỒN font trong css/fonts.css, không cần sửa ở đây. */
   --font-family-base: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-family-ja: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-family-logo: "Inter", Arial, Helvetica, sans-serif; /* chữ "Zalo"/"LINE" 6.5px trong logo (Figma: Inter Bold) */
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -52,10 +95,17 @@
   --fs-page-title: 48px;  /* PageHeader */
   --fs-stat: 40px;        /* số liệu, số Why Us */
   --fs-cta-title: 36px;
+  --fs-h2-lg: 36px;       /* tiêu đề mở đầu căn giữa (capabilities, sustainability) */
   --fs-h2: 32px;          /* tiêu đề section */
+  --fs-h3-2xl: 28px;      /* tiêu đề POINT (capabilities) */
+  --fs-h2-article: 26px;  /* tiêu đề h2 trong bài viết (chuyên mục) */
+  --fs-h3-xl: 24px;       /* năm (HISTORY), tiêu đề thẻ liên kết lớn */
   --fs-h3-lg: 22px;       /* tiêu đề thẻ lớn, tiêu đề cột */
+  --fs-h3-md: 20px;       /* tiêu đề thẻ thế mạnh / dự án (Giải pháp) */
   --fs-h3: 18px;          /* tiêu đề thẻ */
   --fs-lead: 18px;        /* đoạn dẫn KV */
+  --fs-badge: 26px;       /* số trong vòng tròn 80px (Giải pháp) */
+  --fs-lg: 17px;          /* nội dung thẻ vấn đề (Giải pháp) */
   --fs-md: 16px;          /* lead section, tiêu đề bài viết, câu hỏi FAQ */
   --fs-body: 15px;        /* đoạn văn, button */
   --fs-sm: 14px;          /* menu, mô tả thẻ */
@@ -81,12 +131,14 @@
   --space-6: 6px;
   --space-8: 8px;
   --space-10: 10px;
+  --space-11: 11px;                     /* khoảng cách thẻ FLOW 7 bước (Dịch vụ) */
   --space-12: 12px;
   --space-14: 14px;
   --space-16: 16px;
   --space-20: 20px;
   --space-22: 22px;
   --space-24: 24px;
+  --space-25: 25px;                     /* khoảng cách thẻ FLOW (LP) */
   --space-28: 28px;
   --space-32: 32px;
   --space-40: 40px;
@@ -94,6 +146,7 @@
   --space-56: 56px;
   --space-64: 64px;
   --space-72: 72px;
+  --space-80: 80px;
   --space-88: 88px;
   --space-96: 96px;
 
@@ -106,11 +159,16 @@
   /* ---------- Layout ---------- */
   --container-max: 1200px;       /* nội dung section (1920 - 360*2) */
   --container-wide-max: 1520px;  /* header (1920 - 200*2) */
+  --container-narrow-max: 800px; /* thân bài 1 cột: điều khoản, chính sách, chi tiết bài viết (1920 - 560*2) */
   --container-pad: 40px;         /* (tự đặt) lề tối thiểu khi màn hình hẹp hơn khung thiết kế */
   --header-height: 88px;
+  --page-header-height: 360px;   /* PageHeader (Own) */
+  --prose-pad-y: var(--space-80); /* thân bài 1 cột: padding trên/dưới */
 
   /* ---------- Radius ---------- */
   --radius-sm: 8px;
+  --radius-pg: 10px;            /* nút phân trang */
+  --radius-field: 10px;         /* ô nhập form, lựa chọn, nhãn Bắt buộc (Liên hệ) */
   --radius-md: 14px;
   --radius-lg: 16px;
   --radius-chip: 40px;
@@ -120,12 +178,15 @@
   --shadow-popover: 0 8px 24px rgba(18, 20, 23, 0.1);       /* menu Language Select */
   --shadow-card-hover: 0 12px 32px rgba(17, 20, 24, 0.08);  /* (tự đặt) */
   --shadow-header: 0 4px 16px rgba(17, 20, 24, 0.06);       /* (tự đặt) header khi cuộn */
+  --shadow-step: 0 4px 16px rgba(18, 20, 23, 0.06);         /* thẻ bước SERVICE (TOP) */
+  --shadow-floating: 0 8px 24px rgba(18, 20, 23, 0.14);     /* #12141724 – Floating CTA */
 
   /* ---------- Motion ---------- */
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
 
   /* ---------- Z-index ---------- */
+  --z-floating: 90;              /* Floating CTA: dưới header để menu mobile che được */
   --z-header: 100;
   --z-dropdown: 110;
   --z-skip-link: 1000;
@@ -226,6 +287,30 @@ p {
 
 [lang="ja"] {
   font-family: var(--font-family-ja);
+}
+
+/* Trang tiếng Nhật (ja/) – theo Figma "Own Design (JA)":
+   - Chữ có tiếng Nhật: Noto Sans JP; SemiBold (600) của bản tiếng Việt => Bold (700).
+   - Phần tử chỉ chứa chữ Latin/số (HISTORY, STEP 01, 19XX, ngày, →...): giữ Be Vietnam Pro SemiBold.
+     Thuộc tính data-latin được gắn sẵn trong HTML của trang ja/.
+   - Tiêu đề ngắt dòng theo cụm từ (trình duyệt chưa hỗ trợ auto-phrase thì ngắt bình thường). */
+html[lang="ja"] {
+  --font-family-base: var(--font-family-ja);
+  --fw-semibold: 700;
+}
+
+html[lang="ja"] [data-latin] {
+  --fw-semibold: 600;
+  font-family: "Be Vietnam Pro", var(--font-family-ja);
+}
+
+html[lang="ja"] body {
+  font-family: var(--font-family-base);
+  line-break: strict;
+}
+
+html[lang="ja"] :is(h1, h2, h3, h4) {
+  word-break: auto-phrase;
 }
 
 /* ==========================================================================

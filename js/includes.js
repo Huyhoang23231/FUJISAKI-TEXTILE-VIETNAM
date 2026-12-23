@@ -18,6 +18,9 @@
   var scriptEl = document.currentScript;
   var ROOT = new URL('../', scriptEl.src).href;
   var COMPONENT_DIR = ROOT + 'components/';
+  // Trang tiếng Nhật (<html lang="ja">, thư mục ja/) dùng component đã dịch trong components/ja/
+  var COMPONENT_LANG_DIRS = { ja: 'ja/' };
+  var LANG_DIR = COMPONENT_LANG_DIRS[(document.documentElement.getAttribute('lang') || '').slice(0, 2)] || '';
 
   var isReady = false;
   var readyCallbacks = [];
@@ -36,9 +39,11 @@
 
   function loadInclude(el) {
     var name = el.getAttribute('data-include');
-    var url = COMPONENT_DIR + name + '.html';
+    var url = COMPONENT_DIR + LANG_DIR + name + '.html';
 
-    return fetch(url)
+    // cache: 'no-cache' => luôn hỏi lại server (304 nếu không đổi), tránh hiện component cũ
+    // khi server không gửi Cache-Control (vd python http.server) – sửa component là thấy ngay.
+    return fetch(url, { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) {
           throw new Error('HTTP ' + res.status + ' khi tải ' + url);
