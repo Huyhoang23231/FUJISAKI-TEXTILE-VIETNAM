@@ -876,9 +876,17 @@ a:focus-visible > .card-media img {
   line-height: var(--lh-body);
 }
 
-/* Số thứ tự "(1)", "(2)" nằm sẵn trong nội dung => không dùng marker */
+/* Số thứ tự "(1)", "(2)" nằm sẵn trong nội dung => không dùng marker; các mục cách 6 (Figma) */
 .prose__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
   list-style: none;
+}
+
+/* Ghi chú chờ khách hàng xác nhận (Figma: chữ đỏ "【Cần xác nhận: …】" / 「【要確認：…】」) – giữ nguyên tới khi có nội dung chính thức */
+.prose__confirm {
+  color: var(--color-accent);
 }
 
 .prose__meta {
