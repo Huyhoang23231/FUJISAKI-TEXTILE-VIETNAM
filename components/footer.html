@@ -2,9 +2,8 @@
   Footer (Own) – Figma node 2029:3508
   Được chèn vào <div data-include="footer"></div> bởi js/includes.js. {{root}} = URL gốc.
   - Nội dung lấy nguyên văn từ Figma.
-  - Mạng xã hội: CHƯA có URL chính thức => để <a> không có href (không tạo URL giả).
-    Khi có URL: thêm href="..." target="_blank" rel="noopener" vào thẻ <a> tương ứng
-    (khi đó nút tự nhận focus bàn phím; micro interaction đã có sẵn trong footer.css).
+  - Nút mạng xã hội (Facebook / Zalo / LINE) đã bỏ theo Figma; CSS .social-pill vẫn giữ trong footer.css
+    để thêm lại khi cần (khi có URL: <a href="..." target="_blank" rel="noopener">).
 -->
 <footer class="site-footer">
   <div class="container site-footer__inner">
@@ -18,28 +17,8 @@
         <address class="site-footer__address">
           <span class="site-footer__line">Địa chỉ: Số 96 Đường Quốc Hương, Phường An Khánh, Thành phố Hồ Chí Minh, Việt Nam</span>
           <span class="site-footer__line">Điện thoại: <a class="site-footer__tel" href="tel:+842835350341">+84-28-3535-0341</a></span>
-          <span class="site-footer__line">Trụ sở Nhật Bản: <a class="site-footer__hq" href="https://fujisaki-tex.co.jp/" target="_blank" rel="noopener">Fujisaki Textile<span class="sr-only"> (mở tab mới)</span></a></span>
+          <span class="site-footer__line">Trụ sở Nhật Bản: <a class="site-footer__hq" href="https://fujisaki-tex.co.jp/" target="_blank" rel="noopener">Fujisaki Textile Co., Ltd.<span class="sr-only"> (mở tab mới)</span></a></span>
         </address>
-        <ul class="site-footer__social" aria-label="Mạng xã hội">
-          <li>
-            <a class="social-pill" data-social="facebook">
-              <img src="{{root}}assets/icons/facebook.svg" alt="" width="16" height="16" loading="lazy">
-              <span>Facebook</span>
-            </a>
-          </li>
-          <li>
-            <a class="social-pill" data-social="zalo">
-              <img src="{{root}}assets/icons/zalo.svg" alt="" width="16" height="16" loading="lazy">
-              <span>Zalo</span>
-            </a>
-          </li>
-          <li>
-            <a class="social-pill" data-social="line">
-              <img src="{{root}}assets/icons/line.svg" alt="" width="16" height="16" loading="lazy">
-              <span>LINE</span>
-            </a>
-          </li>
-        </ul>
       </div>
 
       <nav class="site-footer__nav" aria-label="Liên kết chân trang">
@@ -95,6 +74,7 @@
 </footer>
 
 <!-- Floating CTA (Figma "Floating CTA (Own)" 2091:4116): cố định góc phải dưới, mọi trang.
+     Chỉ còn nút Gọi điện + lên đầu trang (Messenger / Zalo / LINE đã bỏ theo Figma).
      Default: thu gọn · Expanded: hiện nhãn khi hover (chỉ thiết bị có chuột) / khi focus bằng bàn phím. -->
 <div class="floating-cta" data-floating-cta>
   <ul class="floating-cta__channels" aria-label="Liên hệ nhanh">
@@ -102,27 +82,6 @@
       <a class="floating-cta__item" data-social="phone" href="tel:+842835350341">
         <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Gọi điện tư vấn</span><span class="floating-cta__label-sub">+84-28-3535-0341</span></span></span>
         <span class="floating-cta__icon floating-cta__icon--phone"><img src="{{root}}assets/icons/fab-phone.svg" alt="" width="22" height="22"></span>
-      </a>
-    </li>
-    <li>
-      <!-- Chưa có link Messenger: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
-      <a class="floating-cta__item" data-social="messenger">
-        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Nhắn tin qua Messenger</span><span class="floating-cta__label-sub">Messenger</span></span></span>
-        <span class="floating-cta__icon floating-cta__icon--messenger"><img src="{{root}}assets/icons/fab-messenger.svg" alt="" width="26" height="26"></span>
-      </a>
-    </li>
-    <li>
-      <!-- Chưa có link Zalo: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
-      <a class="floating-cta__item" data-social="zalo">
-        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Chat qua Zalo</span><span class="floating-cta__label-sub">Zalo</span></span></span>
-        <span class="floating-cta__icon floating-cta__icon--zalo"><img src="{{root}}assets/icons/fab-chat.svg" alt="" width="28" height="28"><span class="floating-cta__logo-text" aria-hidden="true">Zalo</span></span>
-      </a>
-    </li>
-    <li>
-      <!-- Chưa có link LINE: KHÔNG tạo URL giả; thêm href khi khách hàng cung cấp. -->
-      <a class="floating-cta__item" data-social="line">
-        <span class="floating-cta__label"><span class="floating-cta__label-inner"><span class="floating-cta__label-main">Chat qua LINE</span><span class="floating-cta__label-sub">LINE</span></span></span>
-        <span class="floating-cta__icon floating-cta__icon--line"><img src="{{root}}assets/icons/fab-chat.svg" alt="" width="28" height="28"><span class="floating-cta__logo-text" aria-hidden="true">LINE</span></span>
       </a>
     </li>
   </ul>

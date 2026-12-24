@@ -10,7 +10,9 @@
 - Component Figma: Header 2029:3479, Footer 2029:3508, CTA 2029:3500, PageHeader 2029:3494,
   Button 2029:3473 / Secondary 2029:3476, Language Select 2035:3740. Trang TOP: 2027:8766.
 - Ưu tiên độ chính xác so với Figma. KHÔNG tự sửa nội dung/thiết kế; nội dung placeholder
-  (XX, "Văn bản mẫu", 2026.10.01, "XXXX 2026") giữ nguyên cho tới khi khách hàng cung cấp.
+  (XX, "Văn bản mẫu", 2026.10.01, "XXXX EXPO") giữ nguyên cho tới khi khách hàng cung cấp.
+  Cập nhật nội dung 12/2026: Figma đã thay một số placeholder bằng nội dung thật (vd blog "VIATT 2026", gian A-E05,
+  hồ sơ công ty, HISTORY 2024–2026); lần sau rà lại thì đối chiếu cả 2 chiều web ↔ Figma (VI + JA).
 - Responsive tablet/mobile là thiết kế tự chuyển đổi (Figma chưa có bản SP).
   Vd SERVICE (TOP): PC = stepper 6 cột (cuộn ngang khi hẹp); ≤1024 = timeline dọc (trục 01–06 trái, PHASE làm tiêu đề nhóm,
   3 danh sách xếp chung lưới 9 hàng bằng `subgrid`), 768–1024 thẻ nằm ngang; CSS ở cuối `responsive.css`.
@@ -26,9 +28,11 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Trang chủ là `index.html` ở gốc. Trong trang dùng **đường dẫn tương đối** (`../css/...`, `../../css/...`).
 - `components/*.html`: `header`, `footer`, `cta`, chèn vào `<div data-include="name">`.
   - Mọi đường dẫn trong component phải dùng `{{root}}` (vd: `{{root}}about/`, `{{root}}assets/icons/check.svg`).
-  - Floating CTA (Figma 2091:4116 / JA 2091:6833: Gọi điện (tel:) · Messenger · Zalo · LINE + lên đầu trang) nằm ở CUỐI `components/footer.html`
+  - Floating CTA (Figma 2091:4116 / JA 2091:6833: Gọi điện (tel:) + lên đầu trang; Messenger · Zalo · LINE đã bỏ theo Figma) nằm ở CUỐI `components/footer.html`
     (+ `components/ja/footer.html`) nên có ở mọi trang; CSS `.floating-cta` trong `components.css`, JS `initBackToTop` (`main.js`).
-    Nhãn hiện khi hover (chỉ thiết bị có chuột) / focus; link SNS chưa có => `<a>` không `href` như footer.
+    Nhãn hiện khi hover (chỉ thiết bị có chuột) / focus.
+  - Footer không còn nút mạng xã hội (`.site-footer__social` đã bỏ theo Figma; CSS `.social-pill` vẫn giữ trong `footer.css`).
+    Giờ làm việc ở CTA / liên hệ: Thứ 2–6, 8:30–17:30 (ICT) / 平日 8:30–17:30（ICT）.
   - PageHeader (banner đầu trang con) KHÔNG làm component vì tiêu đề/breadcrumb khác nhau: viết trong từng trang
     theo đoạn HTML mẫu ở `terms/index.html` (`.page-header` + `.breadcrumb` + `.page-header__titles`); CSS dùng chung ở `components.css`.
 - `<body data-page="key">` khớp với `data-nav="key"` trong header để đánh dấu menu active.
@@ -44,8 +48,12 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Thứ dùng từ 2 trang trở lên => `components.css`, chỉ THÊM class/modifier, KHÔNG sửa selector TOP đang dùng.
 - Ảnh trang: `assets/images/<nhóm-trang>/` (vd `assets/images/legal/page-header.jpg` cho terms + privacy).
 - Thân bài 1 cột 800px: `.prose` (`.prose__lead`, `.prose__block`, `.prose__heading`, `.prose__text`, `.prose__list`, `.prose__meta`).
+  Terms / Privacy đã có nội dung thật từ Figma; ghi chú đỏ "【Cần xác nhận: …】" / 「【要確認：…】」 = `span.prose__confirm`, giữ nguyên tới khi khách hàng xác nhận.
 - Nhóm "Giới thiệu công ty" (`about/`, `about/capabilities/`, `about/sustainability/`) dùng chung `css/pages/about.css`, ảnh ở `assets/images/about/`.
   Dùng chung (components.css): `.stat-card` (+ `--white`), `.section-heading--center`, `.section-title--lg` (36px), `.eyebrow--sm` (12) / `--md` (14).
+  MESSAGE (`about/` + `ja/about/`): ảnh người đại diện `.message__media` TẠM ẨN (`hidden`, theo Figma) => cột chữ rộng hết 1200px; hiện lại = xoá `hidden`.
+  Theo Figma 12/2026: `about/capabilities/` chỉ còn Intro + POINT 01–04 (đã bỏ CAPACITY / FACILITIES / QUALITY CONTROL),
+  `about/sustainability/` đã bỏ DATA; CSS cũ (`.qc-steps`, `.step-card`, `.stat-grid--4`) còn giữ nhưng hiện không trang nào dùng.
 - Nhóm Dịch vụ / Dự án: `service/` dùng `css/pages/service.css`; `cases/` + `cases/sample-case/` dùng `css/pages/cases.css`;
   ảnh ở `assets/images/service/`, `assets/images/cases/`; icon tag `assets/icons/industry.svg`, `service.svg`.
   Dùng chung (components.css): `.info-table` (+ `__highlight`; trước là `.profile-table`), `.stat-grid` (`--3`/`--4`),
@@ -80,6 +88,7 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   Liên kết tới bài khác (phổ biến / liên quan / trước – sau) tạm trỏ về chính trang mẫu.
 - Nhóm Câu hỏi thường gặp & Liên hệ: `faqs/`, `contact/`, `contact/confirm/`, `contact/thanks/` dùng chung `css/pages/contact.css`,
   ảnh ở `assets/images/contact/`, icon ô nhập `assets/icons/form-*.svg`. Chỉ `faqs/` có CTA; confirm/thanks có `noindex`.
+  `contact/`: 2 thẻ (Form · Điện thoại, `grid--2`); thẻ Zalo / LINE đang ẩn trong Figma nên đã bỏ.
   Lớp chính: `.faq-nav`, `.faq-group` (dùng `.faq-list` chung), `.contact-card`, `.icon-badge`, `.form-section`, `.form-steps`
   (`aria-current="step"`), `.form`/`.form-field`/`.form-label`/`.form-badge` (+ `--optional`)/`.form-option`/`.form-control`
   (+ `--select`/`--textarea`/`--file`)/`.form-error`/`.form-consent`/`.form-actions`, `.confirm-table`, `.thanks-card`, `.wait-card`.
@@ -102,7 +111,8 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
 - Chữ do JS tạo (lỗi form, "Hiển thị N dự án", chia sẻ, aria-label menu) có bản `vi`/`ja` ngay trong từng file JS, chọn theo `<html lang>`.
 - SỬA NỘI DUNG: sửa trang tiếng Việt thì sửa cả trang tương ứng trong `ja/` (và `components/ja/` khi sửa component).
 - Nguồn chữ tiếng Nhật: Figma tab **"Own Design (JA)"** (page `2078:4020`, cùng tên frame với tab "Own Design").
-  Mọi chữ hiển thị lấy NGUYÊN VĂN từ Figma JA (vd "Dự án tiêu biểu" = 実績, placeholder = テキストが入ります, địa chỉ giữ tiếng Việt).
+  Mọi chữ hiển thị lấy NGUYÊN VĂN từ Figma JA (vd "Dự án tiêu biểu" = 実績, placeholder = テキストが入ります; địa chỉ Việt Nam ghi bằng tiếng Anh như Figma JA: "No.96 Quoc Huong Street, An Khanh Ward, Ho Chi Minh City, Vietnam";
+  công ty mẹ = フジサキテキスタイル株式会社).
   Chỉ phần Figma không có (title, meta description, alt, aria-label, thông báo JS) là bản dịch tự làm, theo thuật ngữ Figma JA.
 - Font trang `ja/` theo Figma JA: chữ có tiếng Nhật = Noto Sans JP, SemiBold => Bold 700 (`--fw-semibold: 700`);
   phần tử chỉ có chữ Latin/số (HISTORY, STEP 01, 19XX, ngày, →, Facebook...) gắn `data-latin` => Be Vietnam Pro SemiBold 600.

@@ -222,9 +222,13 @@
     min-height: 600px;
   }
 
-  /* Số liệu: 2 x 2 */
-  .stats__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Số liệu: giữ 3 cột, thu chữ để "100 công ty" không xuống dòng (thẻ ~219px ở 768) */
+  .stats .stat-card {
+    padding: var(--space-24) var(--space-12);
+  }
+
+  .stats .stat-card__value {
+    font-size: 28px;
   }
 
   /* Ảnh/chữ: ảnh chiếm 45% */
@@ -333,7 +337,9 @@
     padding-block: var(--space-32);
   }
 
+  /* Số liệu: 3 thẻ xếp dọc (3 cột quá hẹp cho chữ số liệu 26px) */
   .stats__list {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-12);
   }
 
@@ -341,7 +347,8 @@
     padding: var(--space-24) var(--space-12);
   }
 
-  .stat-card__value {
+  .stat-card__value,
+  .stats .stat-card__value {
     font-size: 26px;
   }
 
@@ -475,10 +482,6 @@
     flex-direction: column;
     align-items: stretch;
     width: 100%;
-  }
-
-  .stats__list {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .site-footer__nav {

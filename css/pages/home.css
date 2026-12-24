@@ -72,7 +72,7 @@
 }
 
 /* ==========================================================================
-   Số liệu – padding 48, 4 thẻ gap 24
+   Số liệu – padding 48, 3 thẻ gap 24 (Figma 2027:8776)
    ========================================================================== */
 .stats {
   padding-block: var(--space-48);
@@ -81,7 +81,7 @@
 
 .stats__list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-24);
   list-style: none;
 }
