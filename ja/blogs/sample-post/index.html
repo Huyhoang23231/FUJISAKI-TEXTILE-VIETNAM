@@ -77,12 +77,13 @@
         </ul>
         <p class="article__text">テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。テキストが入ります。</p>
 
-          <!-- Chia sẻ: js/share.js gắn link Facebook / LINE theo URL trang; Zalo chờ Zalo SDK (chưa có link) -->
+          <!-- Chia sẻ: js/share.js gắn link Facebook / LINE theo URL trang; Zalo chờ Zalo SDK (chưa có link).
+               Nút LINE tạm ẩn theo yêu cầu khách hàng: xoá thuộc tính hidden để hiện lại. -->
           <div class="share" data-share>
             <p class="share__label">シェア：</p>
             <a class="chip share__btn" data-share-to="facebook" data-latin>Facebook</a>
             <a class="chip share__btn" data-share-to="zalo" data-latin>Zalo</a>
-            <a class="chip share__btn" data-share-to="line" data-latin>LINE</a>
+            <a class="chip share__btn" data-share-to="line" hidden data-latin>LINE</a>
             <button class="chip share__btn" type="button" data-share-copy>リンクをコピー</button>
             <span class="share__status" data-share-status aria-live="polite"></span>
           </div>
