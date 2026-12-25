@@ -53,8 +53,18 @@
     <!-- ===== Tab danh mục + PICK UP + danh sách + phân trang (2027:11047) ===== -->
     <section class="section" aria-label="記事一覧">
       <div class="container section__inner posts__inner">
+        <!-- Coming Soon theo Figma 12/2026 (2196:7369): tab danh mục, PICK UP, danh sách bài viết và phân trang tạm ẩn (thuộc tính hidden), xoá hidden để hiện lại. -->
+        <div class="coming-soon" data-anim="fade">
+          <span class="coming-soon__icon"><img src="../../assets/icons/clock.svg" alt="" width="32" height="32"></span>
+          <h2 class="coming-soon__title" data-latin>Coming Soon</h2>
+          <p class="coming-soon__text">
+            生地・生産に関するお役立ち情報をお届けするコラムを準備中です。<br>
+            公開まで今しばらくお待ちください。
+          </p>
+        </div>
+
         <!-- Tab danh mục: js/filter.js (mở sẵn qua ?category=<giá trị>) -->
-        <div class="filter post-filter" data-filter="column-list" data-filter-unit="件" data-anim="fade">
+        <div class="filter post-filter" hidden data-filter="column-list" data-filter-unit="件" data-anim="fade">
           <div class="filter__group" role="group" aria-label="カテゴリ" data-filter-group="category">
             <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">すべて</button>
             <button class="filter__chip" type="button" data-filter-value="fabric" aria-pressed="false">生地・素材の基礎知識</button>
@@ -67,7 +77,7 @@
         <p class="sr-only" data-filter-status aria-live="polite"></p>
 
         <!-- PICK UP: bài nổi bật, luôn hiển thị (không thuộc danh sách lọc) -->
-        <div data-anim="fade">
+        <div hidden data-anim="fade">
           <a class="post-feature" href="sample-post/">
             <div class="card-media post-feature__media">
               <img src="../../assets/images/posts/post-01.jpg" alt="" width="1600" height="1067" loading="lazy">
@@ -84,7 +94,7 @@
           </a>
         </div>
 
-        <ul class="grid grid--3 post-grid" id="column-list" data-anim="stagger">
+        <ul class="grid grid--3 post-grid" id="column-list" hidden data-anim="stagger">
           <li data-category="fabric">
             <a class="post-card" href="sample-post/">
               <div class="card-media post-card__media">
@@ -179,7 +189,7 @@
         <p class="filter__empty" data-filter-empty hidden>選択したカテゴリに該当する記事はありません。</p>
 
         <!-- Phân trang: bản tĩnh (trang 2 trở đi chưa có) – CMS sẽ sinh link thật -->
-        <nav class="pagination" aria-label="ページ送り">
+        <nav class="pagination" hidden aria-label="ページ送り">
           <ul class="pagination__list">
             <li><span class="pagination__item is-disabled" aria-hidden="true" data-latin>‹</span></li>
             <li><a class="pagination__item" href="./" aria-current="page" data-latin>1</a></li>

@@ -91,6 +91,7 @@
   --fw-medium: 500;
   --fw-semibold: 600;
 
+  --fs-coming-soon: 56px; /* tiêu đề Coming Soon (trang Dự án / Chuyên mục) */
   --fs-display: 60px;     /* KV h1 */
   --fs-page-title: 48px;  /* PageHeader */
   --fs-stat: 40px;        /* số liệu, số Why Us */

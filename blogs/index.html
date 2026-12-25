@@ -53,8 +53,9 @@
     <!-- ===== Tab danh mục + danh sách + phân trang (2027:11318) ===== -->
     <section class="section" aria-label="Danh sách bài viết">
       <div class="container section__inner posts__inner posts__inner--list">
+        <!-- Theo Figma 12/2026: tab danh mục, 8 bài cũ và phân trang tạm ẩn (thuộc tính hidden), xoá hidden để hiện lại. -->
         <!-- Tab danh mục: js/filter.js (mở sẵn qua ?category=<giá trị>) -->
-        <div class="filter post-filter" data-filter="blog-list" data-filter-unit="bài viết" data-anim="fade">
+        <div class="filter post-filter" hidden data-filter="blog-list" data-filter-unit="bài viết" data-anim="fade">
           <div class="filter__group" role="group" aria-label="Danh mục" data-filter-group="category">
             <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">Tất cả</button>
             <button class="filter__chip" type="button" data-filter-value="news" aria-pressed="false">Thông báo</button>
@@ -66,7 +67,23 @@
         <p class="sr-only" data-filter-status aria-live="polite"></p>
 
         <ul class="blog-list" id="blog-list" data-anim="stagger">
+          <!-- Bài mới theo Figma 12/2026 (2202:7365) -->
           <li data-category="news">
+            <a class="post-row" href="sample-post/">
+              <div class="card-media card-media--logo post-row__media">
+                <img src="../assets/images/logo/logo-emblem.png" alt="" width="300" height="144" loading="lazy">
+              </div>
+              <div class="post-row__body">
+                <div class="post-meta">
+                  <time class="post-date post-date--icon" datetime="2026-12-25">2026.12.25</time>
+                  <span class="chip">Thông báo</span>
+                </div>
+                <h2 class="post-row__title">Thông báo ra mắt website chính thức</h2>
+                <p class="post-row__text">FUJISAKI TEXTILE VIETNAM đã ra mắt website chính thức.</p>
+              </div>
+            </a>
+          </li>
+          <li hidden data-category="news">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-03.jpg" alt="" width="1600" height="2392" loading="lazy">
@@ -81,7 +98,7 @@
               </div>
             </a>
           </li>
-          <li data-category="event">
+          <li hidden data-category="event">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-15.jpg" alt="" width="1600" height="1067" loading="lazy">
@@ -96,7 +113,7 @@
               </div>
             </a>
           </li>
-          <li data-category="factory">
+          <li hidden data-category="factory">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-16.jpg" alt="" width="1600" height="2400" loading="lazy">
@@ -111,7 +128,7 @@
               </div>
             </a>
           </li>
-          <li data-category="staff">
+          <li hidden data-category="staff">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-17.jpg" alt="" width="1600" height="1067" loading="lazy">
@@ -126,7 +143,7 @@
               </div>
             </a>
           </li>
-          <li data-category="news">
+          <li hidden data-category="news">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-14.jpg" alt="" width="1600" height="2133" loading="lazy">
@@ -141,7 +158,7 @@
               </div>
             </a>
           </li>
-          <li data-category="factory">
+          <li hidden data-category="factory">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-05.jpg" alt="" width="1600" height="1067" loading="lazy">
@@ -156,7 +173,7 @@
               </div>
             </a>
           </li>
-          <li data-category="event">
+          <li hidden data-category="event">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-06.jpg" alt="" width="1600" height="900" loading="lazy">
@@ -171,7 +188,7 @@
               </div>
             </a>
           </li>
-          <li data-category="staff">
+          <li hidden data-category="staff">
             <a class="post-row" href="sample-post/">
               <div class="card-media post-row__media">
                 <img src="../assets/images/posts/post-18.jpg" alt="" width="1600" height="2400" loading="lazy">
@@ -190,7 +207,7 @@
         <p class="filter__empty" data-filter-empty hidden>Không có bài viết phù hợp với danh mục đã chọn.</p>
 
         <!-- Phân trang: bản tĩnh (trang 2 trở đi chưa có) – CMS sẽ sinh link thật -->
-        <nav class="pagination" aria-label="Phân trang">
+        <nav class="pagination" hidden aria-label="Phân trang">
           <ul class="pagination__list">
             <li><span class="pagination__item is-disabled" aria-hidden="true">‹</span></li>
             <li><a class="pagination__item" href="./" aria-current="page">1</a></li>

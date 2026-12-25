@@ -1733,3 +1733,110 @@ a.pagination__item:hover {
     padding: calc(var(--space-16) - 1px) calc(var(--space-20) - 1px);
   }
 }
+
+/* ==========================================================================
+   Coming Soon – nội dung đang chuẩn bị (Figma 12/2026)
+   Mặc định: khối lớn không nền (trang Dự án 2195:4616 / Chuyên mục 2196:7369).
+   --panel : khung xám bo góc 16 (TOP: CASES 2198:7369, cột Chuyên mục 2197:7370).
+   HTML: .coming-soon > .coming-soon__icon > img(clock.svg) + .coming-soon__title + .coming-soon__text
+   ========================================================================== */
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  width: 100%;
+  padding-block: var(--space-64);
+  text-align: center;
+}
+
+.coming-soon__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+}
+
+.coming-soon__icon img {
+  width: 32px;
+  height: 32px;
+}
+
+.coming-soon__title {
+  font-size: var(--fs-coming-soon);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-display);
+}
+
+.coming-soon__text {
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--color-text-muted);
+}
+
+.coming-soon--panel {
+  gap: var(--space-16);
+  padding: var(--space-56) var(--space-24);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-muted);
+}
+
+.coming-soon--panel .coming-soon__icon {
+  width: 56px;
+  height: 56px;
+}
+
+.coming-soon--panel .coming-soon__icon img {
+  width: 26px;
+  height: 26px;
+}
+
+.coming-soon--panel .coming-soon__title {
+  font-size: var(--fs-h3-2xl);
+  line-height: var(--lh-stat);
+}
+
+/* Phần tạm ẩn bằng thuộc tính hidden khi thay bằng Coming Soon (xoá hidden để hiện lại).
+   Các lớp dưới tự đặt display nên phải ghi đè. */
+.grid[hidden],
+.filter[hidden],
+.post-list[hidden],
+.link-arrow[hidden] {
+  display: none;
+}
+
+/* Ảnh thu nhỏ dạng logo (bài viết chưa có ảnh, vd "Thông báo ra mắt website" – Figma 2200:4552 / 2202:7365):
+   nền xám, logo emblem căn giữa, rộng 77% khung (108/140, 184/240) */
+.card-media--logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-media--logo img {
+  width: 77%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .coming-soon {
+    gap: var(--space-20);
+    padding-block: var(--space-48);
+  }
+
+  .coming-soon__title {
+    font-size: var(--fs-stat);
+  }
+
+  .coming-soon--panel {
+    padding: var(--space-40) var(--space-20);
+  }
+
+  .coming-soon--panel .coming-soon__title {
+    font-size: var(--fs-h3-xl);
+  }
+}

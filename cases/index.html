@@ -54,8 +54,19 @@
     <!-- ===== Bộ lọc + danh sách + phân trang (2027:9628) ===== -->
     <section class="section" aria-label="Danh sách dự án">
       <div class="container section__inner cases__inner">
+        <!-- Coming Soon theo Figma 12/2026 (2195:4616): bộ lọc, danh sách dự án và phân trang tạm ẩn (thuộc tính hidden), xoá hidden để hiện lại. -->
+        <div class="coming-soon" data-anim="fade">
+          <span class="coming-soon__icon"><img src="../assets/icons/clock.svg" alt="" width="32" height="32"></span>
+          <h2 class="coming-soon__title">Coming Soon</h2>
+          <p class="coming-soon__text">
+            Trang dự án tiêu biểu hiện đang được chuẩn bị.<br>
+            Vui lòng quay lại sau.<br>
+            Nếu cần tư vấn về vải và sản xuất, vui lòng liên hệ qua form.
+          </p>
+        </div>
+
         <!-- Bộ lọc: js/filter.js -->
-        <div class="filter" data-filter="case-list" data-anim="fade">
+        <div class="filter" data-filter="case-list" hidden data-anim="fade">
           <div class="filter__group" role="group" aria-labelledby="filter-industry" data-filter-group="industry">
             <p class="filter__key" id="filter-industry"><img class="filter__key-icon" src="../assets/icons/industry.svg" alt="" width="16" height="16">Ngành nghề:</p>
             <button class="filter__chip" type="button" data-filter-value="all" aria-pressed="true">Tất cả</button>
@@ -77,7 +88,7 @@
         </div>
         <p class="sr-only" data-filter-status aria-live="polite"></p>
 
-        <ul class="grid grid--3 case-grid case-list" id="case-list" data-anim="stagger">
+        <ul class="grid grid--3 case-grid case-list" id="case-list" hidden data-anim="stagger">
           <li data-industry="apparel" data-service="fabric">
             <a class="case-card" href="sample-case/">
               <div class="card-media case-card__media">
@@ -208,7 +219,7 @@
         <p class="filter__empty" data-filter-empty hidden>Không có dự án phù hợp với điều kiện đã chọn.</p>
 
         <!-- Phân trang: bản tĩnh (trang 2, 3 chưa có) – CMS sẽ sinh link thật -->
-        <nav class="pagination" aria-label="Phân trang">
+        <nav class="pagination" hidden aria-label="Phân trang">
           <ul class="pagination__list">
             <li><span class="pagination__item is-disabled" aria-hidden="true">‹</span></li>
             <li><a class="pagination__item" href="./" aria-current="page">1</a></li>

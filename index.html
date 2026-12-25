@@ -484,7 +484,13 @@
             <p class="eyebrow">CASES</p>
             <h2 class="section-title" id="cases-title">Dự án tiêu biểu</h2>
           </div>
-          <ul class="grid grid--3 card-list" data-anim="stagger">
+          <!-- Coming Soon theo Figma 12/2026 (2198:7369): 3 thẻ dự án + nút "Xem tất cả dự án" tạm ẩn, xoá hidden để hiện lại. -->
+          <div class="coming-soon coming-soon--panel" data-anim="fade">
+            <span class="coming-soon__icon"><img src="assets/icons/clock.svg" alt="" width="26" height="26" /></span>
+            <p class="coming-soon__title">Coming Soon</p>
+            <p class="coming-soon__text">Dự án tiêu biểu đang được chuẩn bị</p>
+          </div>
+          <ul class="grid grid--3 card-list" hidden data-anim="stagger">
             <li>
               <a class="case-card" href="cases/">
                 <div class="card-media case-card__media">
@@ -549,7 +555,7 @@
               </a>
             </li>
           </ul>
-          <a class="btn btn--outline" href="cases/" data-anim="fade">
+          <a class="btn btn--outline" href="cases/" hidden data-anim="fade">
             <span>Xem tất cả dự án</span
             ><span class="btn__arrow" aria-hidden="true">→</span>
           </a>
@@ -612,7 +618,13 @@
           <div class="posts" data-anim="stagger">
             <div class="posts__col">
               <h3 class="post-list__title">Chuyên mục</h3>
-              <ul class="post-list">
+              <!-- Coming Soon theo Figma 12/2026 (2197:7369): 3 bài chuyên mục + link "Xem tất cả" tạm ẩn, xoá hidden để hiện lại. -->
+              <div class="coming-soon coming-soon--panel">
+                <span class="coming-soon__icon"><img src="assets/icons/clock.svg" alt="" width="26" height="26" /></span>
+                <p class="coming-soon__title">Coming Soon</p>
+                <p class="coming-soon__text">Chuyên mục đang được chuẩn bị</p>
+              </div>
+              <ul class="post-list" hidden>
                 <li>
                   <a class="post-item" href="columns/">
                     <div class="card-media post-item__thumb">
@@ -681,7 +693,7 @@
                   </a>
                 </li>
               </ul>
-              <a class="link-arrow" href="columns/"
+              <a class="link-arrow" href="columns/" hidden
                 ><span class="link-arrow__text">Xem tất cả chuyên mục</span
                 ><span class="link-arrow__icon" aria-hidden="true">→</span></a
               >
@@ -690,7 +702,28 @@
             <div class="posts__col">
               <h3 class="post-list__title">Blog</h3>
               <ul class="post-list">
+                <!-- Bài mới theo Figma 12/2026 (2200:4552). 3 bài cũ bên dưới + link "Xem tất cả bài blog" tạm ẩn, xoá hidden để hiện lại. -->
                 <li>
+                  <a class="post-item" href="blogs/sample-post/">
+                    <div class="card-media card-media--logo post-item__thumb">
+                      <img
+                        src="assets/images/logo/logo-emblem.png"
+                        alt=""
+                        width="300"
+                        height="144"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="post-item__body">
+                      <p class="post-item__meta">
+                        <time datetime="2026-12-25">2026.12.25</time
+                        ><span>Thông báo</span>
+                      </p>
+                      <p class="post-item__title">Thông báo ra mắt website chính thức</p>
+                    </div>
+                  </a>
+                </li>
+                <li hidden>
                   <a class="post-item" href="blogs/">
                     <div class="card-media post-item__thumb">
                       <img
@@ -712,7 +745,7 @@
                     </div>
                   </a>
                 </li>
-                <li>
+                <li hidden>
                   <a class="post-item" href="blogs/">
                     <div class="card-media post-item__thumb">
                       <img
@@ -735,7 +768,7 @@
                     </div>
                   </a>
                 </li>
-                <li>
+                <li hidden>
                   <a class="post-item" href="blogs/">
                     <div class="card-media post-item__thumb">
                       <img
@@ -758,7 +791,7 @@
                   </a>
                 </li>
               </ul>
-              <a class="link-arrow" href="blogs/"
+              <a class="link-arrow" href="blogs/" hidden
                 ><span class="link-arrow__text">Xem tất cả bài blog</span
                 ><span class="link-arrow__icon" aria-hidden="true">→</span></a
               >

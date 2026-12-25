@@ -30,6 +30,10 @@
   };
 
   function setupFilter(filter) {
+    // Bộ lọc đang tạm ẩn (thuộc tính hidden, vd thay bằng Coming Soon): không chạy,
+    // để ?category=... trên URL không làm hiện lại các thẻ đang ẩn.
+    if (filter.hidden) return;
+
     var list = document.getElementById(filter.getAttribute('data-filter'));
     if (!list) return;
 

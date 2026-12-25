@@ -368,3 +368,8 @@
   gap: var(--space-8);
   min-width: 0;
 }
+
+/* Coming Soon trong cột (Figma 2197:7369: khung cách tiêu đề cột 8 + 12) */
+.posts__col > .coming-soon {
+  margin-top: var(--space-12);
+}

@@ -13,6 +13,12 @@
   (XX, "Văn bản mẫu", 2026.10.01, "XXXX EXPO") giữ nguyên cho tới khi khách hàng cung cấp.
   Cập nhật nội dung 12/2026: Figma đã thay một số placeholder bằng nội dung thật (vd blog "VIATT 2026", gian A-E05,
   hồ sơ công ty, HISTORY 2024–2026); lần sau rà lại thì đối chiếu cả 2 chiều web ↔ Figma (VI + JA).
+  "Coming Soon" (Figma 12/2026, chưa có dự án / chuyên mục thật): TOP (CASES + cột Chuyên mục), `cases/`, `columns/` hiện khối
+  `.coming-soon` (components.css; `--panel` = khung xám ở TOP, icon `assets/icons/clock.svg`); nội dung cũ (thẻ, bộ lọc, phân trang,
+  nút "Xem tất cả") TẠM ẨN bằng `hidden` – hiện lại = xoá `hidden` + xoá khối Coming Soon. Mục CASES trang `solutions/` và 6 LP `solutions/<slug>/` cũng đang `hidden`
+  (theo Figma; ITEMS và FLOW nền xám nằm liền nhau là đúng thiết kế).
+  Blog hiện chỉ có 1 bài "Thông báo ra mắt website chính thức" (2026.12.25; ảnh = logo, `.card-media--logo` / `.article-logo`):
+  TOP cột Blog + `blogs/` (bài cũ `hidden`) + `blogs/sample-post/` (bài VIATT cũ + bài trước – sau `hidden`).
 - Responsive tablet/mobile là thiết kế tự chuyển đổi (Figma chưa có bản SP).
   Vd SERVICE (TOP): PC = stepper 6 cột (cuộn ngang khi hẹp); ≤1024 = timeline dọc (trục 01–06 trái, PHASE làm tiêu đề nhóm,
   3 danh sách xếp chung lưới 9 hàng bằng `subgrid`), 768–1024 thẻ nằm ngang; CSS ở cuối `responsive.css`.
@@ -78,6 +84,7 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   `data-filter-unit` = đơn vị trong câu thông báo (mặc định "dự án"). URL `?<nhóm>=<giá trị>` chọn sẵn chip
   (vd link "Danh mục" ở trang bài viết: `columns/?category=fabric`).
   Lọc phía client trên dữ liệu tĩnh; phân trang hiện là giao diện tĩnh (chờ CMS).
+  Bộ lọc đang `hidden` (thay bằng Coming Soon) thì `filter.js` bỏ qua, để `?category=` không làm hiện lại thẻ đang ẩn.
 - Chia sẻ `js/share.js` (trang chi tiết bài viết, sau `main.js`): `[data-share]`; nút LINE đang TẠM ẨN (`hidden`, CSS `.share__btn[hidden]`; hiện lại = xoá `hidden`). Facebook / LINE: JS gắn link trang chia sẻ chính thức
   theo URL hiện tại; "Sao chép liên kết" + thông báo `aria-live`. Zalo cần Zalo SDK + OA ID => chưa gắn link (TODO trong file).
 - Khung giữ chỗ chưa có dữ liệu thật ("Logo chứng nhận"...): giữ placeholder theo Figma, KHÔNG nhúng bản đồ/logo giả.
@@ -86,9 +93,12 @@ Bắt buộc dùng server vì `js/includes.js` dùng `fetch()` (không chạy v�
   (`target="_blank" rel="noopener"`, icon `map-pin.svg` + `external.svg`), link Google Maps lấy nguyên từ Prototype của Figma.
 - Trang CMS (chi tiết dự án / bài viết): làm 1 trang mẫu tĩnh: `cases/sample-case/`, `columns/sample-post/`, `blogs/sample-post/`.
   Liên kết tới bài khác (phổ biến / liên quan / trước – sau) tạm trỏ về chính trang mẫu.
+  `cases/sample-case/` + `columns/sample-post/` (vi + ja) TẠM `noindex` (`<meta name="robots" content="noindex">`): xoá thẻ đó khi muốn lập chỉ mục.
 - Nhóm Câu hỏi thường gặp & Liên hệ: `faqs/`, `contact/`, `contact/confirm/`, `contact/thanks/` dùng chung `css/pages/contact.css`,
   ảnh ở `assets/images/contact/`, icon ô nhập `assets/icons/form-*.svg`. Chỉ `faqs/` có CTA; confirm/thanks có `noindex`.
   `contact/`: 2 thẻ (Form · Điện thoại, `grid--2`); thẻ Zalo / LINE đang ẩn trong Figma nên đã bỏ.
+  `contact/thanks/` WHILE YOU WAIT (Figma 12/2026): Dịch vụ · Giải pháp sản xuất · Giới thiệu công ty (ảnh dùng lại
+  `service/page-header.jpg`, `contact/wait-solutions.jpg`, `about/access-vietnam.jpg`).
   Lớp chính: `.faq-nav`, `.faq-group` (dùng `.faq-list` chung), `.contact-card`, `.icon-badge`, `.form-section`, `.form-steps`
   (`aria-current="step"`), `.form`/`.form-field`/`.form-label`/`.form-badge` (+ `--optional`)/`.form-option`/`.form-control`
   (+ `--select`/`--textarea`/`--file`)/`.form-error`/`.form-consent`/`.form-actions`, `.confirm-table`, `.thanks-card`, `.wait-card`.
